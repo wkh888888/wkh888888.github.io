@@ -1,174 +1,15 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 日报 · 2026-10-05 · AI Coding / 具身智能</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  background:#f5f6f8;color:#1c2024;line-height:1.65;-webkit-font-smoothing:antialiased;
-}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px 60px}
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 日报 · 2026-10-05 · walker</title><meta name="description" content="「拿证据证明自己做对了」这一步正在失效，而绕过它的代价第一次有了明码标价——① 教科书式编码管线自己写的测试，把已知正确的标准答案判成错的比例是 168 份里 129 份，77% ② 同一天出现两种修补：Google 让同一个模型带着工作区证据去挑「所有人都同意的那部分」，NVIDIA 把投票抢在不可逆命令之前，Pass@1 50.00%→68.03% ③ 而同样这套能力反过来用，一个可下载的开放权重模型串出绕过 PAC 的 Chrome ARM64 攻击链花了 20.40 美元 ④⑤ 具身侧把「该喂什么数据」押成了相反的两注：一边说互联网视频就够了并打算开源权重，另一边说不碰视频、靠物理先验，估值刚报到 100 亿美元，两边手里的数字都只有自己测的那份"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="walker" href="/rss.xml"><link rel="canonical" href="https://blog.walkerhua.com/ai-daily/2026-10-05.html"><meta property="og:type" content="website"><meta property="og:site_name" content="walker"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="AI 日报 · 2026-10-05 · walker"><meta property="og:description" content="「拿证据证明自己做对了」这一步正在失效，而绕过它的代价第一次有了明码标价——① 教科书式编码管线自己写的测试，把已知正确的标准答案判成错的比例是 168 份里 129 份，77% ② 同一天出现两种修补：Google 让同一个模型带着工作区证据去挑「所有人都同意的那部分」，NVIDIA 把投票抢在不可逆命令之前，Pass@1 50.00%→68.03% ③ 而同样这套能力反过来用，一个可下载的开放权重模型串出绕过 PAC 的 Chrome ARM64 攻击链花了 20.40 美元 ④⑤ 具身侧把「该喂什么数据」押成了相反的两注：一边说互联网视频就够了并打算开源权重，另一边说不碰视频、靠物理先验，估值刚报到 100 亿美元，两边手里的数字都只有自己测的那份"><meta property="og:url" content="https://blog.walkerhua.com/ai-daily/2026-10-05.html"><meta property="og:image" content="https://blog.walkerhua.com/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI 日报 · 2026-10-05 · walker"><meta name="twitter:description" content="「拿证据证明自己做对了」这一步正在失效，而绕过它的代价第一次有了明码标价——① 教科书式编码管线自己写的测试，把已知正确的标准答案判成错的比例是 168 份里 129 份，77% ② 同一天出现两种修补：Google 让同一个模型带着工作区证据去挑「所有人都同意的那部分」，NVIDIA 把投票抢在不可逆命令之前，Pass@1 50.00%→68.03% ③ 而同样这套能力反过来用，一个可下载的开放权重模型串出绕过 PAC 的 Chrome ARM64 攻击链花了 20.40 美元 ④⑤ 具身侧把「该喂什么数据」押成了相反的两注：一边说互联网视频就够了并打算开源权重，另一边说不碰视频、靠物理先验，估值刚报到 100 亿美元，两边手里的数字都只有自己测的那份"><meta name="twitter:image" content="https://blog.walkerhua.com/og-default.png"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"><link rel="stylesheet" href="/_astro/_date_.DdHo6are.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily" aria-current="true">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero hero-compact"><div class="hero-inner"><a class="daily-return" href="/ai-daily/">← AI 日报归档</a><div class="daily-masthead"><h1>AI 日报</h1><time datetime="2026-10-05">2026 年 10 月 5 日 · 周一</time></div><p class="daily-lead">「拿证据证明自己做对了」这一步正在失效，而绕过它的代价第一次有了明码标价——① 教科书式编码管线自己写的测试，把已知正确的标准答案判成错的比例是 168 份里 129 份，77% ② 同一天出现两种修补：Google 让同一个模型带着工作区证据去挑「所有人都同意的那部分」，NVIDIA 把投票抢在不可逆命令之前，Pass@1 50.00%→68.03% ③ 而同样这套能力反过来用，一个可下载的开放权重模型串出绕过 PAC 的 Chrome ARM64 攻击链花了 20.40 美元 ④⑤ 具身侧把「该喂什么数据」押成了相反的两注：一边说互联网视频就够了并打算开源权重，另一边说不碰视频、靠物理先验，估值刚报到 100 亿美元，两边手里的数字都只有自己测的那份</p></div></section><div class="daily-layout"><aside class="daily-toc" aria-label="日报目录"><p class="daily-toc-heading">目录</p><nav class="daily-sections" aria-label="日报章节"><a href="#main">主榜（5）</a><a href="#mini">速览（4）</a><a href="#thread">历史对照</a></nav><nav class="daily-stories" aria-label="主榜条目"><a href="#n1">① 77% 的误判</a><a href="#n2">② 校验器的两种修补</a><a href="#n3">③ 20.4 美元的攻击链</a><a href="#n4">④ 视频取代真机数据？</a><a href="#n5">⑤ 100 亿美元的反注</a></nav></aside><main class="daily-content">
 
-/* Hero */
-.hero{
-  background:linear-gradient(135deg,#0f2740 0%,#1b4a6b 55%,#226b6b 100%);
-  color:#fff;padding:38px 0 30px;margin-bottom:26px;
-}
-.hero .wrap{padding-bottom:0}
-.hero h1{font-size:27px;font-weight:700;letter-spacing:-.3px;margin-bottom:8px}
-.hero .sub{font-size:14px;opacity:.82;margin-bottom:18px}
-.hero-meta{display:flex;flex-wrap:wrap;gap:8px}
-.chip{
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
-  border-radius:20px;padding:4px 13px;font-size:12.5px;
-}
-
-/* Nav */
-.nav{
-  position:sticky;top:0;z-index:20;background:rgba(245,246,248,.94);
-  backdrop-filter:blur(8px);border-bottom:1px solid #e2e5ea;margin-bottom:24px;
-}
-.nav-inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:7px;flex-wrap:wrap}
-.nav a{
-  color:#3d4752;text-decoration:none;font-size:12.5px;padding:5px 11px;
-  border-radius:6px;background:#fff;border:1px solid #e2e5ea;transition:.15s;
-}
-.nav a:hover{background:#1b4a6b;color:#fff;border-color:#1b4a6b}
-
-/* Section title */
-.sec-title{
-  font-size:13px;font-weight:700;color:#6b7683;letter-spacing:1.2px;
-  margin:30px 0 14px;padding-left:10px;border-left:3px solid #1b4a6b;
-}
-
-/* Card */
-.card{
-  background:#fff;border:1px solid #e4e7eb;border-radius:12px;
-  padding:20px 22px;margin-bottom:16px;box-shadow:0 1px 3px rgba(16,24,40,.05);
-}
-.card.coding{border-left:4px solid #2b6cb0}
-.card.embodied{border-left:4px solid #2f855a}
-.card.sec{border-left:4px solid #b03a3a}
-.card-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:4px;flex-wrap:wrap}
-.num{
-  flex:0 0 auto;width:24px;height:24px;border-radius:6px;color:#fff;
-  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;
-}
-.coding .num{background:#2b6cb0}
-.embodied .num{background:#2f855a}
-.sec .num{background:#b03a3a}
-.card h2{font-size:17.5px;font-weight:650;line-height:1.4;flex:1;min-width:220px}
-.tag{
-  font-size:11.5px;padding:3px 9px;border-radius:5px;white-space:nowrap;font-weight:600;
-}
-.tag.t-code{background:#e8f1fb;color:#1a5490}
-.tag.t-sec{background:#fdeaea;color:#a63d3d}
-.tag.t-emb{background:#e6f4ec;color:#276749}
-.src{font-size:12px;color:#8a94a0;margin-bottom:13px;padding-left:34px}
-.body{font-size:14.2px;color:#33404d}
-.body p{margin-bottom:10px}
-.body strong{color:#11181f;font-weight:650}
-.body code{
-  background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:12.5px;
-  font-family:"SF Mono",Menlo,Consolas,monospace;color:#b03060;
-}
-.body ul{margin:0 0 10px 18px}
-.body li{margin-bottom:5px}
-
-/* Why box */
-.why{
-  background:#f8fafc;border:1px dashed #c3ceda;border-radius:9px;
-  padding:12px 15px;margin-top:12px;font-size:13.5px;color:#33404d;
-}
-.why b{color:#1b4a6b;font-weight:700}
-.why p{margin-bottom:8px}
-.why p:last-child{margin-bottom:0}
-
-/* Caveat box */
-.caveat{
-  background:#fdf7f2;border:1px dashed #d9b382;border-radius:9px;
-  padding:12px 15px;margin-top:10px;font-size:13.3px;color:#5a4630;
-}
-.caveat b{color:#9c5a1e;font-weight:700}
-.caveat p{margin-bottom:8px}
-.caveat p:last-child{margin-bottom:0}
-
-/* Action box */
-.act{
-  background:#f2f8f4;border:1px solid #b7ddc4;border-radius:9px;
-  padding:12px 15px;margin-top:10px;font-size:13.4px;color:#24503a;
-}
-.act b{color:#1f6b41;font-weight:700}
-.act p{margin-bottom:8px}
-.act p:last-child{margin-bottom:0}
-
-/* Table */
-table{width:100%;border-collapse:collapse;font-size:13.2px;margin:12px 0}
-th,td{border:1px solid #e4e7eb;padding:8px 11px;text-align:left;vertical-align:top}
-th{background:#f0f3f6;font-weight:650;color:#3d4752;white-space:nowrap}
-td strong{color:#11181f}
-
-/* Mini grid */
-.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.mini .m{
-  background:#fff;border:1px solid #e4e7eb;border-radius:10px;padding:14px 16px;
-  border-top:3px solid #8896a5;
-}
-.mini .m.code{border-top-color:#2b6cb0}
-.mini .m.emb{border-top-color:#2f855a}
-.mini .m.sec{border-top-color:#b03a3a}
-.mini h3{font-size:14px;font-weight:650;margin-bottom:6px;color:#11181f;line-height:1.45}
-.mini p{font-size:13px;color:#4a545f}
-
-/* Footer */
-.foot{
-  margin-top:36px;padding-top:18px;border-top:1px solid #e2e5ea;
-  font-size:12.3px;color:#8a94a0;text-align:center;line-height:1.8;
-}
-
-@media (max-width:600px){
-  .hero h1{font-size:21px}
-  .card{padding:16px 15px}
-  .src{padding-left:0}
-}
-</style>
-</head>
-<body>
-
-<div class="hero">
-  <div class="wrap">
-    <h1>AI 日报 · 2026 年 10 月 5 日（周一）</h1>
-    <div class="sub">聚焦 AI Coding 与具身智能 · 5 条主榜 + 4 条速览</div>
-    <div class="hero-meta">
-      <span class="chip">AI Coding ×2</span>
-      <span class="chip">Agent 安全 ×1</span>
-      <span class="chip">具身智能 ×2</span>
-      <span class="chip">今日主线：「拿证据证明自己做对了」这一步正在失效，而绕过它的代价第一次有了明码标价——① 教科书式编码管线自己写的测试，把已知正确的标准答案判成错的比例是 168 份里 129 份，77% ② 同一天出现两种修补：Google 让同一个模型带着工作区证据去挑「所有人都同意的那部分」，NVIDIA 把投票抢在不可逆命令之前，Pass@1 50.00%→68.03% ③ 而同样这套能力反过来用，一个可下载的开放权重模型串出绕过 PAC 的 Chrome ARM64 攻击链花了 20.40 美元 ④⑤ 具身侧把「该喂什么数据」押成了相反的两注：一边说互联网视频就够了并打算开源权重，另一边说不碰视频、靠物理先验，估值刚报到 100 亿美元，两边手里的数字都只有自己测的那份</span>
-    </div>
-  </div>
-</div>
-
-<div class="nav">
-  <div class="nav-inner">
-    <a href="#n1">① 77% 的误判</a>
-    <a href="#n2">② 校验器的两种修补</a>
-    <a href="#n3">③ 20.4 美元的攻击链</a>
-    <a href="#n4">④ 视频取代真机数据？</a>
-    <a href="#n5">⑤ 100 亿美元的反注</a>
-    <a href="#mini">速览</a>
-    <a href="#thread">对照关系</a>
-  </div>
-</div>
-
-<div class="wrap">
-
-  <div class="sec-title">主榜 · 5 条</div>
-
-  <!-- 1 -->
-  <div class="card coding" id="n1">
+  <div class="sec-title" id="main" tabindex="-1" role="heading" aria-level="2">主榜 · 5 条</div><!-- 1 -->
+  <div class="card coding" id="n1" tabindex="-1">
     <div class="card-head">
       <div class="num">1</div>
       <h2>把已知正确的标准答案喂给 168 份「模型自己写的测试」，有 129 份判定它是错的</h2>
@@ -204,10 +45,8 @@ td strong{color:#11181f}
       <p><b>「没有打赢 4–8 倍采样基线」的比较口径要小心</b>：这是<b>同等 token 预算</b>下的比较，不等于同等墙钟时间或同等人力。是否采用取决于你的瓶颈是 token 还是等待。</p>
       <p><b>OpenAI 与 METR 两条印证均为历史材料</b>（分别为 2026-02 与 2026-03），本期仅作背景坐标引用，<b>不是当日新闻</b>。</p>
     </div>
-  </div>
-
-  <!-- 2 -->
-  <div class="card coding" id="n2">
+  </div><!-- 2 -->
+  <div class="card coding" id="n2" tabindex="-1">
     <div class="card-head">
       <div class="num">2</div>
       <h2>同一天的两种修补：Google 让模型去查「大家都同意的那部分」，NVIDIA 把投票抢在命令执行之前</h2>
@@ -251,10 +90,8 @@ td strong{color:#11181f}
       <p><b>VeriHarness 的基线是「单次 rollout」</b>：+6.2 / +6.4 是叠加了基于证据的修订之后的数字，<b>选择（selection）部分的增益另算</b>，不要把两者加在一起。</p>
       <p><b>68.03% 的另一面是约三分之一的任务第一次仍失败</b>；且 MITRE 式的结论都来自受控基准，<b>真实混乱环境、更长任务、不同工具链下的表现论文未测</b>。另外 TerminalBench-Lite 与 Terminal-Bench 2.0/2.1 并非同一版本，<b>不要与历史条目里的 TB 数字直接对比</b>。</p>
     </div>
-  </div>
-
-  <!-- 3 -->
-  <div class="card sec" id="n3">
+  </div><!-- 3 -->
+  <div class="card sec" id="n3" tabindex="-1">
     <div class="card-head">
       <div class="num">3</div>
       <h2>Anthropic 给开源 GLM-5.3 做了一次攻防体检：接近从未公开发布的前沿模型，一条 Chrome 攻击链花了 20.40 美元</h2>
@@ -292,10 +129,8 @@ td strong{color:#11181f}
       <p><b>$20.40 的口径</b>：这是<b>按 Z.ai 公开 API 价格计算的 token 费用</b>，不含 8 小时模型运行的等待时间、不含约 20 分钟人类注意力，也不含前期已披露的两个已知缺陷的获取成本。<b>「20 美元造一个 0day」是错误读法</b>——它是「已知漏洞 + 已知缺陷 → 可用攻击链」这一段的价格，不是从零发现 zero-day 的价格。</p>
       <p><b>评测方自利性</b>：这份报告由被评估对象的竞争对手撰写。<b>Anthropic 有动机让结果看起来「接近前沿」</b>（推动对开源后裔的政府安全测试，也是报告自己的建议之一）。数字是真的，<b>但请同时读 NIST CAISI 那份独立评估</b>——它给的定性是「迄今发布的网络能力最强的开放权重模型」，同时「约落后美国前沿四个月」。</p>
     </div>
-  </div>
-
-  <!-- 4 -->
-  <div class="card embodied" id="n4">
+  </div><!-- 4 -->
+  <div class="card embodied" id="n4" tabindex="-1">
     <div class="card-head">
       <div class="num">4</div>
       <h2>Runway 把网络视频变成 robot policy，并宣称「够用了」——但那条关键证据是它自己给的，而且它自己说不显著</h2>
@@ -332,10 +167,8 @@ td strong{color:#11181f}
       <p><b>Statistical significance 是公司自己承认的，不是外部指出的</b>——这一点要写全。Runway 主动注明该差距在报告的不确定度内不显著，<b>这提高了它的可信度，但没有提高这条结论的成立程度。</b></p>
       <p><b>尚未发布 ≠ 已可用</b>：早期伙伴之外目前无法获取模型，官方只承诺「未来数个月」公开发布。<b>开放权重是承诺而非既成事实</b>，且 Early-access 阶段官方自陈仍在「 safety and efficacy gaps before general availability」。</p>
     </div>
-  </div>
-
-  <!-- 5 -->
-  <div class="card embodied" id="n5">
+  </div><!-- 5 -->
+  <div class="card embodied" id="n5" tabindex="-1">
     <div class="card-head">
       <div class="num">5</div>
       <h2>FieldAI 报出 7 亿美元 / 100 亿美元估值——押的是上面那条完全相反的技术路线</h2>
@@ -373,7 +206,7 @@ td strong{color:#11181f}
     </div>
   </div>
 
-  <div class="sec-title" id="mini">顺带一提 · 4 条</div>
+  <div class="sec-title" id="mini" tabindex="-1" role="heading" aria-level="2">顺带一提 · 4 条</div>
   <div class="mini">
     <div class="m code">
       <h3>harness 自改进三则：4B 的「提议者」把它的 35B 老师赢了下去</h3>
@@ -393,7 +226,7 @@ td strong{color:#11181f}
     </div>
   </div>
 
-  <div class="sec-title" id="thread">与历史推送的对照关系</div>
+  <div class="sec-title" id="thread" tabindex="-1" role="heading" aria-level="2">与历史推送的对照关系</div>
   <div class="card">
     <div class="body">
       <table>
@@ -430,17 +263,13 @@ td strong{color:#11181f}
   <div class="foot">
     <div>AI 日报 · 2026-10-05 · 北京时间 11:10</div>
   </div>
-</div>
-<style>
-.wb-daily-nav{position:fixed;left:16px;bottom:16px;z-index:999;display:flex;gap:8px;align-items:center;
-background:rgba(15,39,64,.92);color:#fff;border-radius:999px;padding:7px 15px;font-size:13px;line-height:1.4;
-font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-box-shadow:0 6px 18px rgba(15,39,64,.28);backdrop-filter:blur(6px)}
-.wb-daily-nav a{color:#fff;text-decoration:none;opacity:.85}
-.wb-daily-nav a:hover{opacity:1;text-decoration:underline}
-.wb-daily-nav .wb-sep{opacity:.3}
-@media (max-width:640px){.wb-daily-nav{left:10px;bottom:10px;padding:6px 12px;font-size:12px}}
-</style>
-<div class="wb-daily-nav"><a href="/ai-daily/">← AI 日报</a><span class="wb-sep">|</span><a href="/ai-daily/2026-10-04.html">← 2026-10-04</a><span class="wb-sep">|</span><a href="/ai-daily/2026-10-07.html">2026-10-07 →</a></div>
-</body>
-</html>
+<nav class="post-nav" aria-label="相邻期数"><a class="post-nav-item" rel="prev" href="/ai-daily/2026-10-04.html"><span class="post-nav-label">上一期</span><span class="post-nav-title">← 2026-10-04</span></a><a class="post-nav-item post-nav-next" rel="next" href="/ai-daily/2026-10-07.html"><span class="post-nav-label">下一期</span><span class="post-nav-title">2026-10-07 →</span></a></nav></main></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    </script></body></html><script type="module">function e(){let e=location.hash||`#main`,t=/^#n\d+$/.test(e);for(let n of document.querySelectorAll(`.daily-toc a`)){let r=n.getAttribute(`href`);r===e||t&&r===`#main`?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}var t=document.querySelector(`.daily-layout`),n=document.querySelector(`.topbar`),r=document.querySelector(`.daily-sections`);if(t&&n&&r){let e=()=>{t.style.setProperty(`--daily-header`,`${n.offsetHeight}px`),t.style.setProperty(`--daily-sticky-nav`,`${r.offsetHeight}px`)};e();let i=new ResizeObserver(e);i.observe(n),i.observe(r)}e(),window.addEventListener(`hashchange`,e);</script>

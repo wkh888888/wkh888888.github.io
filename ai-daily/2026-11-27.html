@@ -1,190 +1,51 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 日报 · 2026-11-27 · AI Coding / 具身智能</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  background:#f5f6f8;color:#1c2024;line-height:1.65;-webkit-font-smoothing:antialiased;
-}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px 60px}
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 日报 · 2026-11-27 · walker</title><meta name="description" content="AI 工具公开用量账单，工厂机器人从两个工位练起。"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="walker" href="/rss.xml"><link rel="canonical" href="https://blog.walkerhua.com/ai-daily/2026-11-27.html"><meta property="og:type" content="website"><meta property="og:site_name" content="walker"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="AI 日报 · 2026-11-27 · walker"><meta property="og:description" content="AI 工具公开用量账单，工厂机器人从两个工位练起。"><meta property="og:url" content="https://blog.walkerhua.com/ai-daily/2026-11-27.html"><meta property="og:image" content="https://blog.walkerhua.com/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI 日报 · 2026-11-27 · walker"><meta name="twitter:description" content="AI 工具公开用量账单，工厂机器人从两个工位练起。"><meta name="twitter:image" content="https://blog.walkerhua.com/og-default.png"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"><link rel="stylesheet" href="/_astro/_date_.DdHo6are.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily" aria-current="true">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero hero-compact"><div class="hero-inner"><a class="daily-return" href="/ai-daily/">← AI 日报归档</a><div class="daily-masthead"><h1>AI 日报</h1><time datetime="2026-11-27">2026 年 11 月 27 日 · 周五</time></div><p class="daily-lead">AI 工具公开用量账单，工厂机器人从两个工位练起。</p></div></section><div class="daily-layout"><aside class="daily-toc" aria-label="日报目录"><p class="daily-toc-heading">目录</p><nav class="daily-sections" aria-label="日报章节"><a href="#main">主榜（5）</a><a href="#mini">速览（4）</a><a href="#thread">历史对照</a></nav><nav class="daily-stories" aria-label="主榜条目"><a href="#n1">① Karpathy 发布 USACiv</a><a href="#n2">② 腾讯混元 DFly2 复用缓存</a><a href="#n3">③ OpenAI／DeepSeek 计费</a><a href="#n4">④ 沃尔沃 Aeon 训练两工位</a><a href="#n5">⑤ KAREX-M 研发轮履底盘</a></nav></aside><main class="daily-content">
 
-/* Hero */
-.hero{
-  background:linear-gradient(135deg,#0f2740 0%,#1b4a6b 55%,#226b6b 100%);
-  color:#fff;padding:38px 0 30px;margin-bottom:26px;
-}
-.hero .wrap{padding-bottom:0}
-.hero h1{font-size:27px;font-weight:700;letter-spacing:-.3px;margin-bottom:8px}
-.hero .sub{font-size:14px;opacity:.82;margin-bottom:18px}
-.hero-meta{display:flex;flex-wrap:wrap;gap:8px}
-.chip{
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
-  border-radius:20px;padding:4px 13px;font-size:12.5px;
-}
+  <div class="sec-title" id="main" role="heading" aria-level="2" tabindex="-1">主榜 · 5 条</div>
 
-/* Nav */
-.nav{
-  position:sticky;top:0;z-index:20;background:rgba(245,246,248,.94);
-  backdrop-filter:blur(8px);border-bottom:1px solid #e2e5ea;margin-bottom:24px;
-}
-.nav-inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:7px;flex-wrap:wrap}
-.nav a{
-  color:#3d4752;text-decoration:none;font-size:12.5px;padding:5px 11px;
-  border-radius:6px;background:#fff;border:1px solid #e2e5ea;transition:.15s;
-}
-.nav a:hover{background:#1b4a6b;color:#fff;border-color:#1b4a6b}
-
-/* Section title */
-.sec-title{
-  font-size:13px;font-weight:700;color:#6b7683;letter-spacing:1.2px;
-  margin:30px 0 14px;padding-left:10px;border-left:3px solid #1b4a6b;
-}
-
-/* Card */
-.card{
-  background:#fff;border:1px solid #e4e7eb;border-radius:12px;
-  padding:20px 22px;margin-bottom:16px;box-shadow:0 1px 3px rgba(16,24,40,.05);
-}
-.card.coding{border-left:4px solid #2b6cb0}
-.card.embodied{border-left:4px solid #2f855a}
-.card.sec{border-left:4px solid #b03a3a}
-.card-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:4px;flex-wrap:wrap}
-.num{
-  flex:0 0 auto;width:24px;height:24px;border-radius:6px;color:#fff;
-  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;
-}
-.coding .num{background:#2b6cb0}
-.embodied .num{background:#2f855a}
-.sec .num{background:#b03a3a}
-.card h2{font-size:17.5px;font-weight:650;line-height:1.4;flex:1;min-width:220px}
-.tag{
-  font-size:11.5px;padding:3px 9px;border-radius:5px;white-space:nowrap;font-weight:600;
-}
-.tag.t-code{background:#e8f1fb;color:#1a5490}
-.tag.t-sec{background:#fdeaea;color:#a63d3d}
-.tag.t-emb{background:#e6f4ec;color:#276749}
-.src{font-size:12px;color:#8a94a0;margin-bottom:13px;padding-left:34px}
-.body{font-size:14.2px;color:#33404d}
-.body p{margin-bottom:10px}
-.body strong{color:#11181f;font-weight:650}
-.body code{
-  background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:12.5px;
-  font-family:"SF Mono",Menlo,Consolas,monospace;color:#b03060;
-}
-.body ul{margin:0 0 10px 18px}
-.body li{margin-bottom:5px}
-
-/* Why box */
-.why{
-  background:#f8fafc;border:1px dashed #c3ceda;border-radius:9px;
-  padding:12px 15px;margin-top:12px;font-size:13.5px;color:#33404d;
-}
-.why b{color:#1b4a6b;font-weight:700}
-.why p{margin-bottom:8px}
-.why p:last-child{margin-bottom:0}
-
-/* Caveat box */
-.caveat{
-  background:#fdf7f2;border:1px dashed #d9b382;border-radius:9px;
-  padding:12px 15px;margin-top:10px;font-size:13.3px;color:#5a4630;
-}
-.caveat b{color:#9c5a1e;font-weight:700}
-.caveat p{margin-bottom:8px}
-.caveat p:last-child{margin-bottom:0}
-
-/* Action box */
-.act{
-  background:#f2f8f4;border:1px dashed #b7ddc4;border-radius:9px;
-  padding:12px 15px;margin-top:10px;font-size:13.4px;color:#24503a;
-}
-.act b{color:#1f6b41;font-weight:700}
-.act p{margin-bottom:8px}
-.act p:last-child{margin-bottom:0}
-
-/* Table */
-table{width:100%;border-collapse:collapse;font-size:13.2px;margin:12px 0}
-th,td{border:1px solid #e4e7eb;padding:8px 11px;text-align:left;vertical-align:top}
-th{background:#f0f3f6;font-weight:650;color:#3d4752;white-space:nowrap}
-td strong{color:#11181f}
-
-/* Mini grid */
-.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.mini .m{
-  background:#fff;border:1px solid #e4e7eb;border-radius:10px;padding:14px 16px;
-  border-top:3px solid #8896a5;
-}
-.mini .m.code{border-top-color:#2b6cb0}
-.mini .m.emb{border-top-color:#2f855a}
-.mini .m.sec{border-top-color:#b03a3a}
-.mini h3{font-size:14px;font-weight:650;margin-bottom:6px;color:#11181f;line-height:1.45}
-.mini p{font-size:13px;color:#4a545f}
-
-/* Footer */
-.foot{
-  margin-top:36px;padding-top:18px;border-top:1px solid #e2e5ea;
-  font-size:12.3px;color:#8a94a0;text-align:center;line-height:1.8;
-}
-
-@media (max-width:600px){
-  .hero h1{font-size:21px}
-  .card{padding:16px 15px}
-  .src{padding-left:0}
-}
-</style>
-</head>
-
-<body>
-
-  <div class="hero">
-    <div class="wrap">
-      <h1>AI 日报 · 2026 年 11 月 27 日（周五）</h1>
-      <div class="sub">聚焦 AI Coding 与具身智能 · 5 条主榜 + 4 条速览</div>
-      <div class="hero-meta">
-        <span class="chip">AI Coding ×3</span>
-        <span class="chip">具身智能 ×2</span>
-        <span class="chip">今日主线：账本明码，能力下场</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="nav">
-    <div class="nav-inner">
-      <a href="#n1">① 真实数据成品</a>
-      <a href="#n2">② 复用已算的账</a>
-      <a href="#n3">③ 计费摆上台</a>
-      <a href="#n4">④ 进厂先训两工位</a>
-      <a href="#n5">⑤ 南极不走路</a>
-      <a href="#mini">速览</a>
-      <a href="#thread">对照关系</a>
-    </div>
-  </div>
-
-  <div class="wrap">
-
-  <div class="sec-title">主榜 · 5 条</div>
-
-  <div class="card coding" id="n1">
+  <div class="card coding" id="n1" tabindex="-1">
     <div class="card-head">
-      <div class="num">1</div>
-      <h2>让 agent 拿 31 个真实数据源做一张《文明》地图：7 小时写出 4.5 万行代码，最新鲜的样本不是游戏，而是数据对账</h2>
-      <span class="tag t-code">AI Coding · 长程产出</span>
+      <div class="card-meta">
+        <div class="num">1</div>
+        <span class="tag t-code">AI Coding · 长程产出</span>
+      </div>
+      <h2>Karpathy 用 31 个公开数据源做出 USACiv</h2>
     </div>
-    <div class="src">Karpathy 博客与 X（@karpathy）· karpathy.ai/usaciv · newfacedesign、AIstify 转述 · 本人自述口径</div>
     <div class="body">
-      <p>11 月 25 日美东晚间，Karpathy 放出一个可以点开玩的网页：<strong>USACiv</strong>——把真实美国套进《文明》的策略游戏界面。他用 Claude Code 桌面版、Opus 5.5 开 ultracode，耗时约 <strong>7 小时</strong>、产出约 <strong>4.5 万行代码</strong>，宣传片也是 Claude 做的。</p>
+      <p class="summary">把美国公开数据做成一张可交互的策略地图。</p>
       <ul>
-        <li><strong>数据源是真的：</strong>模型下载并解析了 31 个公开来源，含人口普查局、BEA、BLS、EIA、NOAA、USGS、国防部、国家公园管理局、FAA、FEMA 与 CDC；海拔、土地覆盖、GDP、就业、电厂、矿山、港口、机场、军事基地、货运流与灾害史，统一对账到 <strong>25 公里六边形网格</strong>上。</li>
+        <li><strong>数据处理：</strong>把不同来源的数据统一到 <strong>25 公里六边形网格</strong>。</li>
+        <li><strong>制作过程：</strong>据 Karpathy 自述，Claude Code 约 <strong>7 小时</strong>写出 <strong>4.5 万行代码</strong>。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        <a href="https://karpathy.ai/usaciv/">USACiv 项目</a>
+        <a href="https://x.com/karpathy/status/2125779541952246039">Karpathy 的 X 原帖</a>
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="https://aistify.com/karpathy-claude-code-usaciv-civilization-map/">AIStify</a>
+        <span>newfacedesign</span>
+      </span>
+    </footer>
+    <div class="body story-details">
+      <p>Karpathy 于 11 月 25 日美东晚间发布 USACiv。他用 Claude Code 桌面版运行 Opus 5.5，开启 ultracode，宣传片也由 Claude 制作。</p>
+      <ul>
+        <li><strong>覆盖范围：</strong>模型下载并解析了 31 个公开来源，含人口普查局、BEA、BLS、EIA、NOAA、USGS、国防部、国家公园管理局、FAA、FEMA 与 CDC；海拔、土地覆盖、GDP、就业、电厂、矿山、港口、机场、军事基地、货运流与灾害史。</li>
         <li><strong>游戏语言只是壳：</strong>黄金对应 GDP、区域对应当地产业专长、公民对应真实劳动力、奇观按游客量和研发经费选出国家公园与大学。他说圣何塞约四分之一的劳动者是工程师、程序员或科学家，全国是十四分之一。</li>
         <li><strong>规模：</strong>19 个观察图层、524 个都市 City View、9 个主题顾问，Explorer 可把 3100 多个县的任意一列拉成表格与散点图。代码 MIT 许可，数据与运行说明一并公开，发布一天浏览超 200 万、收藏约 1.3 万。</li>
       </ul>
     </div>
     <div class="why">
       <p><b>为什么值得关注：</b>这是本周最具体的一份「agent 长程产出到底能交付什么」实物。它的难点不在写代码，而在把 <strong>31 套口径各异的公共数据对账到同一套网格</strong>，再翻成自洽的游戏语义——数据整理、可视化与界面设计一次跑通。对照 11-21 速览① 那个 2.5 万行 Rust 操作系统，同样是把大代码量压进一个会话，这次多了一层真实数据的约束。</p>
-      <p>也接得上 11-22 ② 那笔反直觉的账：那边说用 agent 的开发者写代码多 25.5 倍、发布只多 30%。Karpathy 这次交出的是能直接点开、带数据的成品，而不是提交数。</p>
+      <p>也接得上 11-22 ③ 那笔反直觉的账：那边说用 agent 的开发者写代码多 25.5 倍、发布只多 30%。Karpathy 这次交出的是能直接点开、带数据的成品，而不是提交数。</p>
     </div>
     <div class="caveat">
       <p><b>需要留意：</b>这是可视化器，不是完整游戏，Karpathy 自己说可以继续扩成游戏；他也承认 Claude「决定跳过几个州和地区」。7 小时、4.5 万行是个人自述，不是可复现的通用基准，且他开的是 ultracode、用掉了大半周额度。数据各有条款，宗教图层需单独署名。把它当「一天能做出什么样的数据产品」的上限样本，别当成「七小时就能替代一个数据团队」。</p>
@@ -194,21 +55,23 @@ td strong{color:#11181f}
     </div>
   </div>
 
-  <div class="card coding" id="n2">
+  <div class="card coding" id="n2" tabindex="-1">
     <div class="card-head">
-      <div class="num">2</div>
+      <div class="card-meta">
+        <div class="num">2</div>
+        <span class="tag t-code">AI Coding · 推理效率</span>
+      </div>
       <h2>不换模型、不改输出，把长文与 Agent 的吐字速度最高拉快 4.2 倍：草稿模型直接复用主模型已经算好的缓存</h2>
-      <span class="tag t-code">AI Coding · 推理效率</span>
     </div>
-    <div class="src">腾讯混元官方公告与开源仓库 · arXiv:2611.34776 · GitHub Tencent/AngelSpec · 11-26 发布 · 官方自测口径</div>
     <div class="body">
-      <p>11 月 26 日，腾讯混元开源新一代投机采样草稿模型 <strong>DFly2</strong>。它不是新大模型，也不替换 Hy4 flash，更像挂在旁边的加速器：主模型权重不变、输出逐字一致，变的只是把原本串行的多次前向压成一次批量验证。</p>
+      <p class="summary">11 月 26 日，腾讯混元开源新一代投机采样草稿模型 <strong>DFly2</strong>。它不是新大模型，也不替换 Hy4 flash，更像挂在旁边的加速器：主模型权重不变、输出逐字一致，变的只是把原本串行的多次前向压成一次批量验证。</p>
       <ul>
         <li><strong>关键做法：</strong>草稿层的每个 KV 直接读配对稀疏层的缓存（KV Share），并只看该层 indexer 选出的至多 <strong>2048 个位置</strong>（Index Share）。于是草稿 token 最多关注约 2K 个 key，注意力开销与上下文长度脱钩，零额外 KV 显存；不参与 prefill，P 到 D 只多传一个末层隐状态。</li>
         <li><strong>成绩：</strong>19 个公开评测集上，单项最高 <strong>4.2 倍</strong>（AgentLongBench 64K、A12B），长上下文约 3.2 倍、Agentic 四项平均约 3.2 倍，比旧方案 DSpark 高约 25% 到 30%；Agentic 场景接收长度最高提升 68.5%，在 WorkBuddy 真实任务上领先 DSpark 10.4%。</li>
         <li><strong>工程账更值钱：</strong>128K 上下文、FP8 MLA 配置下，比单层 MTP 少传 98.5 MiB（约历史缓存载荷的 1.44%），两端各少存 98.5 MiB；32K 输入、512 输出、512 并发时，端到端输出吞吐比 MTP 高 <strong>26%</strong>。</li>
       </ul>
     </div>
+    <footer class="src"><span class="source-label">来源</span> · 腾讯混元官方公告与开源仓库 · arXiv:2611.34776 · GitHub Tencent/AngelSpec · 11-26 发布 · 官方自测口径</footer>
     <div class="why">
       <p><b>为什么值得关注：</b>长上下文这两年先解决「塞不塞得下」，现在开始解决「塞进去之后跑不跑得动」。DFly2 的思路不是再造一个聪明的小模型，而是把主模型<strong>已经算过、已经付过算力的 KV、稀疏索引、权重和末层隐状态</strong>挨个拿回来用。这跟 09-08 ① Spotify 的 shunt 是同一个命题的两半：那次在输入侧把读文件交给便宜模型，这次在解码侧不新增任何缓存。</p>
       <p>更关键的是它已在 DeepSeek-V4.1-Flash、GLM-5.3-Flash 和 Hy4 flash 三种稀疏实现上验证过，属于方法级开源，不是某一家的专属补丁。对把整个代码库、几十轮 agent 轨迹一次塞进模型的团队，这可能比再堆一倍参数更划算。</p>
@@ -221,20 +84,22 @@ td strong{color:#11181f}
     </div>
   </div>
 
-  <div class="card coding" id="n3">
+  <div class="card coding" id="n3" tabindex="-1">
     <div class="card-head">
-      <div class="num">3</div>
+      <div class="card-meta">
+        <div class="num">3</div>
+        <span class="tag t-code">AI Coding · 成本账本</span>
+      </div>
       <h2>OpenAI 承认 GPT-6.2 上线初期按折扣价计费：同样工作量 Astra 额度消耗快 40%，同日 DeepSeek 把单轮成本摆上账单</h2>
-      <span class="tag t-code">AI Coding · 成本账本</span>
     </div>
-    <div class="src">IT之家引 OpenAI Codex 与 ChatGPT 负责人 Sottiaux 表态，及 DeepSeek 网页端灰度页面 · 11-27 · 厂商口径</div>
     <div class="body">
-      <p>11 月 27 日两件小事凑成了同一条线。其一，针对用户抱怨「额度突然不耐用」，OpenAI 的 Sottiaux 承认 <strong>GPT-6.2 上线初期按折扣价计费</strong>；修复后完成同样的工作量，会消耗更多额度——<strong>Astra 触及使用上限的速度快 40%，Sol 快 25%</strong>。</p>
+      <p class="summary">11 月 27 日两件小事凑成了同一条线。其一，针对用户抱怨「额度突然不耐用」，OpenAI 的 Sottiaux 承认 <strong>GPT-6.2 上线初期按折扣价计费</strong>；修复后完成同样的工作量，会消耗更多额度——<strong>Astra 触及使用上限的速度快 40%，Sol 快 25%</strong>。</p>
       <ul>
         <li>OpenAI 表示不追溯扣费，向 Go、Plus、Pro、Business 各提供一次额度重置；12 月 31 日前 Business 用户可免费使用 Fast Mode。</li>
         <li>其二，DeepSeek 在网页端与 App 灰度「本轮消耗额度」详情：按输入缓存命中（0.02 元／百万 tokens）、缓存未命中（1 元）、输出（4 元）三档展示用量与折合金额，价格与 API 持平，个人对话仍免费；页面底部同时显示上下文占用进度。</li>
       </ul>
     </div>
+    <footer class="src"><span class="source-label">来源</span> · IT之家引 OpenAI Codex 与 ChatGPT 负责人 Sottiaux 表态，及 DeepSeek 网页端灰度页面 · 11-27 · 厂商口径</footer>
     <div class="why">
       <p><b>为什么值得关注：</b>成本正从黑箱变成明账。一边是被迫纠偏的折扣计费——用起来「变贵」其实是回到原价；一边是主动把单轮 token 用量和金额摊给用户，连上下文占用进度一起显示。接 11-25 ① 那笔「同一模型单任务账单差 5.6 倍」，那次是第三方量出不同外壳的成本差，这次是厂商直接把账单放到使用界面上。</p>
       <p>对用 agent 跑长任务的人，这件事的实用价值很高：当长对话的成本和容量上限变得可见，你才有数据决定该压缩上下文、换缓存策略，还是干脆换个模型。</p>
@@ -247,21 +112,23 @@ td strong{color:#11181f}
     </div>
   </div>
 
-  <div class="card embodied" id="n4">
+  <div class="card embodied" id="n4" tabindex="-1">
     <div class="card-head">
-      <div class="num">4</div>
+      <div class="card-meta">
+        <div class="num">4</div>
+        <span class="tag t-emb">具身智能 · 工厂验证</span>
+      </div>
       <h2>首批人形机器人运进汽车工厂，但先只干两个工位的活：沃尔沃让 Aeon 用模仿学习练取放，2027 年才谈真实工况上岗</h2>
-      <span class="tag t-emb">具身智能 · 工厂验证</span>
     </div>
-    <div class="src">IT之家、The Next Web · 11-26 · Hexagon 提供本体 · 厂商计划口径</div>
     <div class="body">
-      <p>沃尔沃已把首批 <strong>Aeon</strong> 人形机器人运进比利时根特工厂，目前用模仿学习训练它们完成零件的高精度取放，计划自 <strong>2027 年上半年</strong>起在真实工况下逐步上岗。</p>
+      <p class="summary">沃尔沃已把首批 <strong>Aeon</strong> 人形机器人运进比利时根特工厂，目前用模仿学习训练它们完成零件的高精度取放，计划自 <strong>2027 年上半年</strong>起在真实工况下逐步上岗。</p>
       <ul>
         <li><strong>本体参数：</strong>由 Hexagon 提供，高约 1.6 米、重 60 公斤、最高时速 8.6 公里，靠轮子移动，最大搬运 10 公斤。</li>
         <li><strong>训练路径：</strong>从两个固定工位起步，逐步增加零件数量、扩大移动范围，并与工厂现有自动化系统交互。</li>
         <li><strong>公司口径：</strong>沃尔沃首席制造官 Nilsson 说，人形设计让它可以直接融入现有生产流程，目标是承担体力消耗最大的工作。</li>
       </ul>
     </div>
+    <footer class="src"><span class="source-label">来源</span> · IT之家、The Next Web · 11-26 · Hexagon 提供本体 · 厂商计划口径</footer>
     <div class="why">
       <p><b>为什么值得关注：</b>汽车工厂仍是人形机器人最现实的验证场——工位标准、安全体系完备、人工成本明确，比家庭场景更早能算出账。这条的价值不在机器人会走，而在它<strong>从两个固定工位起步、先模仿学习再谈上岗</strong>的节奏：把「进厂」拆成训练、试点、正式部署三段，而不是发布会一次演示到位。对照 11-22 速览④ 精灵 G2 进手机测试产线，那边是 3C 工序，这次是汽车零件取放，同样是拿具体工位当考卷。</p>
       <p>它也接得上 11-23 速览④ 那条逻辑：agent 进车间前先在虚拟副本里改、工程师审完证据才准动手。这边是机器人在现场里先学，但同样没有跳过验证。</p>
@@ -274,21 +141,23 @@ td strong{color:#11181f}
     </div>
   </div>
 
-  <div class="card embodied" id="n5">
+  <div class="card embodied" id="n5" tabindex="-1">
     <div class="card-head">
-      <div class="num">5</div>
+      <div class="card-meta">
+        <div class="num">5</div>
+        <span class="tag t-emb">具身智能 · 极端环境</span>
+      </div>
       <h2>南极不需要会走路的机器人：韩国把底盘做成轮履可切换，目标一次补给跑 200 公里、机械臂搬 100 公斤</h2>
-      <span class="tag t-emb">具身智能 · 极端环境</span>
     </div>
-    <div class="src">韩国机器人融合技术研究院（KIRO）项目公告 · 硅基纵横、今日头条 11-27 转述 · 研发目标口径</div>
     <div class="body">
-      <p>韩国机器人融合技术研究院启动极端环境作业机器人平台 <strong>KAREX-M</strong> 研发。它的思路很反潮流：不追求双足人形，而是采用<strong>轮式、履带式可切换底盘</strong>，配液压机械臂与双臂操作系统，面向南极等极端环境做设备运输、安装和维护。</p>
+      <p class="summary">韩国机器人融合技术研究院启动极端环境作业机器人平台 <strong>KAREX-M</strong> 研发。它的思路很反潮流：不追求双足人形，而是采用<strong>轮式、履带式可切换底盘</strong>，配液压机械臂与双臂操作系统，面向南极等极端环境做设备运输、安装和维护。</p>
       <ul>
         <li><strong>项目周期：</strong>2026 年至 2030 年 12 月，获政府 60 亿韩元资金支持。</li>
         <li><strong>硬指标：</strong>单次补给后在 100 公里半径内实现 <strong>200 公里移动</strong>；机械臂在 3 米作业范围内操作总重 <strong>100 公斤</strong>的物体。</li>
         <li><strong>不是从零开始：</strong>建立在第一代 KAREX 的南极实测之上——2024 年曾在南极单次自主行驶 54 公里，30 天累计 267.74 公里。</li>
       </ul>
     </div>
+    <footer class="src"><span class="source-label">来源</span> · 韩国机器人融合技术研究院（KIRO）项目公告 · 硅基纵横、今日头条 11-27 转述 · 研发目标口径</footer>
     <div class="why">
       <p><b>为什么值得关注：</b>这是对「具身智能＝人形机器人」的一个有用反例。南极真正需要的是可靠的长距离移动、运输和安装，不是像人一样走路；轮履可切换加液压臂，恰好对准这些约束。它有上一代机器人在南极跑出来的里程数据打底，不是纯概念。接 11-20 ⑤ 那句「叙事从跑得快跳得高转向能不能稳定交付」，这边直接给的是公里数和公斤数。</p>
       <p>跟 11-25 ⑤ 灵掘 2.0 也是同一个方向的两面：那边用空铲率量化「活干完没」，这边用移动半径和负载量化「能不能在这种地方干活」。场景定义能力，而不是能力去找场景。</p>
@@ -301,7 +170,7 @@ td strong{color:#11181f}
     </div>
   </div>
 
-  <div class="sec-title" id="mini">速览 · 4 条</div>
+  <div class="sec-title" id="mini" role="heading" aria-level="2" tabindex="-1">速览 · 4 条</div>
 
   <div class="mini">
     <div class="m sec">
@@ -322,7 +191,7 @@ td strong{color:#11181f}
     </div>
   </div>
 
-  <div class="sec-title" id="thread">对照关系 · 与往期同一条线走到哪</div>
+  <div class="sec-title" id="thread" role="heading" aria-level="2" tabindex="-1">历史对照 · 与往期同一条线走到哪</div>
 
   <table>
     <tr><th>本期条目</th><th>历史条目</th><th>关系</th></tr>
@@ -333,7 +202,7 @@ td strong{color:#11181f}
     </tr>
     <tr>
       <td>主榜① 产出与发布</td>
-      <td>11-22 ② MIT 追踪三大应用商店后给出反直觉的一笔账：用自主 agent 的开发者写代码多 25.5 倍</td>
+      <td>11-22 ③ MIT 追踪三大应用商店后给出反直觉的一笔账：用自主 agent 的开发者写代码多 25.5 倍</td>
       <td>同一命题的正反两面：那边产出多但发布只多 30%，这次交出的是带数据的完整成品</td>
     </tr>
     <tr>
@@ -403,17 +272,13 @@ td strong{color:#11181f}
   <div class="foot">
     <div>AI 日报 · 2026-11-27 · 北京时间 10:09</div>
   </div>
-</div>
-<style>
-.wb-daily-nav{position:fixed;left:16px;bottom:16px;z-index:999;display:flex;gap:8px;align-items:center;
-background:rgba(15,39,64,.92);color:#fff;border-radius:999px;padding:7px 15px;font-size:13px;line-height:1.4;
-font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-box-shadow:0 6px 18px rgba(15,39,64,.28);backdrop-filter:blur(6px)}
-.wb-daily-nav a{color:#fff;text-decoration:none;opacity:.85}
-.wb-daily-nav a:hover{opacity:1;text-decoration:underline}
-.wb-daily-nav .wb-sep{opacity:.3}
-@media (max-width:640px){.wb-daily-nav{left:10px;bottom:10px;padding:6px 12px;font-size:12px}}
-</style>
-<div class="wb-daily-nav"><a href="/ai-daily/">← AI 日报</a><span class="wb-sep">|</span><a href="/ai-daily/2026-11-26.html">← 2026-11-26</a></div>
-</body>
-</html>
+<nav class="post-nav" aria-label="相邻期数"><a class="post-nav-item" rel="prev" href="/ai-daily/2026-11-26.html"><span class="post-nav-label">上一期</span><span class="post-nav-title">← 2026-11-26</span></a><a class="post-nav-item post-nav-next" rel="next" href="/ai-daily/2026-11-28.html"><span class="post-nav-label">下一期</span><span class="post-nav-title">2026-11-28 →</span></a></nav></main></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    </script></body></html><script type="module">function e(){let e=location.hash||`#main`,t=/^#n\d+$/.test(e);for(let n of document.querySelectorAll(`.daily-toc a`)){let r=n.getAttribute(`href`);r===e||t&&r===`#main`?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}var t=document.querySelector(`.daily-layout`),n=document.querySelector(`.topbar`),r=document.querySelector(`.daily-sections`);if(t&&n&&r){let e=()=>{t.style.setProperty(`--daily-header`,`${n.offsetHeight}px`),t.style.setProperty(`--daily-sticky-nav`,`${r.offsetHeight}px`)};e();let i=new ResizeObserver(e);i.observe(n),i.observe(r)}e(),window.addEventListener(`hashchange`,e);</script>

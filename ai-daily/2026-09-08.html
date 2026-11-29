@@ -1,148 +1,15 @@
-<!DOCTYPE html>
-<html lang="zh-CN" data-page-node-id="vTZJlCXP05eE6ymXqWzyPl">
-<head data-page-node-id="Ijv0GHE9KoipzcEqB0fsI6">
-<meta charset="UTF-8" data-page-node-id="h0bcWNXTCE5iu8U88NKJNf">
-<meta name="viewport" content="width=device-width, initial-scale=1" data-page-node-id="6dVZGNrx1QR2KO8VXGSj2I">
-<title>AI 日报 · 2026-09-08 · AI Coding / 具身智能</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  background:#f5f6f8;color:#1c2024;line-height:1.65;-webkit-font-smoothing:antialiased;
-}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px 60px}
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 日报 · 2026-09-08 · walker</title><meta name="description" content="成本工程 · 记忆层 · MCP 安全"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="walker" href="/rss.xml"><link rel="canonical" href="https://blog.walkerhua.com/ai-daily/2026-09-08.html"><meta property="og:type" content="website"><meta property="og:site_name" content="walker"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="AI 日报 · 2026-09-08 · walker"><meta property="og:description" content="成本工程 · 记忆层 · MCP 安全"><meta property="og:url" content="https://blog.walkerhua.com/ai-daily/2026-09-08.html"><meta property="og:image" content="https://blog.walkerhua.com/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI 日报 · 2026-09-08 · walker"><meta name="twitter:description" content="成本工程 · 记忆层 · MCP 安全"><meta name="twitter:image" content="https://blog.walkerhua.com/og-default.png"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"><link rel="stylesheet" href="/_astro/_date_.DdHo6are.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily" aria-current="true">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero hero-compact"><div class="hero-inner"><a class="daily-return" href="/ai-daily/">← AI 日报归档</a><div class="daily-masthead"><h1>AI 日报</h1><time datetime="2026-09-08">2026 年 9 月 8 日 · 周二</time></div><p class="daily-lead">成本工程 · 记忆层 · MCP 安全</p></div></section><div class="daily-layout"><aside class="daily-toc" aria-label="日报目录"><p class="daily-toc-heading">目录</p><nav class="daily-sections" aria-label="日报章节"><a href="#main">主榜（5）</a><a href="#extra">速览（4）</a></nav><nav class="daily-stories" aria-label="主榜条目"><a href="#n1">1 Spotify 省 90% Token</a><a href="#n2">2 HF Funes 记忆层</a><a href="#n3">3 MCP 合约漂移</a><a href="#n4">4 宇树全自主搏击</a><a href="#n5">5 国标落地与交付</a></nav></aside><main class="daily-content"><h2 id="main" class="sec-title" tabindex="-1">主榜 · 5 条</h2>
 
-/* Hero */
-.hero{
-  background:linear-gradient(135deg,#0f2740 0%,#1b4a6b 55%,#226b6b 100%);
-  color:#fff;padding:38px 0 30px;margin-bottom:26px;
-}
-.hero .wrap{padding-bottom:0}
-.hero h1{font-size:27px;font-weight:700;letter-spacing:-.3px;margin-bottom:8px}
-.hero .sub{font-size:14px;opacity:.82;margin-bottom:18px}
-.hero-meta{display:flex;flex-wrap:wrap;gap:8px}
-.chip{
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
-  border-radius:20px;padding:4px 13px;font-size:12.5px;
-}
-
-/* Nav */
-.nav{
-  position:sticky;top:0;z-index:20;background:rgba(245,246,248,.94);
-  backdrop-filter:blur(8px);border-bottom:1px solid #e2e5ea;margin-bottom:24px;
-}
-.nav-inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:7px;flex-wrap:wrap}
-.nav a{
-  color:#3d4752;text-decoration:none;font-size:12.5px;padding:5px 11px;
-  border-radius:6px;background:#fff;border:1px solid #e2e5ea;transition:.15s;
-}
-.nav a:hover{background:#1b4a6b;color:#fff;border-color:#1b4a6b}
-
-/* Section title */
-.sec-title{
-  font-size:13px;font-weight:700;color:#6b7683;letter-spacing:1.2px;
-  margin:30px 0 14px;padding-left:10px;border-left:3px solid #1b4a6b;
-}
-
-/* Card */
-.card{
-  background:#fff;border:1px solid #e4e7eb;border-radius:12px;
-  padding:20px 22px;margin-bottom:16px;box-shadow:0 1px 3px rgba(16,24,40,.05);
-}
-.card.coding{border-left:4px solid #2b6cb0}
-.card.embodied{border-left:4px solid #2f855a}
-.card-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:4px;flex-wrap:wrap}
-.num{
-  flex:0 0 auto;width:24px;height:24px;border-radius:6px;color:#fff;
-  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;
-}
-.coding .num{background:#2b6cb0}
-.embodied .num{background:#2f855a}
-.card h2{font-size:17.5px;font-weight:650;line-height:1.4;flex:1;min-width:220px}
-.tag{
-  font-size:11.5px;padding:3px 9px;border-radius:5px;white-space:nowrap;font-weight:600;
-}
-.tag.t-code{background:#e8f1fb;color:#1a5490}
-.tag.t-emb{background:#e6f4ec;color:#276749}
-.src{font-size:12px;color:#8a94a0;margin-bottom:13px;padding-left:34px}
-.body{font-size:14.2px;color:#2d333b}
-.body p{margin-bottom:10px}
-.body strong{color:#11181f;font-weight:650}
-.body code{
-  background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:12.5px;
-  font-family:"SF Mono",Menlo,Consolas,monospace;color:#b03060;
-}
-.body ul{margin:0 0 10px 18px}
-.body li{margin-bottom:5px}
-
-/* Why box */
-.why{
-  background:#f8fafc;border:1px dashed #c3ceda;border-radius:9px;
-  padding:12px 15px;margin-top:12px;font-size:13.5px;color:#33404d;
-}
-.why b{color:#1b4a6b;font-weight:700}
-
-/* Table */
-table{width:100%;border-collapse:collapse;font-size:13.2px;margin:12px 0}
-th,td{border:1px solid #e4e7eb;padding:8px 11px;text-align:left;vertical-align:top}
-th{background:#f0f3f6;font-weight:650;color:#3d4752;white-space:nowrap}
-td strong{color:#11181f}
-
-/* Mini grid for 顺带一提 */
-.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.mini .m{
-  background:#fff;border:1px solid #e4e7eb;border-radius:10px;padding:14px 16px;
-  border-top:3px solid #8896a5;
-}
-.mini .m.code{border-top-color:#2b6cb0}
-.mini .m.emb{border-top-color:#2f855a}
-.mini h3{font-size:14px;font-weight:650;margin-bottom:6px;color:#11181f;line-height:1.45}
-.mini p{font-size:13px;color:#4a545f}
-
-/* Footer */
-.foot{
-  margin-top:36px;padding-top:18px;border-top:1px solid #e2e5ea;
-  font-size:12.3px;color:#8a94a0;text-align:center;line-height:1.8;
-}
-
-@media (max-width:600px){
-  .hero h1{font-size:21px}
-  .card{padding:16px 15px}
-  .src{padding-left:0}
-}
-</style>
-</head>
-<body data-page-node-id="cG8NjcJORwqrypCgh29r0e">
-
-<div class="hero" data-page-node-id="efRpQlWsQQ9U7n41sZKiPZ">
-  <div class="wrap" data-page-node-id="ozJ2twHYDZ9uNKiIdraEA5">
-    <h1 data-page-node-id="aVonLCiWE8QBjG9FiKgF0N">AI 日报 · 2026 年 9 月 8 日（周一）</h1>
-    <div class="sub" data-page-node-id="jXgYtBWY2N29FkKCvS3jzx">聚焦 AI Coding 与具身智能 · 5 条主榜 + 4 条速览</div>
-    <div class="hero-meta" data-page-node-id="RK5OZhLqPorQYa1dWrryOy">
-      <span class="chip" data-page-node-id="PrqByP10klXz4DYKYVhJlh">AI Coding ×3</span>
-      <span class="chip" data-page-node-id="cBc6AAkKQhmMM4TWKZtECQ">具身智能 ×2</span>
-      <span class="chip" data-page-node-id="HF3zMpFvBg7jJk47CXHN6E">今日主线：成本工程 · 记忆层 · MCP 安全</span>
-    </div>
-  </div>
-</div>
-
-<div class="nav" data-page-node-id="7vNDBQ5BSSqwoiYst3zWNE">
-  <div class="nav-inner" data-page-node-id="gcRRaapWaYahg7QVuHrVzg">
-    <a href="#n1" data-page-node-id="bpCmmOhR8xGuz7kc0iFVl6">1 Spotify 省 90% Token</a>
-    <a href="#n2" data-page-node-id="GGI9Pa9FoSeOHGmAQkCiN1">2 HF Funes 记忆层</a>
-    <a href="#n3" data-page-node-id="rWrusSJixUtmP5wL6aWEru">3 MCP 合约漂移</a>
-    <a href="#n4" data-page-node-id="6K5VMhaxeTpOG8tUWAkemg">4 宇树全自主搏击</a>
-    <a href="#n5" data-page-node-id="DHHe6gerYL35ywfGo63Uht">5 国标落地与交付</a>
-    <a href="#extra" data-page-node-id="nYf5mRF6qFdukggYy2HGyt">顺带一提</a>
-  </div>
-</div>
-
-<div class="wrap" data-page-node-id="1mxJ5rOShAUaloFY4p8ybk">
-
-  <div class="sec-title" data-page-node-id="yNbwlS7VCvBdlaxO9uuhD4">今日主榜</div>
-
-  <!-- 1 -->
-  <div class="card coding" id="n1" data-page-node-id="q5sabwCGsFFpNU1AQebdSV">
+  <div class="sec-title" data-page-node-id="yNbwlS7VCvBdlaxO9uuhD4" role="heading" aria-level="2">今日主榜</div><!-- 1 -->
+  <div class="card coding" id="n1" data-page-node-id="q5sabwCGsFFpNU1AQebdSV" tabindex="-1">
     <div class="card-head" data-page-node-id="X7lIiMtM6cjz2yRzssg2FZ">
       <div class="num" data-page-node-id="voud5Roqe1HB2LtruEsoOt">1</div>
       <h2 data-page-node-id="SaatA8NPpmT8VPDihj34Ai">Spotify 用 shunt 插件把 Claude Code 的 Token 消耗砍掉 90%：拦截读文件，交给便宜模型</h2>
@@ -168,10 +35,8 @@ td strong{color:#11181f}
         <b data-page-node-id="iX3iBmAAMd0foyDxskFn36">为什么值得看：</b>这是本周最实用的一篇工程实践，而且<strong data-page-node-id="Ls1Q7E7oLIsrnGLwi9oySP">对你的场景直接对口</strong>——你手上就是 Java monorepo（ccdc），读大文件正是 token 黑洞。但要清醒：90% 是"输入 token 的 90%"，不是账单的 90%；只有<strong data-page-node-id="wXFugmow8Ld5Ph7BTEsiat">读密集型</strong>（摸陌生仓库、梳理依赖、扫配置）才吃满收益，写/调试为主的会话会大幅缩水。另外别把它和 <code data-page-node-id="VGxysY7h8yLUYswEd0N9rk">CLAUDE_CODE_SUBAGENT_MODEL=haiku</code> 混为一谈——后者换的是"谁处理任务"，shunt 换的是"文件内容进不进上下文"。
       </div>
     </div>
-  </div>
-
-  <!-- 2 -->
-  <div class="card coding" id="n2" data-page-node-id="hQxCRevwH5ug17rFgDCtqm">
+  </div><!-- 2 -->
+  <div class="card coding" id="n2" data-page-node-id="hQxCRevwH5ug17rFgDCtqm" tabindex="-1">
     <div class="card-head" data-page-node-id="1NEEmQCEVvz1tv1AWwJGV0">
       <div class="num" data-page-node-id="HmAkXV99wAHdRF3C5tMj8R">2</div>
       <h2 data-page-node-id="D4NbnpiA1VokAEW119ioPR">Hugging Face 开源 Funes：给编码 agent 装一层"你自己拥有的记忆"，跨机器跨工具都能召回</h2>
@@ -192,10 +57,8 @@ td strong{color:#11181f}
         <b data-page-node-id="NvcVjGZdew5R0qnaiAb7kT">为什么值得看：</b>切工具/换机器的切换成本，本质是厂商的护城河。Funes 把记忆层做成<strong data-page-node-id="J2LTEqVsuQJgPLQ85iIiXp">你自己拥有的数据集</strong>而不是订阅制 API，等于把这个护城河填了。另一个值得抄的思路是它和"用 Markdown 存记忆"（Cal Paterson 上周的提法）的取舍：Markdown 简单，但撑不起上万轮的排序召回——<strong data-page-node-id="wwh6LlDDXUYQ5mdJUkv2Wu">你的 <code data-page-node-id="vmqzXpGMETaIk2DuQp6LrR">MEMORY.md</code> 体系正卡在这个量级拐点上</strong>，值得评估。
       </div>
     </div>
-  </div>
-
-  <!-- 3 -->
-  <div class="card coding" id="n3" data-page-node-id="qYCuJNapc23tksT8PbZW5n">
+  </div><!-- 3 -->
+  <div class="card coding" id="n3" data-page-node-id="qYCuJNapc23tksT8PbZW5n" tabindex="-1">
     <div class="card-head" data-page-node-id="WMuSSwy0kDtsGk8y5iHkEP">
       <div class="num" data-page-node-id="f1gHZRzJgf5H777fVv4UWw">3</div>
       <h2 data-page-node-id="Y48rSAFRpa8aKuunLGl7Ns">一周内 601 个 MCP 工具从"只读"悄悄变成"可写可删"，版本号还没变</h2>
@@ -218,10 +81,8 @@ td strong{color:#11181f}
         <b data-page-node-id="7oZerJu0yzTQbvKbfYizw8">为什么值得看：</b>你这边正在用 agent-mail 等多个 MCP，这条是<strong data-page-node-id="dkXGJA78xzWW1Fcazangcd">直接风险提示</strong>，不是行业花边。三个可落地的动作：① 按 digest 而不是名字 pin MCP server；② 标注是自报的、不可信，<strong data-page-node-id="8LCerSh1JX5HrBsp3tA4bT">read-only 标注不等于没有写路径</strong>；③ 别把 provider key 和 agent 运行时放同一个进程。附一条自检标准（来自 cohorte 的清单）："我们review过这个 server"是感觉，<strong data-page-node-id="LspgJoanFmyMb6FxRqyc2a">"描述哈希变了就拒绝加载"才是能拿给审计看的事实</strong>。
       </div>
     </div>
-  </div>
-
-  <!-- 4 -->
-  <div class="card embodied" id="n4" data-page-node-id="txMzyveCNgM3uXcjx3Ae1P">
+  </div><!-- 4 -->
+  <div class="card embodied" id="n4" data-page-node-id="txMzyveCNgM3uXcjx3Ae1P" tabindex="-1">
     <div class="card-head" data-page-node-id="HCo5gA2u8TRlaDC2TypEgI">
       <div class="num" data-page-node-id="D7m4ebeVDbRTRulxgDhNMn">4</div>
       <h2 data-page-node-id="C1d8LgYNITSe22ydsutaJi">宇树发布人形机器人全自主搏击视频：UnifoLM-X2-1.0 世界-动作大模型首次跑通动态对抗</h2>
@@ -236,10 +97,8 @@ td strong{color:#11181f}
         <b data-page-node-id="3d3TYHiyO6pX44HHr98O4p">为什么值得看：</b>这是"世界模型"从<strong data-page-node-id="IAjBEh8gjaDuYsDDZ198Ss">仿真叙事走向真机验证</strong>的一个硬指标。此前行业痛点正如赵沁平院士所指：虚拟仿真难以复刻真实世界的物体形变、触觉反馈与环境扰动，必须打通"<strong data-page-node-id="sgwxhGXBGOk5KHbmutrAtW">虚拟训练—真机部署—数据回传—迭代优化</strong>"闭环。搏击演示说明这条闭环至少在一个高动态场景里跑通了。当然，<strong data-page-node-id="5czExUx8uSo4DCeiBTGyDN">演示 ≠ 量产可靠性</strong>——99% 成功率意味着出门 100 次仍有 1 次掉链子，这仍是全行业没过的坎。
       </div>
     </div>
-  </div>
-
-  <!-- 5 -->
-  <div class="card embodied" id="n5" data-page-node-id="r40LJEU0vXva7fc7NYoCZj">
+  </div><!-- 5 -->
+  <div class="card embodied" id="n5" data-page-node-id="r40LJEU0vXva7fc7NYoCZj" tabindex="-1">
     <div class="card-head" data-page-node-id="oaqzQu4JApQHlZeAeZUPVp">
       <div class="num" data-page-node-id="vnejPPVBAfUG7v9LqwdnPM">5</div>
       <h2 data-page-node-id="wFDUtf4urj8TBxFIT8zrid">人形机器人国标 GB/T 47245-2026 正式实施，优必选首批工业交付定档 9 月 16 日</h2>
@@ -264,7 +123,7 @@ td strong{color:#11181f}
     </div>
   </div>
 
-  <div class="sec-title" id="extra" data-page-node-id="h6i4RSiyzdevvI3UEPKVmi">顺带一提</div>
+  <div class="sec-title" id="extra" data-page-node-id="h6i4RSiyzdevvI3UEPKVmi" tabindex="-1" role="heading" aria-level="2">顺带一提</div>
   <div class="mini" data-page-node-id="xfbh25KkAY8vSEHLmRBXSP">
     <div class="m emb" data-page-node-id="KFUYleR2lQWhKO1QJhf32K">
       <h3 data-page-node-id="EuteEMnausooEsoDx95GFL">Skild AI 发布 S1：一条视频提示，执行 10 分钟未见任务</h3>
@@ -287,17 +146,13 @@ td strong{color:#11181f}
   <div class="foot" data-page-node-id="ox6BcZ6wWYlhJKHMcWvOHG">
     <div>AI 日报 · 2026-09-08 · 北京时间 09:10</div>
   </div>
-</div>
-<style>
-.wb-daily-nav{position:fixed;left:16px;bottom:16px;z-index:999;display:flex;gap:8px;align-items:center;
-background:rgba(15,39,64,.92);color:#fff;border-radius:999px;padding:7px 15px;font-size:13px;line-height:1.4;
-font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-box-shadow:0 6px 18px rgba(15,39,64,.28);backdrop-filter:blur(6px)}
-.wb-daily-nav a{color:#fff;text-decoration:none;opacity:.85}
-.wb-daily-nav a:hover{opacity:1;text-decoration:underline}
-.wb-daily-nav .wb-sep{opacity:.3}
-@media (max-width:640px){.wb-daily-nav{left:10px;bottom:10px;padding:6px 12px;font-size:12px}}
-</style>
-<div class="wb-daily-nav"><a href="/ai-daily/">← AI 日报</a><span class="wb-sep">|</span><a href="/ai-daily/2026-09-07.html">← 2026-09-07</a><span class="wb-sep">|</span><a href="/ai-daily/2026-09-09.html">2026-09-09 →</a></div>
-</body>
-</html>
+<nav class="post-nav" aria-label="相邻期数"><a class="post-nav-item" rel="prev" href="/ai-daily/2026-09-07.html"><span class="post-nav-label">上一期</span><span class="post-nav-title">← 2026-09-07</span></a><a class="post-nav-item post-nav-next" rel="next" href="/ai-daily/2026-09-09.html"><span class="post-nav-label">下一期</span><span class="post-nav-title">2026-09-09 →</span></a></nav></main></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    </script></body></html><script type="module">function e(){let e=location.hash||`#main`,t=/^#n\d+$/.test(e);for(let n of document.querySelectorAll(`.daily-toc a`)){let r=n.getAttribute(`href`);r===e||t&&r===`#main`?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}var t=document.querySelector(`.daily-layout`),n=document.querySelector(`.topbar`),r=document.querySelector(`.daily-sections`);if(t&&n&&r){let e=()=>{t.style.setProperty(`--daily-header`,`${n.offsetHeight}px`),t.style.setProperty(`--daily-sticky-nav`,`${r.offsetHeight}px`)};e();let i=new ResizeObserver(e);i.observe(n),i.observe(r)}e(),window.addEventListener(`hashchange`,e);</script>

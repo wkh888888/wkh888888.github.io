@@ -1,155 +1,15 @@
-<!DOCTYPE html>
-<html lang="zh-CN" data-page-node-id="5y99zTSH9p3nFby00z2OAK">
-<head data-page-node-id="pO0qiIgPAlwddoGiSXX0DT">
-<meta charset="UTF-8" data-page-node-id="9xGwGyjq8BiXjZi9Qy6O05">
-<meta name="viewport" content="width=device-width, initial-scale=1" data-page-node-id="lykTwOfL4ZXwu8fZDuAhAH">
-<title>AI 日报 · 2026-09-09 · AI Coding / 具身智能</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  background:#f5f6f8;color:#1c2024;line-height:1.65;-webkit-font-smoothing:antialiased;
-}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px 60px}
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 日报 · 2026-09-09 · walker</title><meta name="description" content="验证优先 · 规格工程 · 部署后学习"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="walker" href="/rss.xml"><link rel="canonical" href="https://blog.walkerhua.com/ai-daily/2026-09-09.html"><meta property="og:type" content="website"><meta property="og:site_name" content="walker"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="AI 日报 · 2026-09-09 · walker"><meta property="og:description" content="验证优先 · 规格工程 · 部署后学习"><meta property="og:url" content="https://blog.walkerhua.com/ai-daily/2026-09-09.html"><meta property="og:image" content="https://blog.walkerhua.com/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI 日报 · 2026-09-09 · walker"><meta name="twitter:description" content="验证优先 · 规格工程 · 部署后学习"><meta name="twitter:image" content="https://blog.walkerhua.com/og-default.png"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"><link rel="stylesheet" href="/_astro/_date_.DdHo6are.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily" aria-current="true">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero hero-compact"><div class="hero-inner"><a class="daily-return" href="/ai-daily/">← AI 日报归档</a><div class="daily-masthead"><h1>AI 日报</h1><time datetime="2026-09-09">2026 年 9 月 9 日 · 周三</time></div><p class="daily-lead">验证优先 · 规格工程 · 部署后学习</p></div></section><div class="daily-layout"><aside class="daily-toc" aria-label="日报目录"><p class="daily-toc-heading">目录</p><nav class="daily-sections" aria-label="日报章节"><a href="#main">主榜（5）</a><a href="#mini">速览（4）</a></nav><nav class="daily-stories" aria-label="主榜条目"><a href="#n1">① Cognition 480 亿</a><a href="#n2">② AI 原生 SDLC</a><a href="#n3">③ Astra + Navier-Stokes</a><a href="#n4">④ 具身 ICL</a><a href="#n5">⑤ 外滩大会真干活</a></nav></aside><main class="daily-content">
 
-/* Hero */
-.hero{
-  background:linear-gradient(135deg,#0f2740 0%,#1b4a6b 55%,#226b6b 100%);
-  color:#fff;padding:38px 0 30px;margin-bottom:26px;
-}
-.hero .wrap{padding-bottom:0}
-.hero h1{font-size:27px;font-weight:700;letter-spacing:-.3px;margin-bottom:8px}
-.hero .sub{font-size:14px;opacity:.82;margin-bottom:18px}
-.hero-meta{display:flex;flex-wrap:wrap;gap:8px}
-.chip{
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
-  border-radius:20px;padding:4px 13px;font-size:12.5px;
-}
-
-/* Nav */
-.nav{
-  position:sticky;top:0;z-index:20;background:rgba(245,246,248,.94);
-  backdrop-filter:blur(8px);border-bottom:1px solid #e2e5ea;margin-bottom:24px;
-}
-.nav-inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:7px;flex-wrap:wrap}
-.nav a{
-  color:#3d4752;text-decoration:none;font-size:12.5px;padding:5px 11px;
-  border-radius:6px;background:#fff;border:1px solid #e2e5ea;transition:.15s;
-}
-.nav a:hover{background:#1b4a6b;color:#fff;border-color:#1b4a6b}
-
-/* Section title */
-.sec-title{
-  font-size:13px;font-weight:700;color:#6b7683;letter-spacing:1.2px;
-  margin:30px 0 14px;padding-left:10px;border-left:3px solid #1b4a6b;
-}
-
-/* Card */
-.card{
-  background:#fff;border:1px solid #e4e7eb;border-radius:12px;
-  padding:20px 22px;margin-bottom:16px;box-shadow:0 1px 3px rgba(16,24,40,.05);
-}
-.card.coding{border-left:4px solid #2b6cb0}
-.card.embodied{border-left:4px solid #2f855a}
-.card-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:4px;flex-wrap:wrap}
-.num{
-  flex:0 0 auto;width:24px;height:24px;border-radius:6px;color:#fff;
-  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;
-}
-.coding .num{background:#2b6cb0}
-.embodied .num{background:#2f855a}
-.card h2{font-size:17.5px;font-weight:650;line-height:1.4;flex:1;min-width:220px}
-.tag{
-  font-size:11.5px;padding:3px 9px;border-radius:5px;white-space:nowrap;font-weight:600;
-}
-.tag.t-code{background:#e8f1fb;color:#1a5490}
-.tag.t-emb{background:#e6f4ec;color:#276749}
-.src{font-size:12px;color:#8a94a0;margin-bottom:13px;padding-left:34px}
-.body{font-size:14.2px;color:#2d333b}
-.body p{margin-bottom:10px}
-.body strong{color:#11181f;font-weight:650}
-.body code{
-  background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:12.5px;
-  font-family:"SF Mono",Menlo,Consolas,monospace;color:#b03060;
-}
-.body ul{margin:0 0 10px 18px}
-.body li{margin-bottom:5px}
-
-/* Why box */
-.why{
-  background:#f8fafc;border:1px dashed #c3ceda;border-radius:9px;
-  padding:12px 15px;margin-top:12px;font-size:13.5px;color:#33404d;
-}
-.why b{color:#1b4a6b;font-weight:700}
-
-/* Caveat box */
-.caveat{
-  background:#fdf7f2;border:1px dashed #d9b382;border-radius:9px;
-  padding:12px 15px;margin-top:10px;font-size:13.3px;color:#5a4630;
-}
-.caveat b{color:#9c5a1e;font-weight:700}
-
-/* Table */
-table{width:100%;border-collapse:collapse;font-size:13.2px;margin:12px 0}
-th,td{border:1px solid #e4e7eb;padding:8px 11px;text-align:left;vertical-align:top}
-th{background:#f0f3f6;font-weight:650;color:#3d4752;white-space:nowrap}
-td strong{color:#11181f}
-
-/* Mini grid */
-.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.mini .m{
-  background:#fff;border:1px solid #e4e7eb;border-radius:10px;padding:14px 16px;
-  border-top:3px solid #8896a5;
-}
-.mini .m.code{border-top-color:#2b6cb0}
-.mini .m.emb{border-top-color:#2f855a}
-.mini h3{font-size:14px;font-weight:650;margin-bottom:6px;color:#11181f;line-height:1.45}
-.mini p{font-size:13px;color:#4a545f}
-
-/* Footer */
-.foot{
-  margin-top:36px;padding-top:18px;border-top:1px solid #e2e5ea;
-  font-size:12.3px;color:#8a94a0;text-align:center;line-height:1.8;
-}
-
-@media (max-width:600px){
-  .hero h1{font-size:21px}
-  .card{padding:16px 15px}
-  .src{padding-left:0}
-}
-</style>
-</head>
-<body data-page-node-id="V17FBjZVAMO9nup0tAlktw">
-
-<div class="hero" data-page-node-id="XI1JtTpOKfGZlAo3uKT39B">
-  <div class="wrap" data-page-node-id="Roe28Qr4PFLKa2XHDa4PHE">
-    <h1 data-page-node-id="KaBFVdl6m7tYqtIPfhxny7">AI 日报 · 2026 年 9 月 9 日（周三）</h1>
-    <div class="sub" data-page-node-id="QWTlshynPBFnHHwdxTABtC">聚焦 AI Coding 与具身智能 · 5 条主榜 + 4 条速览</div>
-    <div class="hero-meta" data-page-node-id="CwhnhO8kEILAsdzMyK68Fx">
-      <span class="chip" data-page-node-id="lL78L45IDIohdmAmRrMgo7">AI Coding ×3</span>
-      <span class="chip" data-page-node-id="qT0llk3Ceug0BnTa5V2P1N">具身智能 ×2</span>
-      <span class="chip" data-page-node-id="WP0wH4ysYankTTA3M5Ue47">今日主线：验证优先 · 规格工程 · 部署后学习</span>
-    </div>
-  </div>
-</div>
-
-<div class="nav" data-page-node-id="Wp53xOExzoOJXkHt5ccfJo">
-  <div class="nav-inner" data-page-node-id="3aZApOxEItebN8jXqfDVbi">
-    <a href="#n1" data-page-node-id="f2sZtDpByqrpacCxpSE96G">① Cognition 480 亿</a>
-    <a href="#n2" data-page-node-id="JO8MOkfFl1pOiTLmCzAa80">② AI 原生 SDLC</a>
-    <a href="#n3" data-page-node-id="94wVDn1s7NvxFGnFabHiin">③ Astra + Navier-Stokes</a>
-    <a href="#n4" data-page-node-id="AxH4u6ZjYmLjwqlS95HbJH">④ 具身 ICL</a>
-    <a href="#n5" data-page-node-id="kwjrTOO2NqvYmf1YlYMxZ6">⑤ 外滩大会真干活</a>
-    <a href="#mini" data-page-node-id="CaEbRLT5VBAEy9BDPqwrZp">顺带一提</a>
-  </div>
-</div>
-
-<div class="wrap" data-page-node-id="yV1ivsWqUwoqvfNzbK4Of1">
-
-  <div class="sec-title" data-page-node-id="jY0FhryxCbwA1G2hnxJ1ji">主榜 · 5 条</div>
-
-  <!-- 1 -->
-  <div class="card coding" id="n1" data-page-node-id="8NhmuQC3VTcoEWLlG4zjDC">
+  <div class="sec-title" data-page-node-id="jY0FhryxCbwA1G2hnxJ1ji" id="main" tabindex="-1" role="heading" aria-level="2">主榜 · 5 条</div><!-- 1 -->
+  <div class="card coding" id="n1" data-page-node-id="8NhmuQC3VTcoEWLlG4zjDC" tabindex="-1">
     <div class="card-head" data-page-node-id="IFyztIks7sotCQykDRjWeB">
       <div class="num" data-page-node-id="dqFNgskSwM9VdjYWd2x7zU">1</div>
       <h2 data-page-node-id="SMCPgcinYzn27VZFwyXBT0">Cognition（Devin）拿下 20 亿美元 E 轮，估值 480 亿美元：AI Coding 成为独立预算科目</h2>
@@ -173,10 +33,8 @@ td strong{color:#11181f}
         <b data-page-node-id="ZHwzhOSQHP2MxJisG1adN6">为什么值得关注：</b>倍数没变、绝对值翻倍，说明这轮定价是跟着营收走的，不是纯情绪。真正的信号是资本认可了"<strong data-page-node-id="tw7aJgufId94Eloa6GExVU">独立 agent 层</strong>"这个生态位——在 OpenAI / Anthropic / Google 都在自卖 coding agent 的格局下，仍有企业愿意为"可换模型的中立层"付钱。对国内做 agent 的团队，这是"不绑模型"路线的一次估值背书。
       </div>
     </div>
-  </div>
-
-  <!-- 2 -->
-  <div class="card coding" id="n2" data-page-node-id="6AozvFBKWEpOeacTu4E7uk">
+  </div><!-- 2 -->
+  <div class="card coding" id="n2" data-page-node-id="6AozvFBKWEpOeacTu4E7uk" tabindex="-1">
     <div class="card-head" data-page-node-id="aDrkAiM3IqkT4f64AB9lr8">
       <div class="num" data-page-node-id="0RRxoqwthkHUajTWghbq1E">2</div>
       <h2 data-page-node-id="Wcp0dG1OeROjbIPDj7IUEK">Anthropic 发布《AI-Native SDLC Playbook》：瓶颈已从"写代码"移到"写规格"</h2>
@@ -201,10 +59,8 @@ td strong{color:#11181f}
         <b data-page-node-id="F2ULokg9lzDLFxMEKxKiKw">为什么值得关注：</b>这是前沿实验室第一次把内部 AI 原生研发流程系统化公开，类比 2016 年 Google 的 SRE 手册对运维的意义。对做 agent 工程的人，它给出了"记忆 / 技能 / Harness / 权重"各层自我进化的清晰坐标；对工程管理者，它把"AI 编码 ROI 怎么向董事会证明"从"感觉变快了"变成了可度量的 eval 与产物链。<strong data-page-node-id="OrnYVVQCH02CJHJEeA74YX">最反直觉的一条：代码生成越便宜，规划越重要</strong>——在 plan 阶段纠正一个错误方向，成本远低于在一份巨大 diff 里发现它。
       </div>
     </div>
-  </div>
-
-  <!-- 3 -->
-  <div class="card coding" id="n3" data-page-node-id="Y01al1A5lci5dg46UJmb6A">
+  </div><!-- 3 -->
+  <div class="card coding" id="n3" data-page-node-id="Y01al1A5lci5dg46UJmb6A" tabindex="-1">
     <div class="card-head" data-page-node-id="38vDNXSJNUGFJXA3ejSD9b">
       <div class="num" data-page-node-id="ASgohTW2dTLEW4n8TFXrtq">3</div>
       <h2 data-page-node-id="XbOSuhiQ3ReNhk7EKns8no">OpenAI Astra 全面推送 Plus/Pro/Business/Enterprise；同批 agent 88 小时解 Navier-Stokes 千禧年难题</h2>
@@ -222,10 +78,8 @@ td strong{color:#11181f}
         <b data-page-node-id="znmzm83hGthrjkeoBlVOXx">别读过头：</b>形式化验证只在有形式化标准的窄领域成立。通用软件没有等价物，所以这<u data-page-node-id="66f0fyIkO2Ex17sYffhJ3g">不</u>等于"AI 能自动写出正确代码"。离你最近的可用部分是 Astra 进 Codex——那是今天就能开的东西。
       </div>
     </div>
-  </div>
-
-  <!-- 4 -->
-  <div class="card embodied" id="n4" data-page-node-id="jL6QoiUykxJUOgvUcXf9Fx">
+  </div><!-- 4 -->
+  <div class="card embodied" id="n4" data-page-node-id="jL6QoiUykxJUOgvUcXf9Fx" tabindex="-1">
     <div class="card-head" data-page-node-id="mBsBg36AgFUfUnBbvM6kM4">
       <div class="num" data-page-node-id="4Gaey2Rj0EkZdCKoY9QWOV">4</div>
       <h2 data-page-node-id="mXkAAQTUGEoCkh0H6biZfg">具身 ICL 成新赛道：机器人看一遍演示就会新任务，Scaling 维度从"堆数据"扩到"部署后还能学"</h2>
@@ -246,10 +100,8 @@ td strong{color:#11181f}
         <b data-page-node-id="k5CvuQKVezUFJRiEDkGgKe">为什么值得关注：</b>具身智能的 Scaling 维度正在扩展——过去问"训练时见过多少数据"，现在问"到了没见过的新环境，能不能利用当前 context 快速学会"。连带的是<strong data-page-node-id="WxqnEAy4SN4JSFEhKuyTNG">评价指标要换</strong>：如果机器人能持续 self-correction，单纯的成功率会越来越不够用，更有价值的是"<strong data-page-node-id="xEn4iHaK69lwLzuA4EyUQA">第一次成功平均耗时</strong>"——它对应的正是机器人的教学成本。做具身落地时，这个指标比 demo 视频好看与否更能预测 ROI。
       </div>
     </div>
-  </div>
-
-  <!-- 5 -->
-  <div class="card embodied" id="n5" data-page-node-id="BiYLFAmhiiTAt77IdvAje0">
+  </div><!-- 5 -->
+  <div class="card embodied" id="n5" data-page-node-id="BiYLFAmhiiTAt77IdvAje0" tabindex="-1">
     <div class="card-head" data-page-node-id="d7rEkMXGPgGOKEGPpbLu9C">
       <div class="num" data-page-node-id="2dJAqoaaBUPKg4TIkmnt6h">5</div>
       <h2 data-page-node-id="X5fBosbNfGLZSzGAilDXWf">外滩大会：从"翻跟头"到"真干活"，机器人在<u data-page-node-id="7CBXU4guF9bi1OtdTOeVFM">未改造</u>的人类场景里连续上岗</h2>
@@ -272,7 +124,7 @@ td strong{color:#11181f}
     </div>
   </div>
 
-  <div class="sec-title" id="mini" data-page-node-id="ciCCL5MUfAV1vIcwgvFjwk">顺带一提 · 4 条</div>
+  <div class="sec-title" id="mini" data-page-node-id="ciCCL5MUfAV1vIcwgvFjwk" tabindex="-1" role="heading" aria-level="2">顺带一提 · 4 条</div>
   <div class="mini" data-page-node-id="ZkD0DBTi944ZCtQ7v2tx0h">
     <div class="m code" data-page-node-id="BL6joA0UBy17PCjFNDmKdg">
       <h3 data-page-node-id="boAycL08tvECErAHeSi97U">Cursor 推出 self-hosted machines</h3>
@@ -295,17 +147,13 @@ td strong{color:#11181f}
   <div class="foot" data-page-node-id="sr1XevoVuMYR7hA3vczAt0">
     <div>AI 日报 · 2026-09-09 · 北京时间 09:35</div>
   </div>
-</div>
-<style>
-.wb-daily-nav{position:fixed;left:16px;bottom:16px;z-index:999;display:flex;gap:8px;align-items:center;
-background:rgba(15,39,64,.92);color:#fff;border-radius:999px;padding:7px 15px;font-size:13px;line-height:1.4;
-font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-box-shadow:0 6px 18px rgba(15,39,64,.28);backdrop-filter:blur(6px)}
-.wb-daily-nav a{color:#fff;text-decoration:none;opacity:.85}
-.wb-daily-nav a:hover{opacity:1;text-decoration:underline}
-.wb-daily-nav .wb-sep{opacity:.3}
-@media (max-width:640px){.wb-daily-nav{left:10px;bottom:10px;padding:6px 12px;font-size:12px}}
-</style>
-<div class="wb-daily-nav"><a href="/ai-daily/">← AI 日报</a><span class="wb-sep">|</span><a href="/ai-daily/2026-09-08.html">← 2026-09-08</a><span class="wb-sep">|</span><a href="/ai-daily/2026-09-10.html">2026-09-10 →</a></div>
-</body>
-</html>
+<nav class="post-nav" aria-label="相邻期数"><a class="post-nav-item" rel="prev" href="/ai-daily/2026-09-08.html"><span class="post-nav-label">上一期</span><span class="post-nav-title">← 2026-09-08</span></a><a class="post-nav-item post-nav-next" rel="next" href="/ai-daily/2026-09-10.html"><span class="post-nav-label">下一期</span><span class="post-nav-title">2026-09-10 →</span></a></nav></main></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    </script></body></html><script type="module">function e(){let e=location.hash||`#main`,t=/^#n\d+$/.test(e);for(let n of document.querySelectorAll(`.daily-toc a`)){let r=n.getAttribute(`href`);r===e||t&&r===`#main`?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}var t=document.querySelector(`.daily-layout`),n=document.querySelector(`.topbar`),r=document.querySelector(`.daily-sections`);if(t&&n&&r){let e=()=>{t.style.setProperty(`--daily-header`,`${n.offsetHeight}px`),t.style.setProperty(`--daily-sticky-nav`,`${r.offsetHeight}px`)};e();let i=new ResizeObserver(e);i.observe(n),i.observe(r)}e(),window.addEventListener(`hashchange`,e);</script>

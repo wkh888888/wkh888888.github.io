@@ -1,171 +1,16 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 日报 · 2026-11-02 · AI Coding / 具身智能</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  background:#f5f6f8;color:#1c2024;line-height:1.65;-webkit-font-smoothing:antialiased;
-}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px 60px}
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 日报 · 2026-11-02 · walker</title><meta name="description" content="参数表失效之后，谁在现场给出新数字"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="walker" href="/rss.xml"><link rel="canonical" href="https://blog.walkerhua.com/ai-daily/2026-11-02.html"><meta property="og:type" content="website"><meta property="og:site_name" content="walker"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="AI 日报 · 2026-11-02 · walker"><meta property="og:description" content="参数表失效之后，谁在现场给出新数字"><meta property="og:url" content="https://blog.walkerhua.com/ai-daily/2026-11-02.html"><meta property="og:image" content="https://blog.walkerhua.com/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI 日报 · 2026-11-02 · walker"><meta name="twitter:description" content="参数表失效之后，谁在现场给出新数字"><meta name="twitter:image" content="https://blog.walkerhua.com/og-default.png"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"><link rel="stylesheet" href="/_astro/_date_.DdHo6are.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily" aria-current="true">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero hero-compact"><div class="hero-inner"><a class="daily-return" href="/ai-daily/">← AI 日报归档</a><div class="daily-masthead"><h1>AI 日报</h1><time datetime="2026-11-02">2026 年 11 月 2 日 · 周一</time></div><p class="daily-lead">参数表失效之后，谁在现场给出新数字</p></div></section><div class="daily-layout"><aside class="daily-toc" aria-label="日报目录"><p class="daily-toc-heading">目录</p><nav class="daily-sections" aria-label="日报章节"><a href="#main">主榜（5）</a><a href="#mini">速览（4）</a><a href="#thread">历史对照</a></nav><nav class="daily-stories" aria-label="主榜条目"><a href="#n1">① DeepSeek 开源 Super-agent</a><a href="#n2">② 补丁窗口期变成攻击面</a><a href="#n3">③ 逆向复刻换成读懂再重写</a><a href="#n4">④ 机器人登泰山今日开跑</a><a href="#n5">⑤ 广东 2000 台进厂与六条胳膊</a></nav></aside><main class="daily-content">
 
-/* Hero */
-.hero{
-  background:linear-gradient(135deg,#0f2740 0%,#1b4a6b 55%,#226b6b 100%);
-  color:#fff;padding:38px 0 30px;margin-bottom:26px;
-}
-.hero .wrap{padding-bottom:0}
-.hero h1{font-size:27px;font-weight:700;letter-spacing:-.3px;margin-bottom:8px}
-.hero .sub{font-size:14px;opacity:.82;margin-bottom:18px}
-.hero-meta{display:flex;flex-wrap:wrap;gap:8px}
-.chip{
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
-  border-radius:20px;padding:4px 13px;font-size:12.5px;
-}
+  <div class="sec-title" id="main" tabindex="-1" role="heading" aria-level="2">主榜 · 5 条</div>
 
-/* Nav */
-.nav{
-  position:sticky;top:0;z-index:20;background:rgba(245,246,248,.94);
-  backdrop-filter:blur(8px);border-bottom:1px solid #e2e5ea;margin-bottom:24px;
-}
-.nav-inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:7px;flex-wrap:wrap}
-.nav a{
-  color:#3d4752;text-decoration:none;font-size:12.5px;padding:5px 11px;
-  border-radius:6px;background:#fff;border:1px solid #e2e5ea;transition:.15s;
-}
-.nav a:hover{background:#1b4a6b;color:#fff;border-color:#1b4a6b}
-
-/* Section title */
-.sec-title{
-  font-size:13px;font-weight:700;color:#6b7683;letter-spacing:1.2px;
-  margin:30px 0 14px;padding-left:10px;border-left:3px solid #1b4a6b;
-}
-
-/* Card */
-.card{
-  background:#fff;border:1px solid #e4e7eb;border-radius:12px;
-  padding:20px 22px;margin-bottom:16px;box-shadow:0 1px 3px rgba(16,24,40,.05);
-}
-.card.coding{border-left:4px solid #2b6cb0}
-.card.embodied{border-left:4px solid #2f855a}
-.card.sec{border-left:4px solid #b03a3a}
-.card-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:4px;flex-wrap:wrap}
-.num{
-  flex:0 0 auto;width:24px;height:24px;border-radius:6px;color:#fff;
-  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;
-}
-.coding .num{background:#2b6cb0}
-.embodied .num{background:#2f855a}
-.sec .num{background:#b03a3a}
-.card h2{font-size:17.5px;font-weight:650;line-height:1.4;flex:1;min-width:220px}
-.tag{
-  font-size:11.5px;padding:3px 9px;border-radius:5px;white-space:nowrap;font-weight:600;
-}
-.tag.t-code{background:#e8f1fb;color:#1a5490}
-.tag.t-sec{background:#fdeaea;color:#a63d3d}
-.tag.t-emb{background:#e6f4ec;color:#276749}
-.src{font-size:12px;color:#8a94a0;margin-bottom:13px;padding-left:34px}
-.body{font-size:14.2px;color:#33404d}
-.body p{margin-bottom:10px}
-.body strong{color:#11181f;font-weight:650}
-.body code{
-  background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:12.5px;
-  font-family:"SF Mono",Menlo,Consolas,monospace;color:#b03060;
-}
-.body ul{margin:0 0 10px 18px}
-.body li{margin-bottom:5px}
-
-/* Why box */
-.why{
-  background:#f8fafc;border:1px dashed #c3ceda;border-radius:9px;
-  padding:12px 15px;margin-top:12px;font-size:13.5px;color:#33404d;
-}
-.why b{color:#1b4a6b;font-weight:700}
-.why p{margin-bottom:8px}
-.why p:last-child{margin-bottom:0}
-
-/* Caveat box */
-.caveat{
-  background:#fdf7f2;border:1px dashed #d9b382;border-radius:9px;
-  padding:12px 15px;margin-top:10px;font-size:13.3px;color:#5a4630;
-}
-.caveat b{color:#9c5a1e;font-weight:700}
-.caveat p{margin-bottom:8px}
-.caveat p:last-child{margin-bottom:0}
-
-/* Action box */
-.act{
-  background:#f2f8f4;border:1px dashed #b7ddc4;border-radius:9px;
-  padding:12px 15px;margin-top:10px;font-size:13.4px;color:#24503a;
-}
-.act b{color:#1f6b41;font-weight:700}
-.act p{margin-bottom:8px}
-.act p:last-child{margin-bottom:0}
-
-/* Table */
-table{width:100%;border-collapse:collapse;font-size:13.2px;margin:12px 0}
-th,td{border:1px solid #e4e7eb;padding:8px 11px;text-align:left;vertical-align:top}
-th{background:#f0f3f6;font-weight:650;color:#3d4752;white-space:nowrap}
-td strong{color:#11181f}
-
-/* Mini grid */
-.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.mini .m{
-  background:#fff;border:1px solid #e4e7eb;border-radius:10px;padding:14px 16px;
-  border-top:3px solid #8896a5;
-}
-.mini .m.code{border-top-color:#2b6cb0}
-.mini .m.emb{border-top-color:#2f855a}
-.mini .m.sec{border-top-color:#b03a3a}
-.mini h3{font-size:14px;font-weight:650;margin-bottom:6px;color:#11181f;line-height:1.45}
-.mini p{font-size:13px;color:#4a545f}
-
-/* Footer */
-.foot{
-  margin-top:36px;padding-top:18px;border-top:1px solid #e2e5ea;
-  font-size:12.3px;color:#8a94a0;text-align:center;line-height:1.8;
-}
-
-@media (max-width:600px){
-  .hero h1{font-size:21px}
-  .card{padding:16px 15px}
-  .src{padding-left:0}
-}
-</style>
-</head>
-<body>
-  <div class="hero">
-    <div class="wrap">
-      <h1>AI 日报 · 2026 年 11 月 2 日（周一）</h1>
-      <div class="sub">聚焦 AI Coding 与具身智能 · 5 条主榜 + 4 条速览</div>
-      <div class="hero-meta">
-        <span class="chip">AI Coding ×3</span>
-        <span class="chip">具身智能 ×2</span>
-        <span class="chip">今日主线：参数表失效之后，谁在现场给出新数字</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="nav">
-    <div class="nav-inner">
-      <a href="#n1">① DeepSeek 开源 Super-agent</a>
-      <a href="#n2">② 补丁窗口期变成攻击面</a>
-      <a href="#n3">③ 逆向复刻换成读懂再重写</a>
-      <a href="#n4">④ 机器人登泰山今日开跑</a>
-      <a href="#n5">⑤ 广东 2000 台进厂与六条胳膊</a>
-      <a href="#mini">速览</a>
-      <a href="#thread">对照关系</a>
-    </div>
-  </div>
-
-  <div class="wrap">
-
-  <div class="sec-title">主榜 · 5 条</div>
-
-  <div class="card coding" id="n1">
+  <div class="card coding" id="n1" tabindex="-1">
     <div class="card-head">
       <div class="num">1</div>
       <h2>DeepSeek 开源 Super-agent 架构：一个人同时盯三五个会话就是人的天花板，于是让一个智能体去管智能体 —— 内部原型把任务耗时的 95 分位从单会话的 29.5 分钟压到 15.7 分钟</h2>
@@ -203,7 +48,7 @@ td strong{color:#11181f}
     </div>
   </div>
 
-  <div class="card coding" id="n2">
+  <div class="card coding" id="n2" tabindex="-1">
     <div class="card-head">
       <div class="num">2</div>
       <h2>补丁已公开、用户还没更新 —— 这段时间差现在是模型能力问题：Epoch AI 实测 GLM 5.3 自主攻破六周内全部六个 Firefox 版本，环境就绪后每多攻一个版本边际成本约 1000 美元</h2>
@@ -239,7 +84,7 @@ td strong{color:#11181f}
     </div>
   </div>
 
-  <div class="card coding" id="n3">
+  <div class="card coding" id="n3" tabindex="-1">
     <div class="card-head">
       <div class="num">3</div>
       <h2>逆向复刻换成了读懂再重写 —— 上海交大用国产大模型把一款美国仿真软件的 5000 个核心函数重写，并计划把代码、说明书、测试用例全部开源</h2>
@@ -272,7 +117,7 @@ td strong{color:#11181f}
     </div>
   </div>
 
-  <div class="card embodied" id="n4">
+  <div class="card embodied" id="n4" tabindex="-1">
     <div class="card-head">
       <div class="num">4</div>
       <h2>3100 级台阶、600 米高差 —— 首届 CMG 世界机器人登泰山大赛今天开跑：排位赛最快净用时 51 分 08 秒，而 10 月 26 日一场秋雨就让主办方临时取消了人形组</h2>
@@ -308,7 +153,7 @@ td strong{color:#11181f}
     </div>
   </div>
 
-  <div class="card embodied" id="n5">
+  <div class="card embodied" id="n5" tabindex="-1">
     <div class="card-head">
       <div class="num">5</div>
       <h2>2000 台进厂的人形机器人和一条长着六条胳膊的产线：省级主管部门第一次给出「稳定在岗」的规模数字，而厂商说清了一个更难听的事实 —— 双臂人形的人效只有熟练工的 30%</h2>
@@ -342,7 +187,7 @@ td strong{color:#11181f}
     </div>
   </div>
 
-  <div class="sec-title" id="mini">速览 · 4 条</div>
+  <div class="sec-title" id="mini" tabindex="-1" role="heading" aria-level="2">速览 · 4 条</div>
 
   <div class="mini">
     <div class="m emb">
@@ -363,7 +208,7 @@ td strong{color:#11181f}
     </div>
   </div>
 
-  <div class="sec-title" id="thread">与历史推送的对照关系</div>
+  <div class="sec-title" id="thread" tabindex="-1" role="heading" aria-level="2">与历史推送的对照关系</div>
 
   <table>
     <tr><th>本期条目</th><th>历史对照</th><th>关系</th></tr>
@@ -477,17 +322,13 @@ td strong{color:#11181f}
   <div class="foot">
     <div>AI 日报 · 2026-11-02 · 北京时间 10:46</div>
   </div>
-</div>
-<style>
-.wb-daily-nav{position:fixed;left:16px;bottom:16px;z-index:999;display:flex;gap:8px;align-items:center;
-background:rgba(15,39,64,.92);color:#fff;border-radius:999px;padding:7px 15px;font-size:13px;line-height:1.4;
-font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-box-shadow:0 6px 18px rgba(15,39,64,.28);backdrop-filter:blur(6px)}
-.wb-daily-nav a{color:#fff;text-decoration:none;opacity:.85}
-.wb-daily-nav a:hover{opacity:1;text-decoration:underline}
-.wb-daily-nav .wb-sep{opacity:.3}
-@media (max-width:640px){.wb-daily-nav{left:10px;bottom:10px;padding:6px 12px;font-size:12px}}
-</style>
-<div class="wb-daily-nav"><a href="/ai-daily/">← AI 日报</a><span class="wb-sep">|</span><a href="/ai-daily/2026-11-01.html">← 2026-11-01</a><span class="wb-sep">|</span><a href="/ai-daily/2026-11-03.html">2026-11-03 →</a></div>
-</body>
-</html>
+<nav class="post-nav" aria-label="相邻期数"><a class="post-nav-item" rel="prev" href="/ai-daily/2026-11-01.html"><span class="post-nav-label">上一期</span><span class="post-nav-title">← 2026-11-01</span></a><a class="post-nav-item post-nav-next" rel="next" href="/ai-daily/2026-11-03.html"><span class="post-nav-label">下一期</span><span class="post-nav-title">2026-11-03 →</span></a></nav></main></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    </script></body></html><script type="module">function e(){let e=location.hash||`#main`,t=/^#n\d+$/.test(e);for(let n of document.querySelectorAll(`.daily-toc a`)){let r=n.getAttribute(`href`);r===e||t&&r===`#main`?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}var t=document.querySelector(`.daily-layout`),n=document.querySelector(`.topbar`),r=document.querySelector(`.daily-sections`);if(t&&n&&r){let e=()=>{t.style.setProperty(`--daily-header`,`${n.offsetHeight}px`),t.style.setProperty(`--daily-sticky-nav`,`${r.offsetHeight}px`)};e();let i=new ResizeObserver(e);i.observe(n),i.observe(r)}e(),window.addEventListener(`hashchange`,e);</script>

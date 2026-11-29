@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 日报 · 2026-11-28 · walker</title><meta name="description" content="考卷从抓一个杯子换成做完一份工，能复用的本事却压到了 16 行文本里。"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="walker" href="/rss.xml"><link rel="canonical" href="https://blog.walkerhua.com/ai-daily/2026-11-28.html"><meta property="og:type" content="website"><meta property="og:site_name" content="walker"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="AI 日报 · 2026-11-28 · walker"><meta property="og:description" content="考卷从抓一个杯子换成做完一份工，能复用的本事却压到了 16 行文本里。"><meta property="og:url" content="https://blog.walkerhua.com/ai-daily/2026-11-28.html"><meta property="og:image" content="https://blog.walkerhua.com/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI 日报 · 2026-11-28 · walker"><meta name="twitter:description" content="考卷从抓一个杯子换成做完一份工，能复用的本事却压到了 16 行文本里。"><meta name="twitter:image" content="https://blog.walkerhua.com/og-default.png"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"><link rel="stylesheet" href="/_astro/_date_.DdHo6are.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily" aria-current="true">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero hero-compact"><div class="hero-inner"><a class="daily-return" href="/ai-daily/">← AI 日报归档</a><div class="daily-masthead"><h1>AI 日报</h1><time datetime="2026-11-28">2026 年 11 月 28 日 · 周六</time></div><p class="daily-lead">考卷从抓一个杯子换成做完一份工，能复用的本事却压到了 16 行文本里。</p></div></section><div class="daily-layout"><aside class="daily-toc" aria-label="日报目录"><p class="daily-toc-heading">目录</p><nav class="daily-sections" aria-label="日报章节"><a href="#main">主榜（5）</a><a href="#mini">速览（4）</a><a href="#thread">历史对照</a></nav><nav class="daily-stories" aria-label="主榜条目"><a href="#n1">① RLE 整单交付全员 0</a><a href="#n2">② Gemini 开源调研 Skill</a><a href="#n3">③ MCP 一次补八个洞</a><a href="#n4">④ 灵波开源建图导航</a><a href="#n5">⑤ Antigravity 盯 PR</a></nav></aside><main class="daily-content">
+
+  <div class="sec-title" id="main" role="heading" aria-level="2" tabindex="-1">主榜 · 5 条</div>
+
+  <div class="card embodied" id="n1" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta">
+        <div class="num">1</div>
+        <span class="tag t-emb">具身智能 · 交付验收</span>
+      </div>
+      <h2>把 9 个顶级模型装进机器人，整份工作一个都做不成：去掉身体纯动脑能完成三成，装上关节全部归零</h2>
+    </div>
+    <div class="body">
+      <p class="summary">11 月 28 日，Robots’ Last Exam（RLE）公开首考，把「做奶茶、打咖啡、当收银」这类真实岗位任务整单交给模型，不给分步指令，只验收最终交付。</p>
+      <ul>
+        <li><strong>两组对照：</strong>首轮覆盖 8 个场景、16 项完整工作流。卸掉关节与底盘约束的 Agent Mode 下，Claude Fable 5.2 完成 <strong>5/16（31.25%）</strong>，Opus 5.5 完成 2 项，GPT-6.2 Astra 完成 1 项；把同样 9 个模型装进仿真双臂机器人 Astribot S1、在真实关节约束下做同一批任务，<strong>全员 0%</strong>。</li>
+        <li><strong>断点在误差管理：</strong>80 项独立子任务里 Opus 5.5 完成 48.75%，完整工作流却只做成 2 个。子任务从预设的正确中间状态起步，整单的每一步起点都是模型自己上一步留下的物理结果。</li>
+        <li><strong>代码成了工作台：</strong>Fable 5.2 把 <strong>38% 的工具请求</strong>花在编程与文件操作上，其余多数模型 83% 到 87% 的精力只发运动指令、编程占比为 0；它平均一项完整工作流约 <strong>5 小时</strong>、消耗约 5400 万输入 token。</li>
+        <li><strong>出题与验证：</strong>考题从 O*NET 职业数据库的 5070 项候选任务筛出，用 Newton 与 Warp 做多物理仿真；三项 sim-real 配对实验用同一台 ARX 双臂与同一份控制程序，真机整体成功率 <strong>85.6%</strong>，比仿真低 8 到 13 个百分点。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        <a href="https://robots-last-exam.com/">RLE 项目网站</a>
+        <a href="https://robots-last-exam.com/scenes/">场景演示</a>
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="https://finance.sina.com.cn/tech/roll/2026-11-28/doc-inkaftxm0759399.shtml">新浪科技</a>
+        <a href="https://www.163.com/dy/article/LCQOCB480556PYLN.html">网易</a>
+      </span>
+    </footer>
+    <div class="body story-details">
+      <p>RLE 借鉴 GDPval 的思路，为每个工作流设定交付物与验收条件：饮品要符合配方用量，扫码后的商品要进入正确的交易记录；评测端同时检查交付结果、过程约束与稳定性。每道考题进入考卷前，都要让一个能读取仿真内部状态的参考智能体完整做一遍，确认有解。</p>
+    </div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>它把验收单位从「会不会抓一个杯子」换成了「能不能交付一份工作」，而且两组对照把断点指得很准——模型的大脑已经能从头到尾跑通一份真实工作，一旦要经过一副身体就全部失效。差异不在操作精度，在误差管理：上一步咖啡粉没压实，就是下一环的雷。</p>
+      <p>更值得记的是，考得最好的那个模型靠编程和文件操作纠偏，代码正在变成机器人大脑的工作台。对照 11-24 ③ SWE-CoWork 那个「测试通过六成三、整单交付不到百分之八」，软件那边和具身这边各自撞上了同一堵墙：会做每一步，不等于能把一份工作交付出去。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>成绩来自项目方公布的榜单，会随新模型持续更新，尚无第三方复现；sim-real 配对只做了三项任务，不能外推到全部 16 项。31.25% 是 Agent Mode 的成绩，不是装上身体后的成绩，两者并列时必须带上模式标签。仿真里的 Astribot S1 与 10-13 ① 那条讲星尘智能绳驱本体的新闻是同一型号的不同事：那条讲融资与商业化，这里只是被借来当仿真考场。5 小时、5400 万 token 是 Fable 完成单项的成本，离规模化部署很远。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>给 agent 派长程任务时，把「子任务通过」和「整单交付」分开记账，别让前者掩盖误差传导。要求每一步把中间状态落到可检查的文件或记录里，而不是只在上下文里传递——Fable 能赢，正是因为它不断写代码、读文件、检查自己留下了什么。选模型时多看一件事：它会不会主动纠偏，而不是只看单步成功率。</p>
+    </div>
+  </div>
+
+  <div class="card coding" id="n2" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta">
+        <div class="num">2</div>
+        <span class="tag t-code">AI Coding · 技能复用</span>
+      </div>
+      <h2>把研究员的工作流写成 16 行文本：Gemini 团队开源调研 Skill，盲测里九成以上胜过不带技能的自己</h2>
+    </div>
+    <div class="body">
+      <p class="summary">11 月 27 日，Google DeepMind 的 Philipp Schmid 公布实验性 deep-research Skill，放进官方 <strong>google-gemini/demolab</strong> 仓库，Apache 2.0 许可，一条命令就能装进四种编码智能体。</p>
+      <ul>
+        <li><strong>规则本身很短：</strong>简单问题直接答；宽问题拆成 3 到 5 个不重叠角度，派并行搜索或浏览器子智能体，每个限 <strong>8 到 12 步</strong>；只认一手来源（财报、论文、PDF），不拿搜索摘要当可引用证据；卡住的分支直接取消、最多补一轮；报告给两句摘要加行内链接，来源冲突单列 Unresolved 段。</li>
+        <li><strong>厂商口径：</strong>Schmid 称核心指令只有 16 行，在数百次盲测里，带该 Skill 的输出九成以上被判优于不带；同仓库的 gemini-frontend-design Skill 用户偏好率为 67%（对无 Skill）与 75%（对第三方热门 Skill）。</li>
+        <li><strong>可移植：</strong>README 给出 Antigravity、Claude Code、Cursor、Codex 四种安装方式；同时明说这不是 Google 官方支持产品，也不在开源漏洞奖励计划内。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        <a href="https://github.com/google-gemini/demolab">google-gemini/demolab</a>
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="https://aicoder.com/news/news-20261127-google-gemini-deep-research-skill-gemini-4-neon-16-lines-subagents-preferred-90-percent-blind-evals-antigravity-apache-2-0">AICoder</a>
+        <a href="https://automater.ai/news/google-demolab-deep-research-skill-coding-agents">Automater</a>
+      </span>
+    </footer>
+    <div class="why">
+      <p><b>为什么值得关注：</b>这件事把智能体能力从模型权重和框架代码里剥出来，变成一段能复制、能评审、能跨四种编码智能体安装的小文本。对团队的含义很直接：调研经验可以进版本库、走 code review，而不是散在每个人各自的提示词里。</p>
+      <p>对照 09-10 ③ superpowers 那句「Skill 生态从装了多少转向怎么把流程系统化」，这次是把流程直接压成 16 行；对照 09-11 ③ Subagents vs Skills「胜负全看有没有输入输出契约」，这次等于给出了一份写好的契约：角度数、步数上限、来源要求、未解决项。也接得上 11-25 ③ Skills over MCP 那条「连接器随工具一起发说明书」——能力正在从模型挪到可复用的文本里。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>90% 是偏好率不是正确率，而且来自项目方自述：评测方法、样本数、裁判身份、评分口径都没公开，也没跟其他 deep research 产品比过。跨 agent 安装不是即插即用，作者自己提醒可能要改子智能体名字；没有子智能体工具的环境要退化成直接搜索。README 写明「不是官方支持产品」，前端设计 Skill 的 67%、75% 同样是自测口径。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>值得抄的是那五步契约，不是那条安装命令。把你团队最常做的事——依赖审计、竞品调研、故障归因——写成一份带步数上限、一手来源要求和 Unresolved 段的 SKILL.md，放进仓库走一次评审。然后自己跑一轮带与不带的盲测，别直接引用厂商的 90%。</p>
+    </div>
+  </div>
+
+  <div class="card coding" id="n3" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta">
+        <div class="num">3</div>
+        <span class="tag t-code">AI Coding · 工具链安全</span>
+      </div>
+      <h2>给编码智能体接 Git 的那只手又被撬开一次：官方服务器一次补八个洞，连只读的状态查询都能触发仓库配置里的程序</h2>
+    </div>
+    <div class="body">
+      <p class="summary">11 月 27 日，Model Context Protocol 官方 servers 仓库发布 <strong>v2.6.0</strong>，修复 git、memory、fetch 三个服务器里的八个漏洞，还补上 v2.5.0 遗留的两处未完成修复。</p>
+      <ul>
+        <li><strong>最重的一条：</strong>mcp-server-git 在装了 Git LFS 时会读仓库自己 .git/config 里 lfs.extension.* 指定的程序并执行，连 <strong>git_status 这样的只读工具</strong>都能触发，CVSS 7.8（GHSA-6663-fm5v-gqm5）；官方 Docker 镜像全局装了 LFS，正好满足条件。</li>
+        <li><strong>其余 git 修复：</strong>--repository 根目录的 .git 指针不能再指向别的仓库；git_remote 不再因远程名里的制表符或特殊 URL 泄露凭据；repo_path 不再展开 $NAME 等环境变量；对象读取不再被并发改写的 alternates 带出仓库；git_merge 会拒绝覆盖被忽略的本地文件（典型是 .env）。</li>
+        <li><strong>另外三个服务器：</strong>memory 2.2.2 修符号链接改变目录外文件权限；fetch 2026.11.27 补齐 robots.txt 对反斜杠与路径参数写法的匹配；Windows 下 filesystem 2.4.1 在列目录前后都检查 junction 与符号链接。</li>
+        <li><strong>升级陷阱：</strong>npm 上的包从日期版本号切到语义版本后，包管理器不会把 2.2.2、2.4.1 当成 2026.x 的升级，必须显式指定版本安装。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        <a href="https://github.com/modelcontextprotocol/servers/releases/tag/v2.6.0">v2.6.0 Release</a>
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="https://theinjection.dev/items/mcp-servers-v2-6-0-advisory-wave">The Injection</a>
+        <a href="https://aiagentnews.io/stories/mcp-servers-v2-6-0-fixes-eight-vulnerabilities-in-git-memory-and-fetch-servers">AI Agent News</a>
+      </span>
+    </footer>
+    <div class="why">
+      <p><b>为什么值得关注：</b>给编码智能体接上 Git、文件和抓取工具，等于把仓库、凭据和本机文件系统一起交给模型，这批漏洞恰好打在这条链最敏感的位置上——静默泄露 .env、从仓库配置触发任意程序，而且「只读」不再等于无害。这是今天操作性最强的一条。</p>
+      <p>对照 09-08 ③「一周内 601 个 MCP 工具从只读悄悄变成可写可删」：那次是工具契约在外部被悄悄改，这次是官方工具本身被撬开。再对照 11-25 ② 先给运行中的机器套带签名护盾——那边把权限边界推进到内核层，这边提醒最薄弱的环节还在工具层。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>攻击需要攻击者能控制服务器指向的 .git 目录，普通 clone 一个恶意仓库不足以触发，且 Git LFS 要已在系统或全局配置里。Windows 上在读取期间创建又撤销的目录交换仍未被检出，该测试只在 macOS 做过。八个洞由六位外部报告者发现，距上一批 v2.5.0 修复只有九天，说明「枚举配置键再逐个堵」的路子还没堵完。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>今天就把本机和 CI 里的 MCP 服务器列个清单，逐个核版本：git 与 fetch 升到 2026.11.27、memory 升到 2.2.2、Windows 上 filesystem 升到 2.4.1，且要显式指定版本，别信包管理器那句「已是最新」。同时别把 git 服务器指向来源不明的仓库，并把「只读工具无害」这条假设从你的威胁模型里划掉。</p>
+    </div>
+  </div>
+
+  <div class="card embodied" id="n4" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta">
+        <div class="num">4</div>
+        <span class="tag t-emb">具身智能 · 空间记忆</span>
+      </div>
+      <h2>让机器人记住走过的路，走偏了还能自己改：灵波开源建图与导航双模型，只换建图引擎不重训导航也能涨分</h2>
+    </div>
+    <div class="body">
+      <p class="summary">11 月 27 日，蚂蚁灵波发布流式三维重建模型 <strong>LingBot-Map 2.0</strong>，并开源带空间记忆的导航模型 <strong>LingBot-Navi</strong>。前者让模型在推理时直接改写内部记忆纠偏，后者把见过的物体与位置留到下一个任务用。</p>
+      <ul>
+        <li><strong>纠偏在模型内部：</strong>GCR 机制让上层 12 层在修正时切换双向注意力、重算后写回缓存，不依赖外接回环检测或位姿图后端；单张 RTX 5090 上达 <strong>27.51 帧/秒</strong>。</li>
+        <li><strong>建图成绩：</strong>5.2 公里、近 1.9 万帧的城市长轨迹测试，平均轨迹误差从 1.0 版的 <strong>31.12 米降到 4.72 米</strong>（降近 85%），优于最佳外部回环方案的 9.98 米；CroCoDL、EuRoC、Oxford 三个稠密重建基准均拿第一。</li>
+        <li><strong>导航成绩：</strong>Navi 把地点与物体信息跨任务保留，GOAT-Bench 子集选目标成功率 <strong>68.60%</strong>，高出六种对比方法最佳 10.36 个百分点；端到端完整导航在 GOAT-Bench 与自建 36 场地测试集上是 56.09% 和 32.36%。</li>
+        <li><strong>底座可换：</strong>导航权重不动，只把底层建图从 1.0 换成 2.0，两套评测的成功率就分别涨 4.15 和 2.35 个百分点；技术报告、代码、权重与 511 个真实场景数据集已开源。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        <a href="https://technology.robbyant.com/lingbot-map-v2">LingBot-Map 2.0 主页</a>
+        <a href="https://technology.robbyant.com/lingbot-navi">LingBot-Navi 主页</a>
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="https://www.163.com/dy/article/LCO5NM1M0511AQHO.html">网易</a>
+        <a href="https://news.qq.com/rain/a/20261127A07W6P00">腾讯新闻</a>
+      </span>
+    </footer>
+    <div class="why">
+      <p><b>为什么值得关注：</b>它把「长距离建图漂移」和「换任务就失忆」拆成两个能独立评测、独立替换的部件，还用零重训涨分证明上层具身能力可以架在整个社区共享的几何底座上——这比单个 SOTA 分数更有长期价值，511 个真实场景数据集也一样。</p>
+      <p>对照 09-14 速览① 的 LingBot-Map 1.0「普通摄像头实时重建 3D 空间」：1.0 解决看得清，2.0 解决走偏能改，还多了一个会记路的 Navi。对照 11-26 ⑤ 浙江人形 SPIRE 2.0「把做对的过程存成技能库」：那边存动作技能，这边存空间记忆，都是在给长程作业攒可复用的经验。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>1.0 在 09-14 已推过，这次是 2.0 加全新模型 LingBot-Navi，属同产品线升级，不是那条旧闻重复。目前公开的是 LingBot-Map 2.0 的 Pure Streaming 版权重，不是实现主要纠偏能力的完整版本；许可以各仓库为准，部分基础权重有商用限制。所有数字来自厂商技术报告，尚无第三方在自有机器人上复现，把建图精度换算成任务成功率的幅度不能直接外推到别的本体。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>做导航选型时把建图和导航分开测——这次最值钱的结果恰恰证明换底座就能涨分。盯两个指标：轨迹误差看走偏多少，SPL 看路径是否高效、有没有无效绕行。如果机器人要在同一场地长期干活，先问清三件事：记忆能不能改、跨任务能不能留、数据是否出场。</p>
+    </div>
+  </div>
+
+  <div class="card coding" id="n5" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta">
+        <div class="num">5</div>
+        <span class="tag t-code">AI Coding · 评审闭环</span>
+      </div>
+      <h2>智能体开始留在评审现场：在对话里贴个 GitHub PR 链接，合并状态和评审意见直接跟着走</h2>
+    </div>
+    <div class="body">
+      <p class="summary">11 月 28 日消息，Google 的 Antigravity 更新 GitHub Pull Request 引用体验：在对话中粘贴 PR 链接，原始 URL 会自动变成一个可点击的实时状态胶囊。</p>
+      <ul>
+        <li>悬停即可看到合并状态、分支信息与评审评论，不用跳出会话；Overview 面板新增 Pull Requests 区块，汇总本次对话引用过的全部 PR，侧边栏还能显示关联 PR 的活动提示。</li>
+        <li>随当前 Antigravity App 版本推出，macOS、Windows、Linux 均可免费使用。</li>
+        <li>官方更新说明未交代刷新频率、私有仓库的认证行为，也没说明胶囊内容是否会自动进入智能体的模型上下文；覆盖范围只有 GitHub PR，不含 issue、commit 或其他代码托管平台。</li>
+      </ul>
+    </div>
+    <footer class="src"><span class="source-label">来源</span> · 微信公众号「AI 日报 2026-11-28」转述 Antigravity 官方更新说明 · 11-28 · 无公开原帖可链，细节以客户端实际版本为准</footer>
+    <div class="why">
+      <p><b>为什么值得关注：</b>编码智能体的战场正在从「写出补丁」移到「盯着补丁被评审、被合并」。把 CI 完成、新评论、分支被合并这些状态留在任务旁边，开发者才不会在 PR 已经变了的情况下让智能体继续基于旧状态干活。</p>
+      <p>它正好接 11-25 ① Claude Ship 那条「代码合入的最后一道签字，从人挪到仓库里的策略文件」：那边决定谁有批准权，这边把批准过程中的状态搬回对话现场。两头合起来看，agent 的交付边界已经越过了「提交代码」。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>最关键的一条恰恰没说清——胶囊内容是否进了模型上下文。如果需要智能体分析评审意见，默认它读到了是不安全的，稳妥做法是让它自己去拉 PR。刷新频率与私有仓库认证行为也未说明，状态是否及时存疑。这条来自中文聚合日报转述的官方更新说明，没有可链原帖，以客户端实际版本为准。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>让 agent 参与 PR 流程时，明确加一步「重新拉取当前 PR 状态再判断」，不要基于几轮对话前的快照继续改；把评论、CI 结果、合并状态当作显式输入喂给它。团队里如果已经用 Claude Ship 之类的审批策略，确认状态展示和审批动作读的是同一份数据。</p>
+    </div>
+  </div>
+
+  <div class="sec-title" id="mini" role="heading" aria-level="2" tabindex="-1">速览 · 4 条</div>
+
+  <div class="mini">
+    <div class="m emb">
+      <h3>特斯拉拟收购德国 EMAG：要买的是制造关节零件的机床</h3>
+      <p>路透 11-27 引德国联邦卡特尔局资料：特斯拉 11-23 申报资产收购 EMAG（案号 B5-132/26），标的位于斯图加特附近，做生产人形机器人关节驱动系统（柔轮、波发生器、行星齿轮）的精密加工装备与产线；金额与范围未披露，双方未置评；特斯拉已在当地注册一家 12 万欧元股本的新公司，德媒称约 220 名员工可转入。EMAG 此前因汽车客户需求下滑正在重组。对照 11-24 速览③ 特斯拉 AI5 先给 Optimus：那边定算力给谁用，这次往上游买制造工艺——瓶颈从零件挪到了造零件的设备。</p>
+    </div>
+    <div class="m code">
+      <h3>给 Gemini 配一套质谱工具包：分子识别从不足 4% 跳到约 97%</h3>
+      <p>谷歌联合分析化学家推出 Mass Spec Skills，面向 Antigravity 开放，把质谱降噪、分子式打分、碎片标注、结构校验与公共化学库串成工作流。无网络、无技能时 Gemini 3.8 Flash、4 Argon、4 Carbon 三款模型识别率均不足 4%，接入后均约 97%，token 同时下降；每轮把 1761 个原始峰压到 19 个可用信号，并输出可审计报告。同主榜② DemoLab 是一个道理的两条路：一个给文本流程，一个给领域工具链。辨析：11-09 速览那条质谱讲的是合碳实验室的湿实验自动化，不是同一件事。</p>
+    </div>
+    <div class="m emb">
+      <h3>人形机器人上了西门子安贝格的真产线：给继电器产线供料</h3>
+      <p>PIA Automation 11-26 宣布，在德国安贝格西门子工厂的真实产线上测试 I-Bot 2.0 人形机器人，接手原本手工完成的继电器产线上料——把连接器触点和塑料外壳送到产线。这是联合概念验证，落在真实制造工况而非展台演示。对照 11-27 ④ 沃尔沃 Aeon 进根特工厂：那边还在训练两个工位、2027 年才谈上岗，这次已在实际产线上料；两条都说明验证正在从演示厅搬到车间。</p>
+    </div>
+    <div class="m code">
+      <h3>Pax：终端 coding agent 把一切做成插件，连 agent 本体都能换</h3>
+      <p>Pydantic 团队发布 beta 终端智能体 Pax，基于 Pydantic AI Harness 的插件式 TUI：编码智能体本身、沙箱、工作区都是插件，还能用 pax --agent 驱动你自己的 Pydantic AI agent，某种程度上是个 harness 而非锁死的产品。可用 ChatGPT / Copilot 订阅或自带 API key。注意文档直说它默认以你的身份跑命令、改文件，没有沙箱也没有审批步骤；Harness-Bench 分数是厂商自报。对照 11-25 ① 把模型钉死只换外壳：那次量出不同外壳的账单差，这次把外壳本身做成可插拔产品。</p>
+    </div>
+  </div>
+
+  <div class="sec-title" id="thread" role="heading" aria-level="2" tabindex="-1">历史对照 · 与往期同一条线走到哪</div>
+
+  <table>
+    <tr><th>本期条目</th><th>历史条目</th><th>关系</th></tr>
+    <tr>
+      <td>主榜① 整单验收</td>
+      <td>11-24 ③ 测试通过六成三，整单交付不到百分之八：SWE-CoWork 把 11 个模型放进模拟软件公司</td>
+      <td>同一堵墙的两个现场：软件那边整单不到 8%，这边机器人整单全员 0</td>
+    </tr>
+    <tr>
+      <td>主榜① 上真机</td>
+      <td>11-21 速览⑤ 让 Claude Code 和 Codex 直接开真机器人：CoRL 工作坊实测显示它 53% 的时间在思考</td>
+      <td>同是 agent 上真机：那边量思考与动作的时间占比、放碗零分，这次量整单交付</td>
+    </tr>
+    <tr>
+      <td>主榜② 系统化的 Skill</td>
+      <td>09-10 ③ obra/superpowers 冲到 28.4 万星：Skill 生态从「装了多少」转向「怎么把流程系统化」</td>
+      <td>同一条线的下一步：那次说 Skill 要系统化，这次把流程压成 16 行可安装文本</td>
+    </tr>
+    <tr>
+      <td>主榜② 输入输出契约</td>
+      <td>09-11 ③ Subagents vs Agent Skills：同一包 Skill，跑成子代理还是塞进主上下文，胜负全看有没有「输入输出契约」</td>
+      <td>那次讲契约决定胜负，这次给出写好的契约：角度数、步数上限、一手来源</td>
+    </tr>
+    <tr>
+      <td>主榜② 能力随工具走</td>
+      <td>11-25 ③ 连接器开始随工具一起发「说明书」，长任务后台跑、花钱删数据前先问人</td>
+      <td>同是「能力随工具走」：那边说明书跟着连接器发，这次说明书本身可安装</td>
+    </tr>
+    <tr>
+      <td>主榜③ 工具链失守</td>
+      <td>09-08 ③ 一周内 601 个 MCP 工具从"只读"悄悄变成"可写可删"，版本号还没变</td>
+      <td>同一条链两种失守：那次工具契约被悄悄改，这次官方服务器被撬开</td>
+    </tr>
+    <tr>
+      <td>主榜③ 权限边界</td>
+      <td>11-25 ② 补丁还没到，先给运行中的机器套一层带签名的护盾：agent 把权限边界从代码仓库推进生产内核</td>
+      <td>同一目标不同层：那边在内核层加护盾，这次在工具层补八个洞</td>
+    </tr>
+    <tr>
+      <td>主榜④ 同产品线</td>
+      <td>09-14 速览① 蚂蚁 LingBot-Map 开源：普通摄像头实时重建 3D 空间，入选 ECCV Oral，GitHub 16.9K Star</td>
+      <td>同产品线升级：1.0 解决看得清，2.0 让模型自己改记忆并新增导航模型</td>
+    </tr>
+    <tr>
+      <td>主榜④ 经验可复用</td>
+      <td>11-26 ⑤ 把「看懂任务」做成三维对齐、把做对的过程存成技能库：真机未见任务成功率提高 25 个百分点</td>
+      <td>同是「把经验存下来复用」：那边存动作技能，这边存空间记忆与几何底座</td>
+    </tr>
+    <tr>
+      <td>主榜⑤ 评审现场</td>
+      <td>11-25 ① 代码合入的最后一道签字，从人挪到仓库里的策略文件：三个审查转正式、两个 agent 公测</td>
+      <td>同是评审闭环：那边把签字权交给策略文件，这次把评审状态搬回对话</td>
+    </tr>
+    <tr>
+      <td>速览① 量产上游</td>
+      <td>11-24 速览③ 特斯拉把算力配给摊开：AI5 先给 Optimus，汽车继续用 AI4</td>
+      <td>同公司两条线：那边定芯片给谁用，这次买造关节零件的机床</td>
+    </tr>
+    <tr>
+      <td>速览② 专业工具</td>
+      <td>11-25 ② GPT-6 独立设计蛋白的湿实验命中率只有 10.9%，还被专用模型反超</td>
+      <td>同一道理两面：那边通用模型打不过专用工具，这次接质谱工具链把 4% 拉到 97%</td>
+    </tr>
+    <tr>
+      <td>速览③ 进厂验证</td>
+      <td>11-27 ④ 首批人形机器人运进汽车工厂，但先只干两个工位的活：沃尔沃让 Aeon 用模仿学习练取放</td>
+      <td>同是进厂：那边还在训练、2027 才谈上岗，这次已在实际产线上料</td>
+    </tr>
+    <tr>
+      <td>速览④ harness 层</td>
+      <td>11-25 ① 把模型钉死只换外壳：分数挤在窄带里，同一模型单任务账单差 5.6 倍</td>
+      <td>同是 harness 成为主战场：那次量出不同外壳的账单差，这次把外壳做成可插拔产品</td>
+    </tr>
+  </table>
+
+  <p style="font-size:13px;color:#6b7683;margin-top:14px">承 11-27「账本明码，能力下场」，本期换一个切面：下场之后，怎么算交付、怎么留证据。RLE 把考卷从抓一个杯子换成交付一份工作，结果装上身体全员 0；DemoLab 把调研流程压成 16 行可版本控制的文本；MCP 把 agent 的工具链重新上锁；灵波让空间记忆能改能留；Antigravity 把评审状态留在对话现场。验收的单位在变大，可复用的本事却在变小——这大概就是这一周最真实的进展。</p>
+
+  <div class="foot">
+    <div>AI 日报 · 2026-11-28 · 北京时间 21:28</div>
+  </div>
+<nav class="post-nav" aria-label="相邻期数"><a class="post-nav-item" rel="prev" href="/ai-daily/2026-11-27.html"><span class="post-nav-label">上一期</span><span class="post-nav-title">← 2026-11-27</span></a><a class="post-nav-item post-nav-next" rel="next" href="/ai-daily/2026-11-29.html"><span class="post-nav-label">下一期</span><span class="post-nav-title">2026-11-29 →</span></a></nav></main></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    </script></body></html><script type="module">function e(){let e=location.hash||`#main`,t=/^#n\d+$/.test(e);for(let n of document.querySelectorAll(`.daily-toc a`)){let r=n.getAttribute(`href`);r===e||t&&r===`#main`?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}var t=document.querySelector(`.daily-layout`),n=document.querySelector(`.topbar`),r=document.querySelector(`.daily-sections`);if(t&&n&&r){let e=()=>{t.style.setProperty(`--daily-header`,`${n.offsetHeight}px`),t.style.setProperty(`--daily-sticky-nav`,`${r.offsetHeight}px`)};e();let i=new ResizeObserver(e);i.observe(n),i.observe(r)}e(),window.addEventListener(`hashchange`,e);</script>

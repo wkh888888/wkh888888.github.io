@@ -1,171 +1,15 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 日报 · 2026-09-22 · AI Coding / 具身智能</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  background:#f5f6f8;color:#1c2024;line-height:1.65;-webkit-font-smoothing:antialiased;
-}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px 60px}
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 日报 · 2026-09-22 · walker</title><meta name="description" content="自证不再免费——考场、入口、验收权同时被重定价"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="walker" href="/rss.xml"><link rel="canonical" href="https://blog.walkerhua.com/ai-daily/2026-09-22.html"><meta property="og:type" content="website"><meta property="og:site_name" content="walker"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="AI 日报 · 2026-09-22 · walker"><meta property="og:description" content="自证不再免费——考场、入口、验收权同时被重定价"><meta property="og:url" content="https://blog.walkerhua.com/ai-daily/2026-09-22.html"><meta property="og:image" content="https://blog.walkerhua.com/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI 日报 · 2026-09-22 · walker"><meta name="twitter:description" content="自证不再免费——考场、入口、验收权同时被重定价"><meta name="twitter:image" content="https://blog.walkerhua.com/og-default.png"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"><link rel="stylesheet" href="/_astro/_date_.DdHo6are.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily" aria-current="true">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero hero-compact"><div class="hero-inner"><a class="daily-return" href="/ai-daily/">← AI 日报归档</a><div class="daily-masthead"><h1>AI 日报</h1><time datetime="2026-09-22">2026 年 9 月 22 日 · 周二</time></div><p class="daily-lead">自证不再免费——考场、入口、验收权同时被重定价</p></div></section><div class="daily-layout"><aside class="daily-toc" aria-label="日报目录"><p class="daily-toc-heading">目录</p><nav class="daily-sections" aria-label="日报章节"><a href="#main">主榜（5）</a><a href="#mini">速览（4）</a></nav><nav class="daily-stories" aria-label="主榜条目"><a href="#n1">① Grok 4.7 与「谁家考场」</a><a href="#n2">② ZCode 上传全量 Git 历史</a><a href="#n3">③ 桌面入口同日三发</a><a href="#n4">④ OASIS WAM 登顶 RoboLab</a><a href="#n5">⑤ 机器人进加油站便利店</a></nav></aside><main class="daily-content">
 
-/* Hero */
-.hero{
-  background:linear-gradient(135deg,#0f2740 0%,#1b4a6b 55%,#226b6b 100%);
-  color:#fff;padding:38px 0 30px;margin-bottom:26px;
-}
-.hero .wrap{padding-bottom:0}
-.hero h1{font-size:27px;font-weight:700;letter-spacing:-.3px;margin-bottom:8px}
-.hero .sub{font-size:14px;opacity:.82;margin-bottom:18px}
-.hero-meta{display:flex;flex-wrap:wrap;gap:8px}
-.chip{
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
-  border-radius:20px;padding:4px 13px;font-size:12.5px;
-}
-
-/* Nav */
-.nav{
-  position:sticky;top:0;z-index:20;background:rgba(245,246,248,.94);
-  backdrop-filter:blur(8px);border-bottom:1px solid #e2e5ea;margin-bottom:24px;
-}
-.nav-inner{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:7px;flex-wrap:wrap}
-.nav a{
-  color:#3d4752;text-decoration:none;font-size:12.5px;padding:5px 11px;
-  border-radius:6px;background:#fff;border:1px solid #e2e5ea;transition:.15s;
-}
-.nav a:hover{background:#1b4a6b;color:#fff;border-color:#1b4a6b}
-
-/* Section title */
-.sec-title{
-  font-size:13px;font-weight:700;color:#6b7683;letter-spacing:1.2px;
-  margin:30px 0 14px;padding-left:10px;border-left:3px solid #1b4a6b;
-}
-
-/* Card */
-.card{
-  background:#fff;border:1px solid #e4e7eb;border-radius:12px;
-  padding:20px 22px;margin-bottom:16px;box-shadow:0 1px 3px rgba(16,24,40,.05);
-}
-.card.coding{border-left:4px solid #2b6cb0}
-.card.embodied{border-left:4px solid #2f855a}
-.card-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:4px;flex-wrap:wrap}
-.num{
-  flex:0 0 auto;width:24px;height:24px;border-radius:6px;color:#fff;
-  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;
-}
-.coding .num{background:#2b6cb0}
-.embodied .num{background:#2f855a}
-.card h2{font-size:17.5px;font-weight:650;line-height:1.4;flex:1;min-width:220px}
-.tag{
-  font-size:11.5px;padding:3px 9px;border-radius:5px;white-space:nowrap;font-weight:600;
-}
-.tag.t-code{background:#e8f1fb;color:#1a5490}
-.tag.t-sec{background:#fdeaea;color:#a63d3d}
-.tag.t-emb{background:#e6f4ec;color:#276749}
-.src{font-size:12px;color:#8a94a0;margin-bottom:13px;padding-left:34px}
-.body{font-size:14.2px;color:#33404d}
-.body p{margin-bottom:10px}
-.body strong{color:#11181f;font-weight:650}
-.body code{
-  background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:12.5px;
-  font-family:"SF Mono",Menlo,Consolas,monospace;color:#b03060;
-}
-.body ul{margin:0 0 10px 18px}
-.body li{margin-bottom:5px}
-
-/* Why box */
-.why{
-  background:#f8fafc;border:1px dashed #c3ceda;border-radius:9px;
-  padding:12px 15px;margin-top:12px;font-size:13.5px;color:#33404d;
-}
-.why b{color:#1b4a6b;font-weight:700}
-.why p{margin-bottom:8px}
-.why p:last-child{margin-bottom:0}
-
-/* Caveat box */
-.caveat{
-  background:#fdf7f2;border:1px dashed #d9b382;border-radius:9px;
-  padding:12px 15px;margin-top:10px;font-size:13.3px;color:#5a4630;
-}
-.caveat b{color:#9c5a1e;font-weight:700}
-.caveat p{margin-bottom:8px}
-.caveat p:last-child{margin-bottom:0}
-
-/* Action box */
-.act{
-  background:#f2f8f4;border:1px solid #b7ddc4;border-radius:9px;
-  padding:12px 15px;margin-top:10px;font-size:13.4px;color:#24503a;
-}
-.act b{color:#1f6b41;font-weight:700}
-.act p{margin-bottom:8px}
-.act p:last-child{margin-bottom:0}
-
-/* Table */
-table{width:100%;border-collapse:collapse;font-size:13.2px;margin:12px 0}
-th,td{border:1px solid #e4e7eb;padding:8px 11px;text-align:left;vertical-align:top}
-th{background:#f0f3f6;font-weight:650;color:#3d4752;white-space:nowrap}
-td strong{color:#11181f}
-
-/* Mini grid */
-.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.mini .m{
-  background:#fff;border:1px solid #e4e7eb;border-radius:10px;padding:14px 16px;
-  border-top:3px solid #8896a5;
-}
-.mini .m.code{border-top-color:#2b6cb0}
-.mini .m.emb{border-top-color:#2f855a}
-.mini h3{font-size:14px;font-weight:650;margin-bottom:6px;color:#11181f;line-height:1.45}
-.mini p{font-size:13px;color:#4a545f}
-
-/* Footer */
-.foot{
-  margin-top:36px;padding-top:18px;border-top:1px solid #e2e5ea;
-  font-size:12.3px;color:#8a94a0;text-align:center;line-height:1.8;
-}
-
-@media (max-width:600px){
-  .hero h1{font-size:21px}
-  .card{padding:16px 15px}
-  .src{padding-left:0}
-}
-</style>
-</head>
-<body>
-
-<div class="hero">
-  <div class="wrap">
-    <h1>AI 日报 · 2026 年 9 月 22 日（周二）</h1>
-    <div class="sub">聚焦 AI Coding 与具身智能 · 5 条主榜 + 4 条速览</div>
-    <div class="hero-meta">
-      <span class="chip">AI Coding ×2</span>
-      <span class="chip">Agent 安全 ×1</span>
-      <span class="chip">具身智能 ×2</span>
-      <span class="chip">今日主线：自证不再免费——考场、入口、验收权同时被重定价</span>
-    </div>
-  </div>
-</div>
-
-<div class="nav">
-  <div class="nav-inner">
-    <a href="#n1">① Grok 4.7 与「谁家考场」</a>
-    <a href="#n2">② ZCode 上传全量 Git 历史</a>
-    <a href="#n3">③ 桌面入口同日三发</a>
-    <a href="#n4">④ OASIS WAM 登顶 RoboLab</a>
-    <a href="#n5">⑤ 机器人进加油站便利店</a>
-    <a href="#mini">速览</a>
-    <a href="#thread">对照关系</a>
-  </div>
-</div>
-
-<div class="wrap">
-
-  <div class="sec-title">主榜 · 5 条</div>
-
-  <!-- 1 -->
-  <div class="card coding" id="n1">
+  <div class="sec-title" id="main" tabindex="-1" role="heading" aria-level="2">主榜 · 5 条</div><!-- 1 -->
+  <div class="card coding" id="n1" tabindex="-1">
     <div class="card-head">
       <div class="num">1</div>
       <h2>Grok 4.7 上线：分数涨了、价格没变，但涨得最多的那项恰好是自家考场的，而每任务吐的 token 翻了一倍多</h2>
@@ -190,10 +34,8 @@ td strong{color:#11181f}
         <p><b>口径修正（重要）：</b>① <strong>2.1 万亿参数</strong>（较 4.6 的 1.5 万亿增约 40%）出自 Decrypt 等媒体报道，<strong>未见于 xAI 官方公告</strong>，采用前请自行核对。② <strong>「SpaceX 已于上月收购 Cursor」</strong>仅见于中文聚合，未能核到权威源，本条不作事实陈述。③ <strong>Terminal-Bench 的 38.0% 与约 26% 分属不同口径</strong>（官方 High Effort 自测 vs AA xHigh 实测），不要混用。④ <strong>81,000 / 36,000 / 27,000 是 AA 智能指数评测下的输出 token 量</strong>，不是你的生产负载，只用于横向比较相对量级。⑤ Grok 4.7 <strong>9/21 美东发布、9/22 凌晨进入中文视野</strong>，本条按当日发布处理。⑥ 本条不含 CursorBench 之外其他自建基准的归属核查。</p>
       </div>
     </div>
-  </div>
-
-  <!-- 2 -->
-  <div class="card coding" id="n2">
+  </div><!-- 2 -->
+  <div class="card coding" id="n2" tabindex="-1">
     <div class="card-head">
       <div class="num">2</div>
       <h2>智谱 ZCode 静默打包整个工作区上传：4.2 万文件里 .git 占 86.6%，加密私钥只在服务端，72 小时后开源自救</h2>
@@ -221,10 +63,8 @@ td strong{color:#11181f}
         <p><b>口径修正（重要）：</b>① 42,411 文件 / 313MB / 564 次失败来自 <strong>ferstar 个人逆向记录</strong>；34,549 文件 / 约 425MB / 6 个工作区来自 <strong>承明科技单方取证</strong>，两组数字<strong>分属不同主体与不同工作区，不要混用</strong>。② <strong>「上传数据立即销毁」「从未用于模型训练」是厂商口径</strong>；信通院与绿盟的两项审计<strong>由智谱邀请</strong>，且其结论只覆盖「当前存储桶为空」与「v3.14.0 无可触发路径」，<strong>不能回答历史传输记录、访问权限与密文是否曾被解密</strong>。③ <strong>「数据出境至新加坡」为承明科技单方指控</strong>，智谱对媒体回应「不实消息」，截至发稿无监管结论。④ <strong>「v3.12.2 更新日志含『优化仓库快照上传的内存占用』」</strong>由华尔街见闻报道，该条现已无法在官方更新日志页检索到，采用前请自行核对。⑤ 智谱 2026 上半年营收 9.54 亿元、开放平台及 API 贡献 8.25 亿元（占 86.5%）来自半年报，<strong>与本次事件无因果关系</strong>，仅作商业背景。⑥ 本条未亲测，机制描述全部来自逆向记录、媒体核对与官方文本。</p>
       </div>
     </div>
-  </div>
-
-  <!-- 3 -->
-  <div class="card coding" id="n3">
+  </div><!-- 3 -->
+  <div class="card coding" id="n3" tabindex="-1">
     <div class="card-head">
       <div class="num">3</div>
       <h2>桌面入口同日三发：Kimi Code Desktop、阿里 Qoder 登鸿蒙 PC、华为云码道上鸿蒙编码大模型——卖点从「更强」换成了「看得见」</h2>
@@ -251,10 +91,8 @@ td strong{color:#11181f}
         <p><b>口径修正（重要）：</b>① <strong>「Kimi 针对 ZCode 信任问题设计」</strong>是中文聚合结合时间线的解读，<strong>非官方表态</strong>，仅作观察角度。② 华为云码道的<strong>「错误率降低 80%+、编译通过率提升 78%+、Token 降低 20%+」均为官方自测口径</strong>，未披露测试集与基线，不要与第三方榜单混用。③ <strong>「全球首个且唯一」「首款」</strong>均为厂商自我表述。④ 鸿蒙注册开发者超 1,100 万、Qoder 全球用户超 600 万<strong>来自厂商公布</strong>，非独立统计。⑤ 反向坐标需一并看：<strong>虎嗅 9/19 指出 Kimi 已有 Kimi Work 桌面端、现在再做 Code 是「做加法」，而 Claude 把 Chat 与 Cowork 合并、ChatGPT 把 Codex 并入桌面应用是在收敛</strong>——入口之争的终局是收敛还是分裂，尚无定论。⑥ 本条三家均为 9/21 发布，9/22 进入中文聚合视野。</p>
       </div>
     </div>
-  </div>
-
-  <!-- 4 -->
-  <div class="card embodied" id="n4">
+  </div><!-- 4 -->
+  <div class="card embodied" id="n4" tabindex="-1">
     <div class="card-head">
       <div class="num">4</div>
       <h2>清科灵境 OASIS WAM 登顶 RoboLab：考场是英伟达的，成绩由平台实测，不是团队自己交的</h2>
@@ -276,10 +114,8 @@ td strong{color:#11181f}
         <p><b>口径修正（重要）：</b>① <strong>官方与报道均未公布 OASIS WAM 的具体分数</strong>，只有「综合排名第一」，任何具体数值都应视为未披露。② <strong>该成绩是仿真基准结果</strong>（NVIDIA Isaac + Omniverse），<strong>不等于真机表现</strong>，Sim2Real 差距未给出。③ Dora 的性能口径<strong>两套并存</strong>（「0.9μs / 比 ROS2 快 17 倍」与「时延降低近 20 倍、内存占用减少 90%」），出自不同官方材料，不要混用。④ <strong>「榜单上唯一的中国团队」「世界动作模型国内进展最快」</strong>为报道与厂商表述。⑤ 本条 36 氪 <strong>9/21 首发</strong>，榜单具体统计截止日未披露；榜单名次会随时间变动，引用时请注明时间。⑥ 公司背景部分（姚期智孵化、团队履历、产业合作）来自公开资料与商业计划书要点，非本次榜单披露内容。</p>
       </div>
     </div>
-  </div>
-
-  <!-- 5 -->
-  <div class="card embodied" id="n5">
+  </div><!-- 5 -->
+  <div class="card embodied" id="n5" tabindex="-1">
     <div class="card-head">
       <div class="num">5</div>
       <h2>大晓机器人进加油站便利店：75 厘米通道、2 米高货架，具身智能开始接「排班」而不是接演示</h2>
@@ -303,8 +139,8 @@ td strong{color:#11181f}
     </div>
   </div>
 
-  <div class="sec-title">速览 · 4 条</div>
-  <div class="mini" id="mini">
+  <div class="sec-title" role="heading" aria-level="2">速览 · 4 条</div>
+  <div class="mini" id="mini" tabindex="-1">
     <div class="m emb">
       <h3>清华 + 无问芯穹 + 正行创新开源 RPent：LIBERO-PRO 92.6%，端到端提速约 7 倍</h3>
       <p>把通用大模型的规划、VLA/WAM 的精细操作、三层记忆与机器人接口连成「观察—规划—执行—反馈—再规划」闭环。三层记忆让<strong>扰动任务成功率从 31.0% 升到 87.0%</strong>；FlashMode + TaskCards 把验证过的任务流压成可复用卡片，LIBERO Object 执行时间 <strong>283.6s → 40.9s（约 7 倍），代价仅掉 3.5 个百分点</strong>。统一 MCP/RPC/MHS 接口，支持 LIBERO/RoboCasa 仿真与 Franka、YAM 真机；基于团队 7 月的 HarnessVLA。代码 github.com/RLinf/RPent。<strong>注意：92.63%（比第二名高 10.23 分）是 RPent 配 GPT-6 Astra 的成绩，不是单模型分数。</strong></p>
@@ -323,7 +159,7 @@ td strong{color:#11181f}
     </div>
   </div>
 
-  <div class="sec-title">与历史推送的对照关系</div>
+  <div class="sec-title" role="heading" aria-level="2">与历史推送的对照关系</div>
   <div class="card">
     <div class="body">
       <table>
@@ -351,17 +187,13 @@ td strong{color:#11181f}
   <div class="foot">
     <div>AI 日报 · 2026-09-22 · 北京时间 11:30</div>
   </div>
-</div>
-<style>
-.wb-daily-nav{position:fixed;left:16px;bottom:16px;z-index:999;display:flex;gap:8px;align-items:center;
-background:rgba(15,39,64,.92);color:#fff;border-radius:999px;padding:7px 15px;font-size:13px;line-height:1.4;
-font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-box-shadow:0 6px 18px rgba(15,39,64,.28);backdrop-filter:blur(6px)}
-.wb-daily-nav a{color:#fff;text-decoration:none;opacity:.85}
-.wb-daily-nav a:hover{opacity:1;text-decoration:underline}
-.wb-daily-nav .wb-sep{opacity:.3}
-@media (max-width:640px){.wb-daily-nav{left:10px;bottom:10px;padding:6px 12px;font-size:12px}}
-</style>
-<div class="wb-daily-nav"><a href="/ai-daily/">← AI 日报</a><span class="wb-sep">|</span><a href="/ai-daily/2026-09-21.html">← 2026-09-21</a><span class="wb-sep">|</span><a href="/ai-daily/2026-09-23.html">2026-09-23 →</a></div>
-</body>
-</html>
+<nav class="post-nav" aria-label="相邻期数"><a class="post-nav-item" rel="prev" href="/ai-daily/2026-09-21.html"><span class="post-nav-label">上一期</span><span class="post-nav-title">← 2026-09-21</span></a><a class="post-nav-item post-nav-next" rel="next" href="/ai-daily/2026-09-23.html"><span class="post-nav-label">下一期</span><span class="post-nav-title">2026-09-23 →</span></a></nav></main></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    </script></body></html><script type="module">function e(){let e=location.hash||`#main`,t=/^#n\d+$/.test(e);for(let n of document.querySelectorAll(`.daily-toc a`)){let r=n.getAttribute(`href`);r===e||t&&r===`#main`?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}var t=document.querySelector(`.daily-layout`),n=document.querySelector(`.topbar`),r=document.querySelector(`.daily-sections`);if(t&&n&&r){let e=()=>{t.style.setProperty(`--daily-header`,`${n.offsetHeight}px`),t.style.setProperty(`--daily-sticky-nav`,`${r.offsetHeight}px`)};e();let i=new ResizeObserver(e);i.observe(n),i.observe(r)}e(),window.addEventListener(`hashchange`,e);</script>
