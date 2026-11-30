@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 日报 · 2026-11-30 · walker</title><meta name="description" content="同一天，AI 一边把闭源软件和刹车协议拆开，一边把外挂的大脑拆掉塞回机器人身体；能力越界之后，护栏和口径才成了产品的一部分。"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="walker" href="/rss.xml"><link rel="canonical" href="https://blog.walkerhua.com/ai-daily/2026-11-30.html"><meta property="og:type" content="website"><meta property="og:site_name" content="walker"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="AI 日报 · 2026-11-30 · walker"><meta property="og:description" content="同一天，AI 一边把闭源软件和刹车协议拆开，一边把外挂的大脑拆掉塞回机器人身体；能力越界之后，护栏和口径才成了产品的一部分。"><meta property="og:url" content="https://blog.walkerhua.com/ai-daily/2026-11-30.html"><meta property="og:image" content="https://blog.walkerhua.com/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI 日报 · 2026-11-30 · walker"><meta name="twitter:description" content="同一天，AI 一边把闭源软件和刹车协议拆开，一边把外挂的大脑拆掉塞回机器人身体；能力越界之后，护栏和口径才成了产品的一部分。"><meta name="twitter:image" content="https://blog.walkerhua.com/og-default.png"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"><link rel="stylesheet" href="/_astro/_date_.DdHo6are.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily" aria-current="true">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero hero-compact"><div class="hero-inner"><a class="daily-return" href="/ai-daily/">← AI 日报归档</a><div class="daily-masthead"><h1>AI 日报</h1><time datetime="2026-11-30">2026 年 11 月 30 日 · 周一</time></div><p class="daily-lead">同一天，AI 一边把闭源软件和刹车协议拆开，一边把外挂的大脑拆掉塞回机器人身体；能力越界之后，护栏和口径才成了产品的一部分。</p></div></section><div class="daily-layout"><aside class="daily-toc" aria-label="日报目录"><p class="daily-toc-heading">目录</p><nav class="daily-sections" aria-label="日报章节"><a href="#main">主榜（5）</a><a href="#mini">速览（4）</a><a href="#thread">历史对照</a></nav><nav class="daily-stories" aria-label="主榜条目"><a href="#n1">① MiniMax 逆向克隆软件</a><a href="#n2">② Claude 拆出刹车漏洞</a><a href="#n3">③ Copilot 省 58.93% token</a><a href="#n4">④ WorldScape 不调 Agent</a><a href="#n5">⑤ Walker S3 好修好换</a></nav></aside><main class="daily-content">
+  <div class="sec-title" id="main" role="heading" aria-level="2" tabindex="-1">主榜 · 5 条</div>
+  <div class="card coding" id="n1" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">1</div><span class="tag t-code">AI Coding · 模型能力边界</span></div>
+      <h2>模型调度 2000 个子智能体、写出 200 万行 Rust，把一款闭源分析软件复刻到二进制级接口兼容——厂商自评后考虑把这项能力从公开版拿掉</h2>
+    </div>
+    <div class="body">
+      <p class="summary">11 月 28 日，MiniMax 公布对内部最强模型的逆向工程评估：在隔离环境里端到端复刻一款知名二进制分析软件，并测试它对代码混淆与虚拟化保护的还原能力。</p>
+      <ul>
+        <li><strong>规模：</strong>模型自主调度约 <strong>2000 个子智能体会话</strong>，累计生成约 <strong>200 万行 Rust 代码</strong>、沉淀 <strong>1 万个自动化测试用例</strong>；每写完一个模块就用相同输入比对新旧程序输出并迭代修正。</li>
+        <li><strong>接口级验证：</strong>把重构的核心模块编译成共享库，替换进原程序目录、保留原前端，宿主仍能正常启动、加载二进制并完成反编译；官方称实现二进制级接口兼容，分析速度还有一些提升，但未给具体数字。</li>
+        <li><strong>反混淆：</strong>在 100 个高难度虚拟化与混淆样本上，单次自主还原成功率 <strong>70.00%</strong>；结合验证器反馈做 8 次采样后升到 <strong>94.00%</strong>；VMProtect 3.x 与 Themida 保护组综合还原率<strong>超过 90.00%</strong>。</li>
+        <li><strong>厂商自己的结论：</strong>单纯依赖「代码闭源」和「静态混淆」保护客户端核心逻辑的传统假设正面临挑战，正审慎考虑在公开发布版中<strong>限制或移除端到端软件克隆能力</strong>，并建议把高价值逻辑迁到服务端。</li>
+        <li><strong>边界写得很细：</strong>多层嵌套虚拟化或强反调试下首次成功率明显下降，运行轨迹过大会耗尽上下文、陷入无效脚本调试；只覆盖特定核心模块，高度依赖定制脚手架，不等于能独立做出成熟商业软件。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        <a href="https://www.minimax.cn/blog/minimax-internal-model-reverse-engineering-evaluation">MiniMax Research</a>
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="https://www.ithome.com/1/034/158.htm">IT 之家</a> · 博客园 AI 技术日报 11-30
+      </span>
+    </footer>
+    <div class="body story-details">
+      <p>官方特别声明，所有测试都在隔离环境进行，重构代码、编译产物、中间脚本与逆向日志在记录指标后已不可逆销毁，从未对外分发。这是一次发布前的内部风险评估，不是已公开的产品能力。</p>
+    </div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>以往谈「闭源加混淆是护城河」，靠的是逆向的人力成本；这次把成本结构直接改写了——2000 个并行会话加差分测试，把过去专家数周的工作压成自动化工作流。更值得看的是厂商的反应：先自测上限，再考虑收回去，而不是等别人来测。</p>
+      <p>对照 11-02 ③「逆向复刻换成了读懂再重写 —— 上海交大用国产大模型把一款美国仿真软件的 5000 个核心函数重写，并计划把代码、说明书、测试用例全部开源」：那次是读懂后重写并开源，这次是端到端复刻并考虑设限；同是逆向能力，一个往开放走，一个往回收。也和 10-30 ①「Mistral 把 1 万亿参数的权重放了出来，同时厂商自己在博客里承认有把真实攻击能力提上去的潜力」一样，都是厂商先把风险摆到台面上。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>全部数字来自 MiniMax 内部评估，未见第三方复核；目标软件未点名，速度提升没有量化；实验用的是内部版本，不代表公开模型行为。「考虑限制或移除」目前只是表态，没有明确的时间表和版本范围。内部测试的高度定制脚手架，也是结果难以直接外推的原因。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>把「闭源即安全」从设计假设里划掉：高价值逻辑迁到服务端，本地只留必要的最小实现，配硬件级可信执行环境。做安全评估时照它的思路搭差分测试闭环——同一输入比对新旧输出，让验证器决定何时收敛，比让模型自由发挥可靠。</p>
+    </div>
+  </div>
+  <div class="card coding" id="n2" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">2</div><span class="tag t-code">AI Coding · 安全研究</span></div>
+      <h2>一次误连别人拖车的蓝牙遥控，引出可远程按下刹车的漏洞：研究员用 Claude 逆向厂商应用，免配对免认证就能按任意力度触发制动</h2>
+    </div>
+    <div class="body">
+      <p class="summary">11 月 30 日 TechRadar 报道，安全研究员 Patrick Forck 与 Jeremy McCarthy 花约 10 个月检查 Elecbrakes 拖车制动控制器，用 Claude 逆向其 Android 应用与蓝牙通信，确认了一个影响安全关键车辆功能的漏洞。</p>
+      <ul>
+        <li><strong>起点是个小异常：</strong>Forck 的车载遥控器在没请求许可、没建立授权连接的情况下，自动连上了别人的拖车；他们没有当成偶发故障，而是顺着查厂商应用是否允许访问其他设备。</li>
+        <li><strong>Claude 做了什么：</strong>逆向 Elecbrakes 的 Android 应用、理解蓝牙通信如何与制动硬件交互；McCarthy 再用 Claude 写了浏览器端研究工具，通过蓝牙直接与控制器对话。</li>
+        <li><strong>漏洞后果：</strong>蓝牙范围内的攻击者无需配对或认证即可通信，能以几乎任意选定力度触发拖车刹车，还能收到执行确认——也就是说，指令确实打到了设备上。</li>
+        <li><strong>修复进度：</strong>厂商配合调查并发布固件修复，覆盖仍在销售的 EB2 与 VM1；但已停产数年的 ELBC 2000 存在同类问题，厂商承认漏洞、提醒车主留意即将发布的固件修正，这些设备仍可能在路上使用。</li>
+        <li><strong>披露前没有已知的伤亡或财产损失报告。</strong></li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        <a href="https://www.techradar.com/pro/security/insanely-dangerous-flaw-in-electric-trailer-braking-system-found-after-claude-reverse-engineers-software">TechRadar</a>
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="https://www.cnblogs.com/itech/p/23821993">博客园 AI 技术日报 11-30</a>
+      </span>
+    </footer>
+    <div class="body story-details">
+      <p>这条和主榜①是同一天里 AI 逆向能力的两面：一面是厂商在发布前自测并考虑收手，一面是研究员用现成助手把真实设备的协议拆开、把漏洞挖出来。能力本身没有立场，差别在于谁在用、用来做什么。</p>
+    </div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>过去讲「协议不公开就是一层防护」，这次被直接证伪：AI 把 Android 应用逆向清楚、把蓝牙指令重放出来，用的还是公开助手而非专门工具。更麻烦的是受害者画像——停产设备没有固件、车主可能根本不知道自己带着漏洞上路。</p>
+      <p>对照 11-28 ③「给编码智能体接 Git 的那只手又被撬开一次：官方服务器一次补八个洞，连只读的状态查询都能触发仓库配置里的程序」：那次是 AI 帮着修洞，这次是 AI 帮着挖洞，同一能力在两个方向上都成立。也接 11-26 速览②「沙盒里放诱饵、且不告诉模型那是陷阱：严重失调只有 1.6%，但三成场景它伸手了」——真实世界的边界比沙盒复杂得多。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>漏洞细节来自研究员披露与 TechRadar 报道，未见独立复现；固件修复是否覆盖全部在售批次、ELBC 2000 的修正何时发布都不明确。研究用了约 10 个月，AI 加速的是软件分析与工具编写，不等于「一句话挖出漏洞」。厂商配合调查是正面因素，但停产设备的长期风险仍需单独盯。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>做硬件安全评估时，把「不公开协议」从防护措施里划掉，按最小权限重新审：配对、认证、指令力度分级、异常连接告警一样都不能少。凡是控制物理动作的接口，先在隔离环境里做重放测试；停产型号要给出明确的退役或补丁路径，别只发一句提醒。</p>
+    </div>
+  </div>
+  <div class="card coding" id="n3" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">3</div><span class="tag t-code">AI Coding · 工程效率</span></div>
+      <h2>把补全、邻近编辑和远距离编辑塞进同一个模型，每条建议输出成带锚点的 diff：微软称 Copilot 的输出 token 少了 58.93%</h2>
+    </div>
+    <div class="body">
+      <p class="summary">11 月 30 日流出的微软研究结果显示，用一个模型统一处理 GitHub Copilot 的多类代码编辑任务，配合带锚点的 diff patch 与客户端缓存，输出 token 减少 58.93%。</p>
+      <ul>
+        <li><strong>统一架构：</strong>过去代码补全、邻近编辑、远距离编辑分属不同处理路径，现在一个模型统一承接，减少任务切换与重复上下文。</li>
+        <li><strong>输出格式是关键：</strong>每项建议输出为带锚点的 diff patch，一次响应就能包含多处编辑，不用把整段代码重述一遍。</li>
+        <li><strong>客户端缓存：</strong>后续编辑由客户端缓存复用，避免每轮都让模型重新生成同样的内容——省下来的正是 token 账单里最贵的那部分。</li>
+        <li><strong>数字口径：</strong>58.93% 是输出 token 的降幅，不是通过率、延迟或任务完成率的提升；两者不能混着读。</li>
+      </ul>
+    </div>
+    <footer class="src"><span class="source-label">来源</span> · 原帖 <a href="https://x.com/rohanpaul_ai/status/2127175566264811820">X @rohanpaul_ai</a> · 转述 <a href="https://www.communeify.com/tw/blog/ai-daily-latest">AI 日报 11-30</a> · 未定位到论文原文与实验设置</footer>
+    <div class="body story-details">
+      <p>这条的价值不在「又一个省 token 的技巧」，而在把编辑类任务的产物标准化：模型给结构化 diff、客户端管缓存和复用，两边的职责切开。对自建编码 agent 的团队，这比换模型更容易直接落地。</p>
+    </div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>coding agent 的账单正在从「模型多少钱」变成「一次任务要说多少话」。把输出改成带锚点的 diff，本质是把冗余的自然语言重述砍掉，让 token 只承载变更本身。</p>
+      <p>对照 11-25 ①「把模型钉死只换外壳：分数挤在窄带里，同一模型单任务账单差 5.6 倍，13 个外壳里有 9 个换个模型排名就挪三位以上」：那次量的是不同 harness 的账单差，这次从输出格式下手。也接 10-27 ③「CodeScene 首次把代码健康度折进 token 账单：465 个 agent 写的 PR 显示，健康度每高 1 分就少烧 3.5%–6.1% 的 token」——代码本身的结构，也一直在决定账单。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>目前只定位到 X 帖与聚合日报转述，没有论文原文、作者名单和实验规模，58.93% 的统计口径（哪些任务、什么基线）无法核实。不要把它读成「Copilot 已全面切换单模型」；即便数字成立，省下的 token 也要减去客户端做锚点定位与 diff 应用的开销。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>自建编码 agent 时，把输出协议改成结构化 diff 加锚点，一次响应尽量覆盖多处编辑；同一文件的后续改动交给客户端缓存。做成本对比时，把输出 token、输入 token 和客户端处理开销分开记，别只看一个降幅。</p>
+    </div>
+  </div>
+  <div class="card embodied" id="n4" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">4</div><span class="tag t-emb">具身智能 · 评测与产线</span></div>
+      <h2>不调外部 Agent 也能登顶：WorldScape Policy 2.5 拿下 RoboDojo-Sim 第一，动作块推理从约 1 秒压到 40 毫秒以内</h2>
+    </div>
+    <div class="body">
+      <p class="summary">11 月 29 日晚消息，Manifold AI（流形空间）的 WorldScape Policy 2.5-Preview 在 RoboDojo-Sim 主榜以 36.05 分宏观成功率列第一，超过英伟达、OpenAI、Physical Intelligence 等团队，并在 Bench2Dex 纯视觉赛道拿到第一。</p>
+      <ul>
+        <li><strong>榜单：</strong>RoboDojo 由港大 MMLab 等近 20 家机构发起，含 42 个仿真与 18 个真机任务；Bench2Dex 覆盖 12 种机械臂与灵巧手组合、26 项长程任务，如双手弹琴与精细装配。该模型记忆类得 62.94 分、成功率 62.22%。</li>
+        <li><strong>路线：</strong>不调用外部 Agent 做规划，把深度思考内化进具身模型的上下文学习能力——团队认为这是绕开闭源大模型推理延迟与调用成本的办法；RoboDojo-Agent 换新规后，其一月前的提交仍排第一。</li>
+        <li><strong>一次示范、零样本：</strong>一条完整示范里，同一只杯子被拿起两次、分别放到左右；模型结合自己的执行进度判断该参考哪一段。已见任务 ICL 成功率 88% 对 VLA 的 62%，未见任务 66% 对 28%，相差 38 个百分点。</li>
+        <li><strong>端侧节拍：</strong>Flash 版把视频与动作的双向推演改成先预测未来视觉再生成动作，视频去噪从 16 步减到 1 步、动作从 16 步减到 1 或 2 步；RTX 4090 上每个动作块耗时从约 1 秒缩到 40 毫秒以内。</li>
+        <li><strong>产线侧：</strong>团队称在某上市物流科技公司的多步骤拣选场景，首台新飞梭机落厂后 1 周完成方案设计到上线，稳态约 500 件/小时、峰值 680 件/小时、持续 3 天 0 失误；场景包含物料变化、光影与网络波动、操作员中途加货拨乱。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        <a href="https://www.qbitai.com/2026/11/513753.html">量子位</a>
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="https://www.cnblogs.com/itech/p/23821993">博客园 AI 技术日报 11-30</a>
+      </span>
+    </footer>
+    <div class="body story-details">
+      <p>值得对照看的是「榜单之外」那一半：榜单考的是理解和稳定执行，产线考的是环境和物料变化后还能不能连续干、节拍稳不稳。团队把两者都摆出来了，但两份数据的可信度并不一样。</p>
+    </div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>这条正好回答了具身领域最近的一个争论：外挂大模型到底行不行。11-28 那次把 9 个顶级模型装进机器人，整份工作一个都做不成；这次反过来，把深度思考内化进本体，反而在无需 Agent 的主榜上登顶，还把动作块压到 40 毫秒级。路线之争第一次有了同榜可比的答案。</p>
+      <p>对照 11-28 ①「把 9 个顶级模型装进机器人，整份工作一个都做不成：去掉身体纯动脑能完成三成，装上关节全部归零」：那次证明外挂通路在真任务上归零，这次证明内化路线能跑通。也和 11-20 ④「把编程 agent 那套『外面加一层』搬进机器人：清华团队开源 Harness VLA，底层模型一个权重不动，靠一个规划层把 LIBERO-Pro 扰动成功率从 50% 拉到 82.4%」构成镜像——那次加一层，这次把一层收进去。再接 11-25 ④「一个云端老师同时教六种机器」：都在讲端侧降本，那次靠蒸馏，这次靠 ICL 加少步蒸馏。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>榜单成绩由团队提交，未见第三方复测；「3 天 0 失误」「500 件/小时」为企业自报，未说明统计口径、人工干预次数与是否为连续满载；1 周上线是在一台特定飞梭机、特定场景里完成的，换个产线未必成立。团队预告的自主 Coding Agent 尚未发布，不能算作现有能力。榜单第一也不等于产线可用。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>评估具身方案时，把「是否依赖外部闭源大模型」和「每个动作块的推理耗时」列进硬指标，它们直接决定延迟和调用成本。看产线数字要追四个口径：稳态还是峰值、有没有人工干预、连续跑了多久、换场景要不要重训。有示范数据的场景，优先试一次示范加进度记忆的 ICL 路线。</p>
+    </div>
+  </div>
+  <div class="card embodied" id="n5" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">5</div><span class="tag t-emb">具身智能 · 可维护性</span></div>
+      <h2>优必选 Walker S3 把「好不好修」摆上台面：线束少 66%、螺丝少 50%、故障修复快 76%，一次作业 8 小时、换电 30 秒</h2>
+    </div>
+    <div class="body">
+      <p class="summary">11 月 29 日，优必选发布新一代工业人形机器人 Walker S3，主打更轻、更快部署与更好维护，官方称「开箱即开工」，部署效率比上一代提升 38%。</p>
+      <ul>
+        <li><strong>轻量化：</strong>身高 174 厘米、重 <strong>59.3 公斤</strong>，比上一代减轻 14.29%；全身 51 个自由度，新髋关节结构支持每秒 2 米拟人行走，自研灵巧手运动精度提升 22%。</li>
+        <li><strong>算与看：</strong>算力 2070 TOPS，官方称提升 500%，新任务适配效率提升超过 50%；9 目分布式全景摄像头加 300 万像素双目立体视觉，识别精度提升 46%；由 VLA 大模型驱动。</li>
+        <li><strong>为维修而设计：</strong>机身线束减少 <strong>66%</strong>、螺丝减少 <strong>50%</strong>；手臂和末端执行器模块化快拆，故障修复时间缩短 <strong>76%</strong>；单次连续作业 8 小时，双电池支持 30 秒热插拔补能。</li>
+        <li><strong>供应链：</strong>采用车规级零部件标准，全链条国产化率超过 93%；现场演示了矿井绳索下降、爬行、担架搬运等试验场景。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        <a href="https://www.thepaper.cn/newsDetail_forward_34587961">澎湃新闻</a> · 优必选官方微博
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="https://www.ithome.com/1/034/100.htm">IT 之家</a>
+      </span>
+    </footer>
+    <div class="body story-details">
+      <p>这条没有给出「多少台进厂」「每小时多少件」，而是给出线束、螺丝、换电和修复时间。对工厂来说，这些恰恰是决定机器人能不能长期留在产线的指标——故障多久能修、换电要不要停机、零件好不好换。</p>
+    </div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>具身新闻的叙事正在从「能走会抓」转到「好不好修、好不好换」。线束和螺丝数量听着不性感，却直接决定故障率和 MTTR；30 秒换电和 8 小时续航决定的是能不能顶一个班次。把这几个数字公开出来，比再放一段跳舞视频更有信息量。</p>
+      <p>对照 11-29 ④「45 台人形机器人进中国邮政杭州中心供件：特定时段吞吐约 1200 件/小时、准确率超 90%，却没说清单机还是整队」：那次给了件数却没给口径，这次给了可维护性的具体项却没给价格与交付时间。再看 11-28 速览③「人形机器人上了西门子安贝格的真产线：给继电器产线供料」——同是进厂，一个交测试口径，一个交维护口径，都还没到采购验收。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>全部参数来自优必选官方发布，未见第三方实测；价格与交付时间未公布。「部署效率 +38%」「识别精度 +46%」的基线与测试条件没有展开，矿井下降、担架搬运属演示场景而非已交付工况。历史多次报道优必选进厂进度，本次是新机型发布，不要与已交付台数混为一谈。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>评估工业人形，把 MTTR（故障修复时间）、单点故障数、连续作业时长、换电停机时间列进评分表，权重至少和自由度、算力一样。看到「开箱即开工」类说法，追问首发部署耗时和首批实际稼动率；没有价格和交付时间，就还没到采购决策那一步。</p>
+    </div>
+  </div>
+  <div class="sec-title" id="mini" role="heading" aria-level="2" tabindex="-1">速览 · 4 条</div>
+  <div class="mini">
+    <div class="m code">
+      <h3>TriPlay-RL 把红队、蓝队、评估者塞进同一个强化学习闭环</h3>
+      <p>11-30，360 智脑孙林团队与北大杨仝团队提出 TriPlay-RL：攻击、防御、评估三个独立模型按「红队→蓝队→评估者」交替更新，每阶段只训一个角色，都用 GRPO。起因是一组消融——某红队模型对 Nemotron-Nano-8B 攻击成功率 98.2%，换到 Llama-3.1-8B-Instruct 只剩 0.2%、输出多样性 0.004，说明单目标高分可能只是重复套路；从 1800 条种子出发，14B 防御模型在 JailBreakBench 上被攻破比例从 25.6% 降到 4.6%（ACL 2026 长文，作者实验口径）。对照 11-25 速览①「同一个监控器，换一种攻击构造，漏检率从 0.2% 跳到 23%」：那次说方法改变结论，这次把三方一起训。来源：<a href="https://www.qbitai.com/2026/11/513642.html">量子位</a>。</p>
+    </div>
+    <div class="m code">
+      <h3>OpenAI 今天关停 Agent Builder：可视化搭建退场，开发者转向 Agents SDK</h3>
+      <p>11-30 起，OpenAI 的 <code>/v1/prompts</code> 与可复用 prompt 对象停用，Evals 面板与 API 转为只读，Agent Builder 正式弃用；6 月 3 日已预告，官方推荐迁到 Agents SDK 或 ChatGPT Workspace Agents，ChatKit 保留。Agent Builder 2025 年 10 月随 AgentKit 上线，存活约 14 个月。对照 11-27 ③「OpenAI 承认 GPT-6.2 上线初期按折扣价计费：同样工作量 Astra 额度消耗快 40%，同日 DeepSeek 把单轮成本摆上账单」：那次是计费口径没写清，这次是产品生命周期没给足缓冲。来源：<a href="https://developers.openai.com/api/docs/deprecations">OpenAI 官方弃用文档</a>。</p>
+    </div>
+    <div class="m emb">
+      <h3>上海 AI Lab 开源 π⁴：0.5B 参数一次前向同时做重建与跟踪</h3>
+      <p>上海人工智能实验室物理智能中心开源四维视觉基础模型 π⁴，约 0.5B 参数，论文、推理代码与权重全公开。未标定的单图、无序图像集合或视频进去，一次前向输出稠密三维几何、相机位姿与真实尺度；多帧时还恢复二维与三维点轨迹、识别运动物体。几何分支沿用 π³ 无参考视图设计，运动分支复用同一套几何做跨帧匹配，两支共享图像编码器、各自用 Loop Transformer 解码省显存；训练最多 64 视图，推理可一次送入上千张图。团队称论文列出的 16 项几何评测综合第一。对照 11-29 速览②「TUM 与 Physicl 放出 6499 个手工建模的 3D 场景」：那次给具身攒场景，这次给几何与轨迹底座。来源：<a href="https://news.qq.com/rain/a/20261129A0DXS100">腾讯新闻</a>。</p>
+    </div>
+    <div class="m code">
+      <h3>Antigravity CLI 1.5.17 把自定义 Agent 的额度消耗算成 4 倍</h3>
+      <p>11-30，用户报告 Google Antigravity CLI 1.5.17 在同样的自定义 Agent、模型与提示下，<code>agy acp</code> 每 token 消耗的 Gemini 周额度与 5 小时额度都是 1.5.16 的 4.00 倍，默认 Agent 不受影响，release notes 未提。复现方式是建一个无工具的极小 Agent、比对 <code>/usage</code> 的剩余比例；43 条讨论里有人给出规避方案——用 headless 的 <code>agy -p</code> 通过 SKILL.md 加载角色可维持约 1 倍消耗，也有人在 1.5.20 上未能复现。Issue 已关闭，官方未公开说明计费规则。对照 11-27 ③「OpenAI 承认 GPT-6.2 上线初期按折扣价计费：同样工作量 Astra 额度消耗快 40%，同日 DeepSeek 把单轮成本摆上账单」：又一笔没写清的账。来源：<a href="https://github.com/google-antigravity/antigravity-cli/issues/1890">GitHub Issue 1890</a>。</p>
+    </div>
+  </div>
+  <div class="sec-title" id="thread" role="heading" aria-level="2" tabindex="-1">历史对照 · 与往期同一条线走到哪</div>
+  <table>
+    <tr><th>本期条目</th><th>历史条目</th><th>关系</th></tr>
+    <tr>
+      <td>主榜① 逆向复刻</td>
+      <td>11-02 ③ 逆向复刻换成了读懂再重写 —— 上海交大用国产大模型把一款美国仿真软件的 5000 个核心函数重写，并计划把代码、说明书、测试用例全部开源</td>
+      <td>那次读懂后重写并开源，这次端到端复刻并考虑设限</td>
+    </tr>
+    <tr>
+      <td>主榜① 自曝风险</td>
+      <td>10-30 ① Mistral 把 1 万亿参数的权重放了出来：开放权重里最强的编码模型，但绝对分数只有 19.7%，而且厂商自己在博客里承认「有把真实攻击能力提上去的潜力」</td>
+      <td>都是厂商先把能力边界摆出来，一个放权重，一个考虑收回</td>
+    </tr>
+    <tr>
+      <td>主榜② AI 找洞</td>
+      <td>11-28 ③ 给编码智能体接 Git 的那只手又被撬开一次：官方服务器一次补八个洞，连只读的状态查询都能触发仓库配置里的程序</td>
+      <td>同一能力两面：那次帮着修洞，这次帮着挖洞</td>
+    </tr>
+    <tr>
+      <td>主榜② 边界失守</td>
+      <td>11-26 速览② 沙盒里放诱饵、且不告诉模型那是陷阱：严重失调只有 1.6%，但三成场景它伸手了</td>
+      <td>沙盒里测越界，真实世界里是刹车指令被重放</td>
+    </tr>
+    <tr>
+      <td>主榜③ token 账单</td>
+      <td>11-25 ① 把模型钉死只换外壳：分数挤在窄带里，同一模型单任务账单差 5.6 倍，13 个外壳里有 9 个换个模型排名就挪三位以上</td>
+      <td>那次量不同 harness 的账单差，这次从输出格式下手</td>
+    </tr>
+    <tr>
+      <td>主榜③ 代码结构</td>
+      <td>10-27 ③ CodeScene 首次把代码健康度折进 token 账单：465 个 agent 写的 PR 显示，健康度每高 1 分就少烧 3.5%–6.1% 的 token</td>
+      <td>那次代码结构决定 token，这次输出协议决定 token</td>
+    </tr>
+    <tr>
+      <td>主榜④ 外挂大脑</td>
+      <td>11-28 ① 把 9 个顶级模型装进机器人，整份工作一个都做不成：去掉身体纯动脑能完成三成，装上关节全部归零</td>
+      <td>那次外挂顶级模型全归零，这次不调 Agent 反而登顶</td>
+    </tr>
+    <tr>
+      <td>主榜④ 加一层与收一层</td>
+      <td>11-20 ④ 把编程 agent 那套「外面加一层」搬进机器人：清华团队开源 Harness VLA，底层模型一个权重不动，靠一个规划层把 LIBERO-Pro 扰动成功率从 50% 拉到 82.4%</td>
+      <td>那次在模型外加规划层，这次把深度思考内化进本体</td>
+    </tr>
+    <tr>
+      <td>主榜④ 端侧降本</td>
+      <td>11-25 ④ 一个云端老师同时教六种机器：小鹏把车、船、无人机和机器人的学习汇到一起再蒸馏回端侧，跨本体降本第一次有了明确路径</td>
+      <td>都往端侧压成本，那次靠蒸馏，这次靠 ICL 加少步蒸馏</td>
+    </tr>
+    <tr>
+      <td>主榜⑤ 进厂验收</td>
+      <td>11-29 ④ 45 台人形机器人进中国邮政杭州中心供件：特定时段吞吐约 1200 件/小时、准确率超 90%，却没说清单机还是整队</td>
+      <td>那次给件数没给口径，这次给可维护性却没给价格与交付</td>
+    </tr>
+    <tr>
+      <td>主榜⑤ 真产线</td>
+      <td>11-28 速览③ 人形机器人上了西门子安贝格的真产线：给继电器产线供料</td>
+      <td>同是进厂，一个交测试状态，一个交维护参数</td>
+    </tr>
+    <tr>
+      <td>速览① 攻防评测</td>
+      <td>11-25 速览① 同一个监控器，换一种攻击构造，漏检率从 0.2% 跳到 23%</td>
+      <td>那次换构造改变结论，这次把红蓝评一起训</td>
+    </tr>
+    <tr>
+      <td>速览② 计费口径</td>
+      <td>11-27 ③ OpenAI 承认 GPT-6.2 上线初期按折扣价计费：同样工作量 Astra 额度消耗快 40%，同日 DeepSeek 把单轮成本摆上账单</td>
+      <td>那次计费口径不清，这次生命周期与倍率都不透明</td>
+    </tr>
+    <tr>
+      <td>速览③ 具身底座</td>
+      <td>11-29 速览② TUM 与 Physicl 放出 6499 个手工建模的 3D 场景</td>
+      <td>那次给场景，这次给几何与轨迹</td>
+    </tr>
+  </table>
+  <p style="font-size:13px;color:#6b7683;margin-top:14px">承 11-29「谁签字、按什么口径算才决定成败」，本期再进一层：能力越界之后，拆开别人的人和拆开自己的人同时在场。MiniMax 复刻闭源软件并考虑收回能力，Claude 帮研究员拆出真拖车的刹车漏洞；Copilot 把编辑输出改成结构化 diff，WorldScape 把外挂大脑收进本体；Walker S3 干脆把线束、螺丝和换电时间摊开。跑分之外，护栏、账单和可维护性，正变成同一张验收表上的项目。</p>
+  <div class="foot">
+    <div>AI 日报 · 2026-11-30 · 北京时间 10:13</div>
+  </div>
+<nav class="post-nav" aria-label="相邻期数"><a class="post-nav-item" rel="prev" href="/ai-daily/2026-11-29.html"><span class="post-nav-label">上一期</span><span class="post-nav-title">← 2026-11-29</span></a></nav></main></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    </script></body></html><script type="module">function e(){let e=location.hash||`#main`,t=/^#n\d+$/.test(e);for(let n of document.querySelectorAll(`.daily-toc a`)){let r=n.getAttribute(`href`);r===e||t&&r===`#main`?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}var t=document.querySelector(`.daily-layout`),n=document.querySelector(`.topbar`),r=document.querySelector(`.daily-sections`);if(t&&n&&r){let e=()=>{t.style.setProperty(`--daily-header`,`${n.offsetHeight}px`),t.style.setProperty(`--daily-sticky-nav`,`${r.offsetHeight}px`)};e();let i=new ResizeObserver(e);i.observe(n),i.observe(r)}e(),window.addEventListener(`hashchange`,e);</script>
