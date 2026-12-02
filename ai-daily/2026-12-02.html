@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 日报 · 2026-12-02 · walker</title><meta name="description" content="同一件事换一种做法，成本、良率和定价都被重算一遍：正式版模型把单任务账单砍掉三分之一，代码评审从单模型重复换成多模型投票，机器人开发从采数据训模型换成直接调 API，资本也从听故事换成了看出货。"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="walker" href="/rss.xml"><link rel="canonical" href="https://blog.walkerhua.com/ai-daily/2026-12-02.html"><meta property="og:type" content="website"><meta property="og:site_name" content="walker"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="AI 日报 · 2026-12-02 · walker"><meta property="og:description" content="同一件事换一种做法，成本、良率和定价都被重算一遍：正式版模型把单任务账单砍掉三分之一，代码评审从单模型重复换成多模型投票，机器人开发从采数据训模型换成直接调 API，资本也从听故事换成了看出货。"><meta property="og:url" content="https://blog.walkerhua.com/ai-daily/2026-12-02.html"><meta property="og:image" content="https://blog.walkerhua.com/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI 日报 · 2026-12-02 · walker"><meta name="twitter:description" content="同一件事换一种做法，成本、良率和定价都被重算一遍：正式版模型把单任务账单砍掉三分之一，代码评审从单模型重复换成多模型投票，机器人开发从采数据训模型换成直接调 API，资本也从听故事换成了看出货。"><meta name="twitter:image" content="https://blog.walkerhua.com/og-default.png"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"><link rel="stylesheet" href="/_astro/_date_.DdHo6are.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily" aria-current="true">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero hero-compact"><div class="hero-inner"><a class="daily-return" href="/ai-daily/">← AI 日报归档</a><div class="daily-masthead"><h1>AI 日报</h1><time datetime="2026-12-02">2026 年 12 月 2 日 · 周三</time></div><p class="daily-lead">同一件事换一种做法，成本、良率和定价都被重算一遍：正式版模型把单任务账单砍掉三分之一，代码评审从单模型重复换成多模型投票，机器人开发从采数据训模型换成直接调 API，资本也从听故事换成了看出货。</p></div></section><div class="daily-layout"><aside class="daily-toc" aria-label="日报目录"><p class="daily-toc-heading">目录</p><nav class="daily-sections" aria-label="日报章节"><a href="#main">主榜（5）</a><a href="#mini">速览（4）</a><a href="#thread">历史对照</a></nav><nav class="daily-stories" aria-label="主榜条目"><a href="#n1">① Step 5 正式版算成本账</a><a href="#n2">② 八个模型一起审代码</a><a href="#n3">③ AWS 三类自主智能体</a><a href="#n4">④ 不训模型做机器人</a><a href="#n5">⑤ 智元融资估值破 600 亿</a></nav></aside><main class="daily-content">
+  <div class="sec-title" id="main" role="heading" aria-level="2" tabindex="-1">主榜 · 5 条</div>
+
+  <div class="card coding" id="n1" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">1</div><span class="tag t-code">AI Coding · 模型成本</span></div>
+      <h2>阶跃星辰 Step 5 正式版把单任务成本降 36%：智能指数 40 分，输出 token 反而少烧近四成</h2>
+    </div>
+    <div class="body">
+      <p class="summary">12 月 1 日，阶跃星辰正式发布新一代旗舰基座模型 Step 5，面向编程、软件工程与专业知识工作等智能体场景；相比 10 月开源的 Preview 版，这次主要交付的是一份可对照的成本账。</p>
+      <ul>
+        <li><strong>规格与位次：</strong>稀疏 MoE，总参约 <strong>600B</strong>、每 token 激活约 <strong>27B</strong>，支持 <strong>100 万</strong> token 上下文；Artificial Analysis 综合智能指数 <strong>40 分</strong>，在已知参数规模低于万亿的参评模型中居首。</li>
+        <li><strong>成本账：</strong>相比 Preview 版，整套评测输出 token 总量减少约 <strong>38%</strong>，单任务加权平均输出 token 用量减少 <strong>53%</strong>，单任务加权平均 API 成本降低 <strong>36%</strong>。</li>
+        <li><strong>编码指标：</strong>Terminal-Bench 4.1 得 <strong>44.4%</strong>，FrontierCode-AA 2.0 较 Preview 提升一倍以上；专业知识工作评测 AA-Briefcase v1.1 的 Elo 从 1421 升至 <strong>1479</strong>，单任务平均 token 用量下降 47%。</li>
+        <li><strong>开放渠道：</strong>阶跃开放平台、阿里云百炼、OpenRouter、OpenCode、TRAE、WorkBuddy 同步可用。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        阶跃星辰官方公告（12-01，未定位到具体公告页）
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="http://mp.weixin.qq.com/s?__biz=MzIzNjE5NjQyOA==&amp;mid=2650040137&amp;idx=1&amp;sn=b8a76ae42fab5ad7ef5d0e2d6e1ab195&amp;chksm=f152851974b156ec673ca7cbf488ec8f735266c548bad88d5b2a032448618f92f57f76c65c50#rd">WORKBUDD · AI 日报 12-02</a>
+      </span>
+    </footer>
+    <div class="body story-details">
+      <p>把智能指数和账单放在同一张表里，是这条最值得抄的做法：模型变强的同时把输出砍掉近四成，比单独报一个跑分更能说明它能不能进长程 agent 的默认队列。</p>
+    </div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>长程编码智能体的瓶颈正从「能不能做」转向「每个任务烧掉多少 token」。高智能与低消耗同时出现，意味着国产模型第一次在第三方榜单的这个象限里拿到可对照的位置；多平台同步开放也把切换成本压低了。</p>
+      <p>对照 10-15 ③「阶跃星辰 Step 5 Preview 今天开源全量权重：6000 亿参数只激活 270 亿」：那次开权重换生态与用量，这次开正式版换成本账，是同一模型的两个阶段。也接 10-31 速⑥「微软研究院与 UC Berkeley 开源 TokenEconomizer：277 个 SWE-Bench 任务上平均每任务成本降 18.4% 到 30.9%」——那次靠外挂工具降本，这次是模型自身少输出。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>token 与成本数字按各模型最高思考强度统计，且部分为厂商自报与榜单快照；第三方榜单的分数会随评测集与思考预算变化；实际账单要按自己的任务分布和工作负载实测，不能直接把 36% 套到生产环境。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>拿一条自己团队真实的编码任务链，用 Preview 和正式版各跑一遍，记录单任务的输入、输出 token 与总价，再决定是否切默认模型。100 万上下文适合整仓阅读类任务，但别因为窗口大就把全仓库都塞进去，成本仍按 token 计。</p>
+    </div>
+  </div>
+
+  <div class="card coding" id="n2" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">2</div><span class="tag t-code">AI Coding · 代码评审</span></div>
+      <h2>同一个模型审三遍不如换八个模型投票：GitHub 把关键缺陷检出率从 61.3% 抬到 66.2%</h2>
+    </div>
+    <div class="body">
+      <p class="summary">11 月 30 日 GitHub 工程博客披露 Copilot code review 的重构，12 月 1 日中文技术媒体集中解读：评审从挑一个最强模型，改成按风险预算调度一组互补模型并设计聚合规则。</p>
+      <ul>
+        <li><strong>三档配置：</strong>Lite 用 4 个 GPT-5.6 Luna 审查者投票；Balanced 用 3 个 GPT-6.1 Sol 加 GPT-6 Astra 智能体聚合；新增的 Max 安排 <strong>8 个审查者</strong>（4 个 Sol、2 个 Claude Opus 5.5、2 个 GPT-6 Astra），再由 Sol 聚合器逐条保留、丢弃或复核。</li>
+        <li><strong>为什么换模型：</strong>同一模型重复三次后收益明显递减，盲区一致；不同模型家族的训练偏好互补。在自有基准 ReviewBench 上、每条 PR 预算 3 美元时，混用 Sol 与 Opus 5.5 使关键缺陷检出率由 <strong>61.3%</strong> 升至 <strong>66.2%</strong>。</li>
+        <li><strong>实验规模：</strong>Lite 与 Balanced 基于 <strong>140 万次</strong>真实 PR 调优，Max 另用 GitHub 与微软内部 <strong>3 万次</strong>评审打磨。</li>
+        <li><strong>成本与时延：</strong>三档中位成本分别为 <strong>0.19、1.18、7.90 美元</strong>，中位耗时约 4、4、12 分钟，Max 的 P90 约 20 分钟。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        GitHub 工程博客（11-30，未定位到具体文章页）
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="http://mp.weixin.qq.com/s?__biz=MzIzNjE5NjQyOA==&amp;mid=2650040137&amp;idx=1&amp;sn=b8a76ae42fab5ad7ef5d0e2d6e1ab195&amp;chksm=f152851974b156ec673ca7cbf488ec8f735266c548bad88d5b2a032448618f92f57f76c65c50#rd">WORKBUDD · AI 日报 12-02</a>
+      </span>
+    </footer>
+    <div class="body story-details">
+      <p>这次更新的意义不在多了一个档位，而在把评审变成预算问题：投票便宜但会误杀少数派发现，智能体聚合更准却更慢更贵，选哪档取决于这条 PR 漏检的代价。</p>
+    </div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>评审这条链第一次有了明确的「按风险花钱」说明书。默认 Balanced、只在鉴权支付和核心数据结构这类 PR 上手动触发 Max，是可直接落地的策略；同时要记住 Copilot 评审只能发行内评论与建议，不能原生当作分支保护的硬门禁。</p>
+      <p>对照 10-07 ①「GitHub 发布 ReviewBench：给 AI 评审员做了一张 219 道题的公开考卷」：那次出题定尺，这次按尺改产品，GitHub 自己从考官变成了被测方。也接 11-29 ①「让 20 个 agent 组队优化真实搜索引擎：4 天跑 350 次实验只留 6 项」——那次让验证者否决指挥者，这次让聚合器逐条筛掉审查意见。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>所有数字均为 GitHub 自报，尚无第三方大规模复现；61.3% 到 66.2% 是在自有基准和 3 美元预算下的结果，换基准、换预算未必复现；Max 的成本约为 Balanced 的 6.7 倍、P90 约 20 分钟，不可能全仓库常开。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>按目录或文件类型给 PR 分级：普通改动走 Lite，常规业务走 Balanced，涉及鉴权、支付、核心数据结构的改动手动开 Max 并把聚合器保留的意见逐条看过。评审结果仍要进人工门禁，别把行内建议当成自动放行。</p>
+    </div>
+  </div>
+
+  <div class="card coding" id="n3" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">3</div><span class="tag t-code">AI Coding · 自主智能体</span></div>
+      <h2>AWS 把编码、安全、运维三类智能体推上产品菜单：Kiro 演示从 issue 到 PR 只花四分钟</h2>
+    </div>
+    <div class="body">
+      <p class="summary">AWS re:Invent 2026 第二天是智能体主题日。AWS 把三类 Frontier Agents 列为独立产品类别：Kiro 自主编码智能体、AWS Security Agent 与 AWS DevOps Agent，并同步开放权重模型 Ergo 进入限量预览。</p>
+      <ul>
+        <li><strong>Kiro 自主编码：</strong>跨多个仓库工作、维护代码库长期记忆，把任务从 GitHub issue 推到 pull request。现场演示分诊一个 bug、跨三个仓库定位、写修复、补测试、开 PR，全程不到 <strong>4 分钟</strong>，最后由人批准；官方称未来数月逐步推出。</li>
+        <li><strong>Security Agent：</strong>今年 3 月起已在生产环境使用，新增按需渗透测试、STRIDE 威胁建模与漏洞利用沙箱，先确认漏洞真能被利用再交给人；可作为插件接进 Kiro 与 Claude Code。</li>
+        <li><strong>DevOps Agent：</strong>面向凌晨三点的值班场景，读告警、日志和提交历史生成缓解方案；内部基准称平均修复时间降低 <strong>75%</strong>，DoorDash 演示把故障定位到一次配置变更并只回滚该变更。</li>
+        <li><strong>Ergo 模型：</strong>面向软件工程与智能体工作流的开放权重模型，总参 <strong>1.1T</strong>、每 token 激活 <strong>55B</strong>；限量预览定价每百万输入 1 美元、输出 3 美元，Bedrock 上超过 400 token/s，Trainium3 SR 上达 <strong>2200 token/s</strong>。</li>
+        <li><strong>配套基建：</strong>Bedrock AgentCore 加入自然语言行动边界 Policy 预览、13 个预置质量与安全评估器、带情景记忆的 Memory；Bedrock 新增 18 个托管开放权重模型，目录约 100 个无服务器模型；Trn3 UltraServers 宣称 4.4 倍算力与 4 倍能效，Trainium4 同台预告。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        AWS re:Invent 2026 主题演讲（未定位到具体公告页）
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="https://dev.to/hiroki-ii-ai/ai-daily-digest-december-2-2026-aws-ships-three-frontier-agents-google-opens-cellgemma-amd-4f7j">DEV Community · AI Daily Digest 12-02</a>
+      </span>
+    </footer>
+    <div class="body story-details">
+      <p>三个智能体各占一段生产责任链：写代码、查漏洞、救事故。AWS 真正卖的不是助手，而是把 agent 放进现有 IT 流程后的权限边界、评估器和回滚路径。</p>
+    </div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>编码智能体的交付单位从「补全一段代码」变成「从 issue 到可合并的 PR」，同时旁边配了安全与运维两个 agent。这意味着 agent 开始覆盖一条完整的值班链，而不是只停在编辑器里。</p>
+      <p>对照 12-01 ③「AWS 给文档、表格和幻灯片各配一个智能体：它有光标、留修订痕迹」：那次让智能体和人共编办公文件，这次直接让它把 issue 做成 PR。也接 11-24 速①「AWS 两发：决策小模型 Strands Decider v2 与给 agent 套沙箱的 Box CLI」——那次用小模型和沙箱控制 agent，这次把开放权重旗舰和三类 agent 一起摆上货架。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>Kiro 自主编码仍在「未来数月推出」阶段，现场演示是精心挑选的单 bug 场景，不等于任意 issue 都能四分钟完成；75% 修复时间下降是内部基准，未给样本与基线；Ergo 处于限量预览，完成率与价格都需按自己的仓库实测；开放权重的具体许可条款在转述中未展开。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>先在测试仓库里跑一遍 Kiro 的 issue 到 PR 链路，重点看它跨仓库定位是否引用了正确上下文、补的测试是否覆盖回归。安全 agent 接 Claude Code 或 Kiro 时，把渗透测试限定在自有资产清单内，并保留 exploit 沙箱的验证结论作为人工审批依据。</p>
+    </div>
+  </div>
+
+  <div class="card embodied" id="n4" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">4</div><span class="tag t-emb">具身智能 · 开发范式</span></div>
+      <h2>不采数据、不训模型，只调 API 做机器人：30 支队伍 48 小时真机实战，省下约百倍算力</h2>
+    </div>
+    <div class="body">
+      <p class="summary">12 月 2 日，具亮计划·全球具身智能黑客松深圳站收官，自变量开发者生态大会同期举行。选手全程不采集数据、不训练模型，直接调用 WALL-OSS-1.0 具身基础模型 API，自写上层 Agent 拆解任务、编排步骤，再驱动真机执行。</p>
+      <ul>
+        <li><strong>规模：</strong>全球近 <strong>2000 支</strong>队伍海选，30 支来自清华、北大、中大、上交、港科大等高校与机构的队伍进入现场，48 小时内围绕自主设计的任务做真机实战。</li>
+        <li><strong>开发方式：</strong>不采集数据、不微调，只靠 Agent 加基础模型本身的能力。自变量联合创始人兼 CTO 王昊称，从上千小时到十分钟，几乎省下 <strong>100 倍</strong>算力和 100 倍时间，且完成度更高。</li>
+        <li><strong>赛场结果：</strong>一等奖港科大 SOBHY-LAU 队全场第一个提交，任务是叠衣服；报名时是黑色短袖、现场换成灰色长袖仍能完成，队员称模型只用图像信息，空间理解接近深度相机。南航两名大二学生在火车上现学 Agent 框架，到现场完成把小药丸放入药瓶。</li>
+        <li><strong>产业侧对照：</strong>顺丰科技大模型算法专家彭显明称，抓取准确率只有百分之五六十放到真实业务里还差得远；顺丰与自变量合作项目刚进场时约每小时 200 件、动作不稳，如今已接近人工。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="https://news.qq.com/rain/a/20261202A07HFC00">财联社 · 科创板日报 / 腾讯新闻</a>
+      </span>
+    </footer>
+    <div class="body story-details">
+      <p>把模型做成 API，高校一侧的变化最直接：过去让几十名学生各自调配部署算力去调用 VLA 模型几乎不可能，现在可以直接在真机上入门。开发门槛从「会不会训」变成「会不会拆任务」。</p>
+    </div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>机器人开发正在出现类似应用商店的分工：基础模型负责零样本泛化，开发者用自然语言写上层 Agent。这会改变具身人才的培养路径，也把行业竞争从「谁有数据管线」推向「谁能把任务拆清楚」。</p>
+      <p>对照 11-24 ④「换一个仓库、换一批没见过的任务，成功率还保住九成：自变量把动作数据前置进预训练」：那次把动作数据塞进预训练，这次把模型本身做成 API 给别人调。也接 11-28 ①「把 9 个顶级模型装进机器人，整份工作一个都做不成」——那次外挂九个模型全部归零，这次只调一个基础模型 API 就完成了真机任务，差别在任务编排而不是模型数量。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>比赛任务由选手自行设计，难度口径不统一，没有跨队伍的成功率统计；100 倍算力与时间节省是与传统采集加训练流程的对比说法，来自厂商，未给基线明细；叠衣服换颜色能成功说明泛化，但单次演示不等于稳定量产。王昊也强调物理世界大量力、触觉数据仍需实地采集，「不存在脱离真实世界采集数据的捷径」。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>做具身应用的团队可以先在现成基础模型 API 上写一层任务拆解器，用两周时间验证自己的场景能不能零样本跑通，再决定要不要投入数据采集。评估时把「一次成功」和「连续批次成功率」分开记，后者才是能不能上岗的口径。</p>
+    </div>
+  </div>
+
+  <div class="card embodied" id="n5" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">5</div><span class="tag t-emb">具身智能 · 资本定价</span></div>
+      <h2>智元新一轮融资估值破 600 亿：赛道降温里，钱只押有出货账本的那几家</h2>
+    </div>
+    <div class="body">
+      <p class="summary">12 月 1 日，《财经》独家披露并由南都、财联社等跟进：智元机器人近期完成新一轮数十亿元融资，估值超过 600 亿元；距 10 月中旬约 15 亿元融资、约 500 亿元估值仅一个多月。</p>
+      <ul>
+        <li><strong>股东构成：</strong>新增国家人工智能大基金、国泰海通、黄浦江资本、天壹资本等机构，以及正大机器人、复星、鱼跃医疗、山东发展、弘信电子、艾迪精密等产业方；截至发稿公司未予回应。</li>
+        <li><strong>交付账本：</strong>公司 10 月底披露 2026 年上半年收入接近 <strong>20 亿元</strong>；Counterpoint 口径显示上半年出货约 <strong>9700 台</strong>、全球人形机器人份额超 <strong>43%</strong>，今年 9 月第 <strong>2 万台</strong>下线。</li>
+        <li><strong>上市节奏：</strong>7 月已启动赴港上市筹备，本轮融资可能使挂牌窗口顺延。</li>
+        <li><strong>赛道背景：</strong>IT 桔子数据显示 10 月融资事件从 9 月的 60 起降至 <strong>33 起</strong>，总额约 101 亿元，较 6 月峰值 308.92 亿元缩水约 <strong>67%</strong>。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        《财经》独家（12-01，未定位到具体报道页）
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="http://mp.weixin.qq.com/s?__biz=MzIzNjE5NjQyOA==&amp;mid=2650040137&amp;idx=1&amp;sn=b8a76ae42fab5ad7ef5d0e2d6e1ab195&amp;chksm=f152851974b156ec673ca7cbf488ec8f735266c548bad88d5b2a032448618f92f57f76c65c50#rd">WORKBUDD · AI 日报 12-02</a>
+      </span>
+    </footer>
+    <div class="body story-details">
+      <p>这不是行业普涨带来的估值抬升，而是按可审计的营收和交付重新定价：出货与验收记录说明工程化交付跑过了关键门槛，但下一轮比的是持续出货和毛利，不是融资节奏。</p>
+    </div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>具身赛道降温的同时，头部公司的估值反而上一个台阶，说明资本定价的锚已经从演示视频换成「半年收入、出货台数、份额」这些能对账的数字。这对全行业是一个明确的估值口径信号。</p>
+      <p>对照 10-31 ④「具身智能 10 月融资 33 起近乎腰斩」：那次说的是整体退潮，这次是退潮中的定向押注，两条并不矛盾。也接 11-30 ⑤「优必选 Walker S3 把「好不好修」摆上台面」——那次比可维修性，这次按出货和营收定价，都是把竞争从参数拉回账本。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>融资与估值数字均为媒体援引知情人士，公司未确认；上半年收入近 20 亿元为公司 10 月底自述，出货与份额为第三方口径，三者统计范围未必一致；600 亿估值最终仍需由可重复的订单支撑，港股窗口后移也意味着验证期被拉长。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>跟踪具身公司时，把融资额和出货台数分开看：融资看的是预期，出货与确认收入看的是验收。做供应链或选型时，优先核对已交付的台数和真实工位数，别把「第 2 万台下线」直接当成外部交付量。</p>
+    </div>
+  </div>
+
+  <div class="sec-title" id="mini" role="heading" aria-level="2" tabindex="-1">速览 · 4 条</div>
+  <div class="mini">
+    <div class="m code">
+      <h3>DeepSeek 把昇腾生产级推理代码开源：98K 输入下首字时延 277 毫秒</h3>
+      <p>12-01，DeepSeek 开源 DeepInfer 在昇腾平台的生产级推理代码，覆盖核心算子、通信与内存管理、推理流程与任务调度；当前版本提供离线推理，支持 V4.1-Flash，硬件支持英伟达 SM100 GPU 与昇腾 950 NPU。官方数据来自昇腾 950DT-PC16 UBL128：平均输入约 98K token 时 P50 首字时延 <strong>277 毫秒</strong>、单流输出约 137.9 token/s，按闲时价格折算每卡每小时收入约 118 元，观测时段为 12-01 16:00 至 18:00。对比表里的竞品在首字时延、吞吐和单卡收入上仍占优，双方卡数配比也不同。对照 10-21 ①「DeepSeek 开源 DeepInfer：把推理栈连同「每卡每小时 38 美元」的账本一并交出来」：那次交通用推理栈，这次交的是昇腾生产级代码和真实线上数据。来源：<a href="https://finance.eastmoney.com/a/202612023944884220.html">凤凰网科技 / 东方财富</a>。</p>
+    </div>
+    <div class="m emb">
+      <h3>逐际动力给技能定价：机器人净值 RNV 转正才算能上岗</h3>
+      <p>12-02，逐际动力推出 LimX Skill Store、SkillStudio 与 X-World 生态计划，并首次提出机器人净值 RNV：各岗位工作时长乘岗位时薪，减去陪护人时乘人力时薪；RNV 小于零意味着仍需大量人工看护，商业上难成立。对应技能价值等于每台机器人的 RNV 增量乘部署规模。现场一台 Oli 从技能商城装技能后自主取水、全程无遥操，十几秒舞蹈视频 5 到 7 分钟完成动作提取与训练；公司称近半年运动类技能生产效率提升 1000 倍，视频学习周期从两周缩到 20 分钟（新闻稿口径）。对照 11-25 ⑤「让挖掘机先想后动：世界动作模型把空铲率压到 4%」：那次把验收换成活干完，这次把定价换成 RNV 转正。来源：<a href="http://www.senn.com.cn/ydhl/2026/12/02/26979.html">环球网 / 南方企业新闻网</a>。</p>
+    </div>
+    <div class="m emb">
+      <h3>人形机器人峰会计划演示三代 Optimus：看点是任务非预设，但现场结果还没核验</h3>
+      <p>2026 人形机器人峰会 12-01 至 02 在美国加州圣马特奥举行，特斯拉作为重要合作伙伴，计划现场演示第三代 Optimus。据财联社等披露，三代机型有 37 个关节与全新灵巧手，自由度翻倍至 <strong>22 个</strong>；自 2026 年第三季度起在弗里蒙特工厂启动早期量产，当前周产数百台、约为二季度十倍，但暂不对外交付，全部投入内部 Optimus Academy 与工厂车间采数据。演示据称脱离预编程与后台遥操作、在非预设日常场景完成随机任务；截至发稿尚无独立可核验结果，12-03 年度股东大会是下一个节点。对照 10-21 ⑤「特斯拉年报表述里写进「已为 V3 Optimus 大规模量产做好准备」」：那次是财报口径，这次要看现场是否真能非预设。来源：<a href="http://mp.weixin.qq.com/s?__biz=MzIzNjE5NjQyOA==&amp;mid=2650040137&amp;idx=1&amp;sn=b8a76ae42fab5ad7ef5d0e2d6e1ab195&amp;chksm=f152851974b156ec673ca7cbf488ec8f735266c548bad88d5b2a032448618f92f57f76c65c50#rd">WORKBUDD · AI 日报 12-02</a>。</p>
+    </div>
+    <div class="m code">
+      <h3>英伟达 GTC 华盛顿：Nemotron 4 画路线图，2B 边端具身模型已上线</h3>
+      <p>12-01 GTC 华盛顿，英伟达公布 Nemotron 4 开放模型路线图：Super 版 2027 年初登场，宣称在编码、数学与多语言智能体任务上吞吐最高提升 5 倍，后续还有 Ultra 与 Lightning；未公布 API 与商业定价。同步出货的包括 2B 的 Alpamayo 2 Edge，面向工业车辆、人形与四足，Caterpillar 与 Serve Robotics 正在测试；8B 的 Nemotron 3.5 Decision 计划 12 月中旬发布；GR00T 2 开放早期体验，与推理智能体配合时玩具组装成功率从 71% 到 84% 提升至至少 97%。对照 11-10 ④「NVIDIA 在 CoRL 发布 GR00T 2：20 亿参数的世界-动作模型」：那次发布时承诺 12 月开放权重与代码，这次给出 early access 与边端型号。来源：<a href="https://ashutoshai.com/ai-compass/2026/12/01/nvidia-nemotron-4-groot-2-alpamayo-2-edge">Ashutosh AI</a>。</p>
+    </div>
+  </div>
+
+  <div class="sec-title" id="thread" role="heading" aria-level="2" tabindex="-1">历史对照 · 与往期同一条线走到哪</div>
+  <table>
+    <tr><th>本期条目</th><th>历史条目</th><th>关系</th></tr>
+    <tr>
+      <td>主榜① Step 5 正式版</td>
+      <td>10-15 ③ 阶跃星辰 Step 5 Preview 今天开源全量权重：6000 亿参数只激活 270 亿，靠 OpenRouter 真实用量登顶说话</td>
+      <td>那次开权重换用量，这次开正式版换成本账</td>
+    </tr>
+    <tr>
+      <td>主榜① 降本方式</td>
+      <td>10-31 速⑥ 微软研究院与 UC Berkeley 开源 TokenEconomizer：277 个 SWE-Bench 任务上平均每任务成本降 18.4% 到 30.9%，不改模型也不改 agent</td>
+      <td>那次外挂降本，这次模型自身少输出</td>
+    </tr>
+    <tr>
+      <td>主榜② 从考卷到产品</td>
+      <td>10-07 ① GitHub 发布 ReviewBench：给 AI 评审员做了一张 219 道题的公开考卷，判卷的是 Claude Sonnet 5</td>
+      <td>那次出题定尺，这次按尺改产品</td>
+    </tr>
+    <tr>
+      <td>主榜② 多角色互审</td>
+      <td>11-29 ① 让 20 个 agent 组队优化真实搜索引擎：4 天跑 350 次实验只留 6 项，一次提速 3 倍的改动被指挥 agent 否决</td>
+      <td>那次验证者否决指挥者，这次聚合器筛审查意见</td>
+    </tr>
+    <tr>
+      <td>主榜③ Agent 进流程</td>
+      <td>12-01 ③ AWS 给文档、表格和幻灯片各配一个智能体：它有光标、留修订痕迹，销售关单后财务预测表自己跟着改</td>
+      <td>那次共编办公文件，这次从 issue 干到 PR</td>
+    </tr>
+    <tr>
+      <td>主榜③ 工具与货架</td>
+      <td>11-24 速① AWS 两发：决策小模型 Strands Decider v2 与给 agent 套沙箱的 Box CLI</td>
+      <td>那次小模型加沙箱，这次开放权重旗舰加三类 agent</td>
+    </tr>
+    <tr>
+      <td>主榜④ 模型给谁用</td>
+      <td>11-24 ④ 换一个仓库、换一批没见过的任务，成功率还保住九成：自变量把动作数据前置进预训练，10 小时产线数据就上手新分拣线</td>
+      <td>那次数据前置进预训练，这次模型做成 API 给别人调</td>
+    </tr>
+    <tr>
+      <td>主榜④ 外挂与内化</td>
+      <td>11-28 ① 把 9 个顶级模型装进机器人，整份工作一个都做不成：去掉身体纯动脑能完成三成，装上关节全部归零</td>
+      <td>那次外挂九模型全归零，这次单模型加任务编排</td>
+    </tr>
+    <tr>
+      <td>主榜⑤ 整体与头部</td>
+      <td>10-31 ④ 具身智能 10 月融资 33 起近乎腰斩，工信部同时预计全年产量破 10 万台 —— 一边是产量曲线，一边是钱开始只买「能上岗」的</td>
+      <td>那次说整体退潮，这次是退潮中的定向押注</td>
+    </tr>
+    <tr>
+      <td>主榜⑤ 评价口径</td>
+      <td>11-30 ⑤ 优必选 Walker S3 把「好不好修」摆上台面：线束少 66%、螺丝少 50%、故障修复快 76%，一次作业 8 小时、换电 30 秒</td>
+      <td>那次比可维修性，这次按出货与营收定价</td>
+    </tr>
+    <tr>
+      <td>速览① 同一栈换底座</td>
+      <td>10-21 ① DeepSeek 开源 DeepInfer：把推理栈连同「每卡每小时 38 美元」的账本一并交出来</td>
+      <td>那次交通用栈，这次交昇腾生产级代码与线上数据</td>
+    </tr>
+    <tr>
+      <td>速览② 验收与定价</td>
+      <td>11-25 ⑤ 让挖掘机先想后动：世界动作模型把空铲率压到 4%，验收标准从「指令收到了」换成「活干完了」</td>
+      <td>那次验收换成活干完，这次定价换成 RNV 转正</td>
+    </tr>
+    <tr>
+      <td>速览③ 量产表述</td>
+      <td>10-21 ⑤ 特斯拉年报表述里写进「已为 V3 Optimus 大规模量产做好准备」，但官方时间表今年已四次后移</td>
+      <td>那次是财报口径，这次要看非预设现场</td>
+    </tr>
+    <tr>
+      <td>速览④ 开放节奏</td>
+      <td>11-10 ④ NVIDIA 在 CoRL 发布 GR00T 2：20 亿参数的世界-动作模型，用 40.27 万小时人类第一视角视频预训练，50 项没见过的任务上零样本 40%、给 1 条示范 71%、给 5 条示范 95% —— 而权重和代码要到 12 月才开放</td>
+      <td>那次承诺 12 月开放，这次给 early access 与边端型号</td>
+    </tr>
+  </table>
+  <p style="font-size:13px;color:#6b7683;margin-top:14px">承 12-01「护栏本身成了当天头条」，本期把镜头转回做法本身：模型正式版和 Preview 差的是账单，单模型和多模型差的是盲区，训模型和调 API 差的是开发门槛，听故事和看出货差的是估值口径。能力没换，组织方式换了，账就重算一遍。</p>
+  <div class="foot">
+    <div>AI 日报 · 2026-12-02 · 北京时间 12:34</div>
+  </div>
+<nav class="post-nav" aria-label="相邻期数"><a class="post-nav-item" rel="prev" href="/ai-daily/2026-12-01.html"><span class="post-nav-label">上一期</span><span class="post-nav-title">← 2026-12-01</span></a></nav></main></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    </script></body></html><script type="module">function e(){let e=location.hash||`#main`,t=/^#n\d+$/.test(e);for(let n of document.querySelectorAll(`.daily-toc a`)){let r=n.getAttribute(`href`);r===e||t&&r===`#main`?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}var t=document.querySelector(`.daily-layout`),n=document.querySelector(`.topbar`),r=document.querySelector(`.daily-sections`);if(t&&n&&r){let e=()=>{t.style.setProperty(`--daily-header`,`${n.offsetHeight}px`),t.style.setProperty(`--daily-sticky-nav`,`${r.offsetHeight}px`)};e();let i=new ResizeObserver(e);i.observe(n),i.observe(r)}e(),window.addEventListener(`hashchange`,e);</script>
