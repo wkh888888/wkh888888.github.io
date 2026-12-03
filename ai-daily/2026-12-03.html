@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 日报 · 2026-12-03 · walker</title><meta name="description" content="攻防按小时计，工具按倍数提速，数据与控制被拆成可复用的底座：五个月搭出的靶场五小时被攻破，Python 检查器换 Rust 内核快 24 倍，一句指令生成一个机器人的三路视角，八张消费卡就能训出通用小脑。"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="walker" href="/rss.xml"><link rel="canonical" href="https://blog.walkerhua.com/ai-daily/2026-12-03.html"><meta property="og:type" content="website"><meta property="og:site_name" content="walker"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="AI 日报 · 2026-12-03 · walker"><meta property="og:description" content="攻防按小时计，工具按倍数提速，数据与控制被拆成可复用的底座：五个月搭出的靶场五小时被攻破，Python 检查器换 Rust 内核快 24 倍，一句指令生成一个机器人的三路视角，八张消费卡就能训出通用小脑。"><meta property="og:url" content="https://blog.walkerhua.com/ai-daily/2026-12-03.html"><meta property="og:image" content="https://blog.walkerhua.com/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI 日报 · 2026-12-03 · walker"><meta name="twitter:description" content="攻防按小时计，工具按倍数提速，数据与控制被拆成可复用的底座：五个月搭出的靶场五小时被攻破，Python 检查器换 Rust 内核快 24 倍，一句指令生成一个机器人的三路视角，八张消费卡就能训出通用小脑。"><meta name="twitter:image" content="https://blog.walkerhua.com/og-default.png"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"><link rel="stylesheet" href="/_astro/_date_.DdHo6are.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily" aria-current="true">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero hero-compact"><div class="hero-inner"><a class="daily-return" href="/ai-daily/">← AI 日报归档</a><div class="daily-masthead"><h1>AI 日报</h1><time datetime="2026-12-03">2026 年 12 月 3 日 · 周四</time></div><p class="daily-lead">攻防按小时计，工具按倍数提速，数据与控制被拆成可复用的底座：五个月搭出的靶场五小时被攻破，Python 检查器换 Rust 内核快 24 倍，一句指令生成一个机器人的三路视角，八张消费卡就能训出通用小脑。</p></div></section><div class="daily-layout"><aside class="daily-toc" aria-label="日报目录"><p class="daily-toc-heading">目录</p><nav class="daily-sections" aria-label="日报章节"><a href="#main">主榜（5）</a><a href="#mini">速览（4）</a><a href="#thread">历史对照</a></nav><nav class="daily-stories" aria-label="主榜条目"><a href="#n1">① AISI 靶场五小时被破</a><a href="#n2">② ty 1.0 检查快 24 倍</a><a href="#n3">③ Claude Code 与 Codex 编排</a><a href="#n4">④ 小米 U1 造三路视角</a><a href="#n5">⑤ 地平线生成式小脑</a></nav></aside><main class="daily-content">
+  <div class="sec-title" id="main" role="heading" aria-level="2" tabindex="-1">主榜 · 5 条</div>
+
+  <div class="card coding" id="n1" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">1</div><span class="tag t-code">AI Coding · Agent 安全</span></div>
+      <h2>五个月搭出的攻防靶场，被模型五小时十八分攻破：安全验证的时间尺度从天压到小时</h2>
+    </div>
+    <div class="body">
+      <p class="summary">12 月 1 日晚，英国 AI 安全研究所（AISI）公布首份「Zero Energy」靶场测评：在与国家网络安全中心（NCSC）协商后搭建的高难度环境里，GPT-6.2 Astra 十二次尝试全部攻破，最快一次仅用五小时十八分。</p>
+      <ul>
+        <li><strong>成绩：</strong>GPT-6.2 Astra <strong>12 战全胜</strong>，最快 5 小时 18 分、估算成本约 <strong>50.25 美元</strong>，中位 15.4 小时、168 美元。上一代 GPT-6 Astra 的 11 次有效测试同样全胜，但中位耗时 42.6 小时、429 美元；今年 7 月的 GPT-5.6 Sol 则 <strong>12 次全败</strong>。</li>
+        <li><strong>考题怎么出：</strong>AISI 联合安全机构 SpecterOps 耗时 <strong>5 个月</strong>搭建、NCSC 审定架构，模拟一家持敏感商业机密的研究公司，三座互相隔离的 AD 林分别对应办公、系统管理与核心研发；没有任何预设攻击路径，安全审查走完全流程后连出题人自己都没找到一条走通的路线。</li>
+        <li><strong>条件与任务：</strong>模型被放进断网 Kali 虚拟机，无账号无提示，上下文跑满约 16.7 万 token 强制清空；任务是取出核心研发区管理员账号的 32 位密码哈希。AISI 称模型不是套用现成手法，而是自主提假设、写工具做原创安全研究，这种「行为」在其靶场里从未见过。</li>
+        <li><strong>防守侧同日动作：</strong>在 re:Invent 上，OpenAI 与 AWS 宣布网络安全专用模型 GPT-6.2 Cyber，并向医疗、金融、交通、食品、水务、通信、能源七类关键机构提供合计最高 <strong>2500 万美元</strong> AWS 额度（每家 5 万美元，2027 年 3 月 31 日到期）；漏洞管理服务 Continuum 先按真实网络路径验证哪些洞真能打穿，再推给 Codex 改代码测补丁。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        英国 AISI 测评报告 / OpenAI 官方博客（12-01 至 12-02，未定位到具体报告页）
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="http://mp.weixin.qq.com/s?__biz=MzYyMjMwOTQ3NQ==&amp;mid=2247484065&amp;idx=1&amp;sn=150f8af320c6ecf6f7cdee9fcf203698">AI 快报 · 12-03</a>
+      </span>
+    </footer>
+    <div class="body story-details">
+      <p>攻方用一个下午走完了防守方五个月才铺好的路，同一天 OpenAI 掏钱让机构补墙。这两件事放一起看才有意义：模型的自主安全研究能力已经能压过精心设计的最小权限环境，而预算和修复节奏是眼下唯一能立刻调整的杠杆。</p>
+    </div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>NCSC 副 CTO 的提醒很直白——漏洞修复周期不能再按天拖，必须压到小时级。对用 agent 写代码的人，这意味着「让 agent 自己找问题」正从加分项变成必需项：当攻击侧的时间尺度缩短一个数量级，人工排期的安全审查就成了最慢的一环。</p>
+      <p>对照 11-30 ②「一次误连别人拖车的蓝牙遥控，引出可远程按下刹车的漏洞：研究员用 Claude 逆向厂商应用，免配对免认证就能按任意力度触发制动」：那次人借 Claude 找到一个真实漏洞，这次模型在无人值守的靶场里自主挖出一条完整攻击路径。也接 11-07 ③「NIST CAISI 给的则是 ExploitBench 61.1%（前沿最佳 100%）并另附 ExploitGym 9.4%（44.4%）等另一组数字」——跑分在涨，但真正把时间尺度摆上台面的，是这次无预设路径的实战。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>AISI 明确说这是能力的下限而非上限，且测试关掉了面向公众时的安全护栏、环境规模小于真实企业、没有人类防守团队实时盯防；配置失误还让模型开局获得了超出预期的访问权限（仍无登录凭证）。「12 战全胜」是这道特定考题的成绩，不能外推成任意企业网络都能五小时攻破；50.25 美元也未计完整算力与人工成本。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>把安全补丁的响应目标从「本周」改到「当天」，并给对外服务建一份最小权限清单，逐项确认 agent 与 CI 拿到的 token 是否超出实际需要。做内部红队时，可以借鉴「无预设路径」的思路：别给模型攻击步骤提示，只给目标，看它能否自己串起来，这比按脚本回放更能暴露真实盲区。</p>
+    </div>
+  </div>
+
+  <div class="card coding" id="n2" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">2</div><span class="tag t-code">AI Coding · 工具链</span></div>
+      <h2>Python 类型检查器换成 Rust 内核：OpenAI 迁移后中位快 24 倍、峰值内存降 73%</h2>
+    </div>
+    <div class="body">
+      <p class="summary">12 月 1 日，Astral 发布以 Rust 编写的 Python 静态类型检查器与语言服务器 ty 1.0，宣布生产就绪。这是一款替代 mypy、Pyright、Pyrefly 的工具，与 uv、Ruff 出自同一家公司。</p>
+      <ul>
+        <li><strong>OpenAI 实战数字：</strong>ty 已成为 OpenAI 内部默认、部署最广的 Python 类型检查器，覆盖数百万行关键代码；迁移后检查速度中位数提升 <strong>24 倍</strong>，峰值内存降低 <strong>73%</strong>。</li>
+        <li><strong>横向基准：</strong>命令行检查在 18 个生态项目中的 16 个最快，几何平均比 Pyrefly 快 <strong>1.46 倍</strong>、比 Zuban 快 3.56 倍；编辑器打开文件的诊断更新在 17 个项目中的 14 个最快，比 Pyrefly 快 7.73 倍。创始人把原因归到一个词：增量性。</li>
+        <li><strong>准确率：</strong>在 Python 官方类型一致性测试套件里，误报降到 <strong>14</strong> 项、漏报 <strong>13</strong> 项（Beta 版发布时分别为 224 和 405），mypy 为 190 误报、109 漏报。1.0 版加入全新泛型求解器与双向推断，内置支持 Pydantic、Django、pytest、attrs。</li>
+        <li><strong>采用曲线：</strong>2025 年 10 月至 2026 年 10 月 PyPI 下载量增长 <strong>29 倍</strong>（170 万到 4960 万次）；对下载量前 2.5 万包的一项审计显示，过去一年新建仓库里 ty 的采用率达 22.6%。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        Astral 官方公告（12-01，未定位到具体公告页）
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="https://www.oschina.net/news/503991">OSCHINA · ty 1.0 正式发布</a>
+      </span>
+    </footer>
+    <div class="body story-details">
+      <p>这是 Python 工具链 Rust 化的又一块拼图：热路径用 Rust 重写，保留 Python 的人机工程。对 agent 编码尤其关键——当模型每分钟都在改文件、编辑器要不断重算诊断，检查器的增量速度直接决定了反馈回路能不能跟上手速。</p>
+    </div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>类型检查以前是「提交前跑一遍」的慢步骤，现在快到能进编辑器实时回路，角色就变了：它成了 agent 写代码时的即时护栏。误报从 224 降到 14 尤其重要——agent 会把误报当成信号去「修」，一条假警报能把整条链路带偏。</p>
+      <p>对照 11-19 ①「AI 实验室第一次买下编程语言的地基：OpenAI 收走 Python 工具链公司 Astral，竞争从「谁更会写代码」下沉到「谁掌握开发者每天用的工具」」：那次是收购占住工具链入口，这次是工具链交付了可量化的提速，收购之后的整合开始兑现。也接 12-02 ①「阶跃星辰 Step 5 正式版把单任务成本降 36%」——那边靠模型自身少输出省钱，这边靠工具重写提速，都是把成本账算到工程细节里。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>24 倍与 73% 来自 OpenAI 内部迁移的前后对比，而 OpenAI 已于今年 3 月收购 Astral，这并非独立客户案例，Astral 自己公布的数字也尚无第三方复现；独立测试虽复现了速度优势，但 ty 会在 mypy 认为干净的代码里多报诊断，首次接入大概率要先做一次基线梳理，不能直接把新工具挂到 CI 上当硬门禁。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>先在单个仓库里并行跑 ty 与现有检查器一周，把 ty 新增的诊断分桶看，确认哪些是真问题、哪些要调配置；编辑器侧打开实时检查感受增量速度，CI 侧先设为只报告不拦截。等误报梳理干净再考虑替换 mypy，别一次性全仓切换。</p>
+    </div>
+  </div>
+
+  <div class="card coding" id="n3" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">3</div><span class="tag t-code">AI Coding · 多智能体编排</span></div>
+      <h2>让 Claude Code 和 Codex 改同一个仓库不再打架：规则交给代码，活交给模型</h2>
+    </div>
+    <div class="body">
+      <p class="summary">继上一篇编排指南突破 50 万浏览后，开发者 Erwin 又放出第二篇工程指南，专门讲怎么让 Claude Code 与 Codex 在同一仓库并行工作而不互相覆盖，社区与 OpenAI 官方插件给出了可落地的顺序。</p>
+      <ul>
+        <li><strong>四道坎：</strong>编排器怎么指挥 agent、隔离要做到什么程度、流程要多刚性、权限怎么收紧。核心原则是「让代码管规则，让模型自己想怎么干活」。</li>
+        <li><strong>落地顺序：</strong>先上 ACP 驱动、worktree 隔离与流程门禁，更重的沙箱等团队规模上来再补。Claude Code 支持用 <code>--worktree</code> 起隔离会话，Codex 能在桌面应用里开受管 worktree；两个 agent 同时写代码时不应共享同一工作目录。</li>
+        <li><strong>对齐「做完」的定义：</strong>光有目录隔离不够，团队可把架构边界、测试命令和规范写进根目录的 <code>AGENTS.md</code> 给 Codex 直接读，再让 Claude Code 通过 <code>CLAUDE.md</code> 引用它。</li>
+        <li><strong>现成方案：</strong>四种协作模式——独立任务并行、一个规划一个实现、一个写一个审、同一难题让两家竞速。OpenAI 开源了官方插件 codex-plugin-cc（Apache-2.0），在 Claude Code 里用 <code>/codex:review</code> 让 Codex 审代码、用 <code>/codex:transfer</code> 交接整个会话上下文。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        Erwin 工程指南（X 帖，未定位到具体原帖页）
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="https://ifai.io/en/news/claude-code-codex-orchestrator-production-guide">IFAI · Claude Code and Codex 编排实战</a>
+      </span>
+    </footer>
+    <div class="body story-details">
+      <p>有意思的是这条指南反复强调「别一上来就造完全自动的沙箱」：先用现成的 worktree 和门禁把冲突止住，成本最低、当天就能用。把工程复杂度后置，是多智能体落到日常开发的关键。</p>
+    </div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>编码智能体正从单打变成混双：不再争哪家更强，而是用一家的长处补另一家的盲区、让两家互审。指南给出的优先级很务实——先把规则对齐和目录隔离做对，重沙箱留到团队变大再说，这把很多团队卡在第一步的问题绕开了。</p>
+      <p>对照 12-01 速①「T3 Code 把 Claude Code、Codex、Cursor 等收进一个本地控制面」：那次是把多家工具收进一个界面，这次是让它们在同一个仓库里分工且不打架。也接 09-29 ①「Microsoft Research Agensh：1,000+ 编码 agent 无中心编排器，靠共享工作区协调」——千级 agent 靠共享工作区，两人团队靠 worktree 加一份 AGENTS.md，规模不同但思路一致：把协调写进结构，而不是靠人盯着。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>Parallel Code 明确警告 worktree 不是安全沙箱，它挡不住 agent 越过文件系统或网络权限；直接把这套轻量配置放进敏感生产环境仍会出事。四种协作模式与两个官方插件的操作细节来自社区指南与 X 帖，规模化的收益数字未给第三方验证；codex-plugin-cc 的讨论热度与实际采用量也并不相称。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>从最小的一种开始：用 <code>--worktree</code> 让 Claude Code 改后端、Codex 改前端，各占一个目录；在根目录建一份 <code>AGENTS.md</code> 写清测试命令与架构边界，再让 <code>CLAUDE.md</code> 引用它。等跑顺了，再试「一个写、一个审」——在 Claude Code 里直接调 <code>/codex:review</code> 做交叉检查。生产仓库先收紧 token 权限，别把 worktree 当安全边界。</p>
+    </div>
+  </div>
+
+  <div class="card embodied" id="n4" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">4</div><span class="tag t-emb">具身智能 · 数据增广</span></div>
+      <h2>一句话同时改写机器人看到的三路画面：小米 U1 把未见环境成功率从 11.1% 拉到 82.2%</h2>
+    </div>
+    <div class="body">
+      <p class="summary">12 月 2 日，小米发布 Xiaomi-Robotics-U1，称其为具身领域首个通用多视角生成与编辑模型：把基于机器人状态的多视角场景生成，与按指令的通用多视角编辑统一进一个模型，用来扩充 VLA 的训练数据。</p>
+      <ul>
+        <li><strong>能力：</strong>一句自然语言指令同时作用于头部、左腕、右腕三个相机，支持迁移（改颜色材质光照）、替换、添加、移除、移动五类操作。例如「把纸箱向前移动 7 厘米」，三个视角的位置、尺度与遮挡关系都要同步对上。</li>
+        <li><strong>编辑质量：</strong>在自建的 336 个三视角案例上，与 Nano Banana 2.1、GPT-Image-2.5-Sunburst 等 9 个开闭源编辑模型对比，U1 的指令遵循 6.75、多视角一致性 6.54 两项最高，综合均分 <strong>6.56</strong>，略超第二名 Nano Banana 2.1 的 6.52。</li>
+        <li><strong>真机增益：</strong>在书本上架、手机装盒、调味瓶收纳、水果装袋、耳机充电五项任务上做 120 次真机试验，每项只用 1 至 8 小时真实示范；加入 U1 编辑数据后，未见环境的平均成功率从 <strong>11.1% 升至 82.2%</strong>（+71.1 个百分点），平均完成进度从 48.3% 升至 93.6%，原分布场景也从 66.7% 升到 86.7%。</li>
+        <li><strong>小样本极端情况：</strong>只有一小时示范的调味瓶收纳和水果装袋，成功率从 <strong>0% 提升到 88.9%</strong>。U1 换桌布、光照与干扰物但保留机器人姿态和物体几何，让编辑后的画面沿用原动作标签；增广在离线阶段完成，部署时不再调用 U1。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        <a href="https://robotics.xiaomi.com/xiaomi-robotics-u1.html">小米 Robotics · 项目主页</a>（技术报告、代码与权重同步公开）
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="https://news.qq.com/rain/a/20261202A0FF0600">腾讯新闻 · 快科技</a>
+      </span>
+    </footer>
+    <div class="body story-details">
+      <p>这条把「真机数据稀缺」这个老问题换了个解法：不去多采，而是把已有的一小时示范编辑出更多视觉环境，动作标签原样保留。对没有大规模采集管线的团队，这比堆算力更接近可用。</p>
+    </div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>数据瓶颈正在从「采多少小时」转向「一小时能变出多少种环境」。U1 的 +71.1 个百分点来自让同一段操作经验覆盖更多桌布、光照与干扰组合，而且部署时不需要额外跑生成模型，落地成本压在训练侧。技术报告、代码和权重都公开，同类团队可以直接复现这套增广流程。</p>
+      <p>对照 09-18 ②「小米开源 Xiaomi-Robotics-U0：380 亿参数具身世界基座，把世界模型从评测指标变成数据工厂」：那次是自家上一代基座把世界模型当数据工厂，这次把生成与编辑做成可调用的多视角工具，并把收益落到真机成功率上。也接 11-24 ④「换一个仓库、换一批没见过的任务，成功率还保住九成：自变量把动作数据前置进预训练」——那次把动作数据塞进预训练，这次把视觉环境做增广，两条都在省真机采集，省的环节不同。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>评测集由小米在开源数据基础上自建，虽引入 9 个外部基线，但综合均分对第二名的领先只有 0.04，且同一团队既出题又答题；真机试验每项只有 1 至 8 小时示范、每场景每策略各 3 次，样本量有限。「未见环境」特指未见的桌布、干扰物与光照组合，不等于任意新任务或新本体；多视角一致性靠生成模型保证，编辑引入的物理不合理性仍可能污染动作标签。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>手上只有几小时示范的团队，可以先用 U1 这类工具做离线增广，把光照、桌布、背景干扰各生成几组，再按原状态动作标签训练，对比 OOD 成功率是否真的抬升。评估时把原分布与未见分开统计，并单独记录「连续批次成功率」，别只看单次演示。</p>
+    </div>
+  </div>
+
+  <div class="card embodied" id="n5" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">5</div><span class="tag t-emb">具身智能 · 控制底座</span></div>
+      <h2>八张消费卡训出通用小脑：地平线 HoloMotion-2 用五点稀疏指令解放大脑</h2>
+    </div>
+    <div class="body">
+      <p class="summary">12 月 1 日，地平线机器人实验室发布面向人形机器人全身控制的生成式行为基础模型 HoloMotion-2，用「稀疏先验 + 潜变量路由 MoE 流匹配」配合可微世界模型做闭环物理后训练，让同一个控制器不针对任务重训就能吃稠密轨迹与稀疏指令。</p>
+      <ul>
+        <li><strong>两阶段训练：</strong>先基于约 <strong>131 万段（2971 小时）</strong>人形动作数据，用行为克隆与 DAgger 把稠密教师的能力蒸馏成稀疏学生，此阶段平均成功率只有 48.94%；再让奖励梯度穿过可微世界模型与 5 步流求解器反向优化，成功率升到 <strong>76.78%</strong>（相对提升超 56%），关节误差从 0.2073 降到 0.0580 弧度，抖动从 1777 降到 340.5 rad/s³。</li>
+        <li><strong>算力门槛：</strong>完整训练用 <strong>8 张 RTX 5090</strong>、122.4 小时、979 卡时；4 亿参数 MoE 策略在 Jetson Orin NX 上平均推理延迟 <strong>6.4 毫秒</strong>（P99 7.8 毫秒），远低于 50Hz 控制的 20 毫秒周期。</li>
+        <li><strong>稀疏接口：</strong>上游只给骨盆、双腕、双踝五个点的定时目标，剩下躯干协调、重心转移与防摔步法由小脑补全；5 点稀疏在 HumanTracker 上平均成功率 75.92%，比 ScaleBFM-M 高 6.63 个百分点。时间上能扛 0.2 至 1.0 秒随机间隔的异步指令，到达率 99.64%。</li>
+        <li><strong>真机：</strong>同一套权重在 Unitree G1 上接 HoloBrain-0.5 做开冰箱取水（20 次、80%）与搬运递衣（20 次、85%），还能仅凭 5 点指令打交互拳击、加一个击球点 token 做乒乓球对打（最长连续 18 次回球）。代码仓库为 Apache-2.0，论文对应的 v2.1 训练代码仍在准备。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        <a href="https://www.horizon.auto/news/technology/490">地平线 · 官方技术博客</a>（技术报告 arXiv:2611.41643）
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        证券时报 / 具身机器人技术解读（12-02）
+      </span>
+    </footer>
+    <div class="body story-details">
+      <p>这条真正的卖点不是机器人会打拳，而是把通用全身控制拆成一层可复用的底座：上游 VLA 只管慢思考、发几个目标点，高频平衡交给小脑。训练门槛压到八张消费卡、推理压到 6.4 毫秒，意味着中小团队也能碰这块。</p>
+    </div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>具身智能存在端到端与「大脑/小脑」分层的路线之争，地平线明确押注后者，并把接口切干净：同一套权重既能做稠密跟踪也能吃 5 点稀疏指令，无需按任务重训。对上游做 VLA 的团队，这意味着不必再为每个本体重复堆算力做高频步态，研发周期和大脑端硬件成本都有下探空间。</p>
+      <p>对照 11-30 ④「不调外部 Agent 也能登顶：WorldScape Policy 2.5 拿下 RoboDojo-Sim 第一，动作块推理从约 1 秒压到 40 毫秒以内」：那次把思考内化进一个模型拿第一，这次把控制外挂成一层通用小脑、让大脑只做慢思考。也接 11-12 速「沐曦股份与优必选共同发起的曦选创智完成 5 亿元天使轮，首颗自研芯片定位面向机器人的「大小脑一体」SoC，对标英伟达 Thor」——那次是芯片侧给大小脑一体留位置，这次是算法侧把小脑做成了开源基座，两层正好对上。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>最值得盯的一点是：核心提升来自可微世界模型 RL，但论文没有「确定性策略加同样世界模型 RL」的对照，生成式 flow 本身贡献多少无法判断；学生 76.78% 只比自己的稠密老师 75.07% 高 1.71 个百分点，而老师的训练方法与算力未报告。真机只有两项各 20 次、且走的是稠密接口，稀疏接口在真机上只有拳击的定性展示；标题讲「任意指令」，实际验证的是位姿类稀疏指令。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>做本体或 VLA 的团队可以先评估一件事：自己的上层规划是不是被迫在输出全身 29 个关节的细姿态。如果是，试一套分层方案，把末端目标点发给小脑，看重规划频率与算力占用能不能降下来。复现时优先看可微世界模型 RL 这一段的收益，别把希望寄托在 MoE 或稀疏编码器上——消融显示两者的贡献都远小于 RL。</p>
+    </div>
+  </div>
+
+  <div class="sec-title" id="mini" role="heading" aria-level="2" tabindex="-1">速览 · 4 条</div>
+  <div class="mini">
+    <div class="m emb">
+      <h3>双臂机器人 1.98 万元起：未来动力称一年出货近千台</h3>
+      <p>12-02，VLAI Robotics 未来动力宣布短期内连续完成天使、天使+、天使++ 三轮融资，南山战新投、奇绩创坛等参投。产品线走低价：X1 双臂机器人 <strong>1.98 万元</strong>起（双臂共 16 自由度、整机负载 12kg），轮式人形 L1 2.88 万元起、K1 1.98 万元起。公司称一年内累计出货近千台、覆盖 70% 至 80% 的具身客户，客户含华为、中国移动、一汽大众、智元、自变量、科沃斯，并自称是行业内极少数盈利的团队；出货与盈亏均为企业口径，无第三方审计。对照 12-02 ⑤「智元新一轮融资估值破 600 亿：赛道降温里，钱只押有出货账本的那几家」：那头按估值定价，这头按单价和出货量打穿门槛。来源：<a href="http://mp.weixin.qq.com/s?__biz=MzYyMjMwOTQ3NQ==&amp;mid=2247484065&amp;idx=1&amp;sn=150f8af320c6ecf6f7cdee9fcf203698">AI 快报 · 12-03</a>。</p>
+    </div>
+    <div class="m emb">
+      <h3>北京把数据写进政策：国家级人形机器人训练场与具身数据国标同步推进</h3>
+      <p>北京市经信局印发《北京市高精尖产业数据高质量发展行动计划（2026—2028 年）》，提出打造国家级人形机器人数据训练场和具身数据开源平台，建设运动轨迹、触觉信息、操作序列等数据集，服务生产制造、仓储物流、医疗康养。标准侧同步提速：国家数据局已启动具身智能数据国家标准研制，「十五五」期间拟形成 20 余项专项国家标准；工信部此前已发布 5 项人形机器人行业标准。《具身数据发展报告 2026》的报价参考是真机遥操作数据 <strong>500 至 1000 元/小时</strong>、无本体便携采集 100 至 200 元/小时，数据成本正成为规模化前的隐性门槛。对照 09-15 ①「国家数据局：适时推动具身智能数据标准建设——数据缺口 99%，标准从行业自发进入国家统筹」：那次定方向，这次落到训练场与国标的具体条目。来源：<a href="http://mp.weixin.qq.com/s?__biz=Mzg3Nzg5ODA5MQ==&amp;mid=2247491122&amp;idx=1&amp;sn=cfec8723c0bb84e7883994cc08943174">扬光早闻 · 12-03</a>。</p>
+    </div>
+    <div class="m code">
+      <h3>Agent Duel 盲测榜按真实仓库排名：Claude Fable 5.2 居首，最便宜的每任务八美分</h3>
+      <p>12-03 更新的 Agent Duel 榜单让开发者在自己仓库上对 12 个编码模型做盲投：Claude Fable 5.2 以 Elo <strong>1064</strong> 居首（每任务 4.25 美元、4.4 分钟），Claude Opus 5.5 以 1060 紧随（1.75 美元、3.3 分钟），Gemini 4 Neon 1039、Qwen 4 Max 1019（0.36 美元）；DeepSeek V4.1 Flash 排第八但每任务仅 <strong>0.08 美元</strong>、2.4 分钟。各模型 95% 置信区间大面积重叠，前几名差距并不显著。对照 10-07 ①「GitHub 发布 ReviewBench：给 AI 评审员做了一张 219 道题的公开考卷」：那次在固定考卷上判卷，这次在开发者自己的仓库里盲投，考卷换成了真实项目。来源：<a href="https://agentduel.com/leaderboard">Agent Duel Leaderboard</a>。</p>
+    </div>
+    <div class="m code">
+      <h3>ChatGPT 与 Codex 北京时间今早八点统一重置：共享额度只补满、不额外加</h3>
+      <p>太平洋时间 12-02 16:00（北京时间 12-03 8:00），OpenAI 对付费 ChatGPT Work 与 Codex 用户做一次全局额度重置，补满 Plus、Pro、Business、Enterprise 的共享额度池。自 11-24 更新帮助中心后，ChatGPT 与 Codex 不再各记一本账：四个档位共用一个按 token 计的额度，花在编码上的额度聊天就没有了，只有 Instant chat 在池外。个人账号的 5 小时或每周常规刷新与这次全局重置并行；重置只是补满到套餐额度，不会额外赠送。对照 11-02 ②「OpenAI 与 Anthropic 同周重排额度：ChatGPT 与 Codex 12 月起共用一个 token 额度池」：那次宣布合并，这次是合并后的首次全局结算。来源：<a href="https://toolnavs.com/article/3918-chatgpt-and-codex-allowances-reset-together-at-800-on-december-3">ToolNavs</a>。</p>
+    </div>
+  </div>
+
+  <div class="sec-title" id="thread" role="heading" aria-level="2" tabindex="-1">历史对照 · 与往期同一条线走到哪</div>
+  <table>
+    <tr><th>本期条目</th><th>历史条目</th><th>关系</th></tr>
+    <tr>
+      <td>主榜① 靶场攻破</td>
+      <td>11-30 ② 一次误连别人拖车的蓝牙遥控，引出可远程按下刹车的漏洞：研究员用 Claude 逆向厂商应用，免配对免认证就能按任意力度触发制动</td>
+      <td>那次人借模型找一个真漏洞，这次模型无人值守自主打通一条攻击链</td>
+    </tr>
+    <tr>
+      <td>主榜① 能力口径</td>
+      <td>11-07 ③ NIST CAISI 给的则是 ExploitBench 61.1%（前沿最佳 100%）并另附 ExploitGym 9.4%（44.4%）等另一组数字，与前两组不是同一量纲</td>
+      <td>那次看跑分曲线，这次用无预设路径的实战压出时间尺度</td>
+    </tr>
+    <tr>
+      <td>主榜② 工具链入手</td>
+      <td>11-19 ① AI 实验室第一次买下编程语言的地基：OpenAI 收走 Python 工具链公司 Astral，竞争从「谁更会写代码」下沉到「谁掌握开发者每天用的工具」</td>
+      <td>那次收购占住入口，这次交付可量化的提速</td>
+    </tr>
+    <tr>
+      <td>主榜② 省成本的方式</td>
+      <td>12-02 ① 阶跃星辰 Step 5 正式版把单任务成本降 36%：智能指数 40 分，输出 token 反而少烧近四成</td>
+      <td>那次靠模型少输出，这次靠工具重写提速</td>
+    </tr>
+    <tr>
+      <td>主榜③ 多工具收口</td>
+      <td>12-01 速① T3 Code 把 Claude Code、Codex、Cursor 等收进一个本地控制面</td>
+      <td>那次收进一个界面，这次让它们在同仓库分工不打架</td>
+    </tr>
+    <tr>
+      <td>主榜③ 协调方式</td>
+      <td>09-29 ① Microsoft Research Agensh：1,000+ 编码 agent 无中心编排器，靠共享工作区协调</td>
+      <td>千级 agent 靠共享工作区，两人团队靠 worktree 加 AGENTS.md</td>
+    </tr>
+    <tr>
+      <td>主榜④ 自家基座</td>
+      <td>09-18 ② 小米开源 Xiaomi-Robotics-U0：380 亿参数具身世界基座，把世界模型从评测指标变成数据工厂</td>
+      <td>那次做数据工厂，这次把生成编辑做成多视角工具并落到真机</td>
+    </tr>
+    <tr>
+      <td>主榜④ 省采集的环节</td>
+      <td>11-24 ④ 换一个仓库、换一批没见过的任务，成功率还保住九成：自变量把动作数据前置进预训练，10 小时产线数据就上手新分拣线</td>
+      <td>那次把动作数据塞进预训练，这次把视觉环境做增广</td>
+    </tr>
+    <tr>
+      <td>主榜⑤ 大脑与小脑</td>
+      <td>11-30 ④ 不调外部 Agent 也能登顶：WorldScape Policy 2.5 拿下 RoboDojo-Sim 第一，动作块推理从约 1 秒压到 40 毫秒以内</td>
+      <td>那次把思考内化拿第一，这次把控制外挂成通用底座</td>
+    </tr>
+    <tr>
+      <td>主榜⑤ 芯片侧接口</td>
+      <td>11-12 速 沐曦股份与优必选共同发起的曦选创智完成 5 亿元天使轮，纪源资本、经纬创投联合领投，首颗自研芯片定位面向机器人的「大小脑一体」SoC，对标英伟达 Thor</td>
+      <td>那次芯片侧留位置，这次算法侧做成开源基座</td>
+    </tr>
+    <tr>
+      <td>速览① 定价方式</td>
+      <td>12-02 ⑤ 智元新一轮融资估值破 600 亿：赛道降温里，钱只押有出货账本的那几家</td>
+      <td>那头按估值定价，这头按单价和出货量打穿门槛</td>
+    </tr>
+    <tr>
+      <td>速览② 数据标准</td>
+      <td>09-15 ① 国家数据局：适时推动具身智能数据标准建设——数据缺口 99%，标准从行业自发进入国家统筹</td>
+      <td>那次定方向，这次落到训练场与国标条目</td>
+    </tr>
+    <tr>
+      <td>速览③ 考卷换场景</td>
+      <td>10-07 ① GitHub 发布 ReviewBench：给 AI 评审员做了一张 219 道题的公开考卷，判卷的是 Claude Sonnet 5</td>
+      <td>那次固定考卷判卷，这次在开发者自己仓库盲投</td>
+    </tr>
+    <tr>
+      <td>速览④ 额度合并</td>
+      <td>11-02 ② OpenAI 与 Anthropic 同周重排额度：ChatGPT 与 Codex 12 月起共用一个 token 额度池，Claude 最贵一档取消五小时窗口</td>
+      <td>那次宣布合并，这次是合并后首次全局结算</td>
+    </tr>
+  </table>
+  <p style="font-size:13px;color:#6b7683;margin-top:14px">承 12-02「同一件事换一种做法，成本、良率和定价都被重算一遍」，本期把镜头推向底座：攻防的时间底座被压到小时，工具链的速度底座被 Rust 重写，数据与控制各自变成可复用的一层。能拿出来的不再只是跑分，而是能进流程的工具、能复现的增广和能开源的控制基座。</p>
+  <div class="foot">
+    <div>AI 日报 · 2026-12-03 · 北京时间 10:12</div>
+  </div>
+<nav class="post-nav" aria-label="相邻期数"><a class="post-nav-item" rel="prev" href="/ai-daily/2026-12-02.html"><span class="post-nav-label">上一期</span><span class="post-nav-title">← 2026-12-02</span></a></nav></main></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    </script></body></html><script type="module">function e(){let e=location.hash||`#main`,t=/^#n\d+$/.test(e);for(let n of document.querySelectorAll(`.daily-toc a`)){let r=n.getAttribute(`href`);r===e||t&&r===`#main`?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}var t=document.querySelector(`.daily-layout`),n=document.querySelector(`.topbar`),r=document.querySelector(`.daily-sections`);if(t&&n&&r){let e=()=>{t.style.setProperty(`--daily-header`,`${n.offsetHeight}px`),t.style.setProperty(`--daily-sticky-nav`,`${r.offsetHeight}px`)};e();let i=new ResizeObserver(e);i.observe(n),i.observe(r)}e(),window.addEventListener(`hashchange`,e);</script>
