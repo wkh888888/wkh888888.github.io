@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 日报 · 2026-12-07 · walker</title><meta name="description" content="软件侧在拆脚手架，具身侧在建脚手架，同一天两篇硬核研究给出相反方向的答案：MSRA 把 agent 框架砍到只剩一个 bash，前沿模型上反而更强更便宜；谷歌用 47 万次机器人实验把调度架子做成七条可复现法则。衡量标准也在同时收紧：Claude 用最朴素的代码审查挖出藏了七年的编译器漏洞，金融评测用 89 条硬红线把大模型均分从 49.8 打到 27.6。能力之外，架子怎么搭、活怎么验，正在变成新的胜负手。"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="walker" href="/rss.xml"><link rel="canonical" href="https://blog.walkerhua.com/ai-daily/2026-12-07.html"><meta property="og:type" content="website"><meta property="og:site_name" content="walker"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="AI 日报 · 2026-12-07 · walker"><meta property="og:description" content="软件侧在拆脚手架，具身侧在建脚手架，同一天两篇硬核研究给出相反方向的答案：MSRA 把 agent 框架砍到只剩一个 bash，前沿模型上反而更强更便宜；谷歌用 47 万次机器人实验把调度架子做成七条可复现法则。衡量标准也在同时收紧：Claude 用最朴素的代码审查挖出藏了七年的编译器漏洞，金融评测用 89 条硬红线把大模型均分从 49.8 打到 27.6。能力之外，架子怎么搭、活怎么验，正在变成新的胜负手。"><meta property="og:url" content="https://blog.walkerhua.com/ai-daily/2026-12-07.html"><meta property="og:image" content="https://blog.walkerhua.com/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI 日报 · 2026-12-07 · walker"><meta name="twitter:description" content="软件侧在拆脚手架，具身侧在建脚手架，同一天两篇硬核研究给出相反方向的答案：MSRA 把 agent 框架砍到只剩一个 bash，前沿模型上反而更强更便宜；谷歌用 47 万次机器人实验把调度架子做成七条可复现法则。衡量标准也在同时收紧：Claude 用最朴素的代码审查挖出藏了七年的编译器漏洞，金融评测用 89 条硬红线把大模型均分从 49.8 打到 27.6。能力之外，架子怎么搭、活怎么验，正在变成新的胜负手。"><meta name="twitter:image" content="https://blog.walkerhua.com/og-default.png"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"><link rel="stylesheet" href="/_astro/_date_.DdHo6are.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily" aria-current="true">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero hero-compact"><div class="hero-inner"><a class="daily-return" href="/ai-daily/">← AI 日报归档</a><div class="daily-masthead"><h1>AI 日报</h1><time datetime="2026-12-07">2026 年 12 月 7 日 · 周一</time></div><p class="daily-lead">软件侧在拆脚手架，具身侧在建脚手架，同一天两篇硬核研究给出相反方向的答案：MSRA 把 agent 框架砍到只剩一个 bash，前沿模型上反而更强更便宜；谷歌用 47 万次机器人实验把调度架子做成七条可复现法则。衡量标准也在同时收紧：Claude 用最朴素的代码审查挖出藏了七年的编译器漏洞，金融评测用 89 条硬红线把大模型均分从 49.8 打到 27.6。能力之外，架子怎么搭、活怎么验，正在变成新的胜负手。</p></div></section><div class="daily-layout"><aside class="daily-toc" aria-label="日报目录"><p class="daily-toc-heading">目录</p><nav class="daily-sections" aria-label="日报章节"><a href="#main">主榜（5）</a><a href="#mini">速览（4）</a><a href="#thread">历史对照</a></nav><nav class="daily-stories" aria-label="主榜条目"><a href="#n1">① 拆掉脚手架</a><a href="#n2">② 简单胜过复杂</a><a href="#n3">③ 89 条红线</a><a href="#n4">④ 47 万次实验</a><a href="#n5">⑤ 进仓与降价</a></nav></aside><main class="daily-content">
+  <div class="sec-title" id="main" role="heading" aria-level="2" tabindex="-1">主榜 · 5 条</div>
+
+  <div class="card coding" id="n1" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">1</div><span class="tag t-code">AI Coding · Agent 框架开源</span></div>
+      <h2>只给一个 bash 和约 200 词说明，把全套脚手架拆掉：MSRA 开源 Freehand，前沿模型上比御三家官方框架强 5.1%、单任务成本砍掉一半</h2>
+    </div>
+    <div class="body">
+      <p class="summary">12 月 6 日，微软亚洲研究院联合西安交大、浙大、复旦开源 Agent 框架 Freehand：去掉写死的工作流提示词、几十个专用工具和固定阈值压缩，只留一个可自设超时的 bash、一份模型可自行编辑的记忆文件和一块资源仪表盘，初始静态前缀约 0.35K token。</p>
+      <ul>
+        <li><strong>评测覆盖：</strong>Terminal-Bench 4、Terminal-Bench Science、ALE、OSWorld 2.1、AutomationBench 五大基准，模型是 GPT-6 Astra、Claude Opus 5.5、Gemini 4 Carbon，对手是 Codex、Claude Code、Gemini CLI 及 OpenCode、Pi、DeepSeek Harness。</li>
+        <li><strong>前沿模型结果：</strong>11 组维度综合平均 <strong>+5.1%</strong>，单任务平均成本从 7.34 降到 3.73（<strong>-49.2%</strong>）；同机同端点 5 路复测，平均每题 6.25 分钟，比其他框架快 17% 到 62%。</li>
+        <li><strong>消融结论：</strong>涨分来自卸掉写死的工作流与专用接口；省钱来自模型按意图主动读写、裁剪 transcript.json 这份原生记忆文件。</li>
+        <li><strong>反转：</strong>换到中低档模型，官方 harness 重新占优——GPT-6 Sol 34.9% 对 29.2%（-5.7 个百分点）、Claude Sonnet 5.5 41.6% 对 34.9%（-6.7 个百分点）、DeepSeek V4.1 Flash 28.9% 对 23.8%（-5.1 个百分点）。</li>
+        <li><strong>开源：</strong>论文 arXiv 2612.02442，GitHub 仓库 microsoft/FreeHand，MIT 协议，已上线 PyPI。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        <a href="https://arxiv.org/abs/2612.02442">arXiv 论文</a> / <a href="https://github.com/microsoft/FreeHand">GitHub 仓库</a> / <a href="https://microsoft.github.io/FreeHand/">项目主页</a>
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="https://www.163.com/dy/article/LDFD6B4J0511DSSR.html">量子位（网易转载）</a>
+      </span>
+    </footer>
+    <div class="body story-details">
+      <p>论文把自己的思路直接对标 Sutton 的《苦涩的教训》：人工写死的先验终将被通用方法超越。团队下一步要找的，是「拐杖」变成「牢笼」的那条能力边界。</p>
+    </div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>这条把 12-05「不动模型，动脚手架」再推一层——不是换脚手架，而是拆脚手架。前沿模型上，人类写死的工作流从帮手变成枷锁，连每轮烧掉的静态 token 一起省了；但同一套极简框架换到中低档模型就输 5 到 7 个百分点，说明脚手架的价值取决于模型能力，不存在通用的最优框架。对自研 agent runtime 的团队，这是个必须重测的基线。</p>
+      <p>对照 12-03 ③「让 Claude Code 和 Codex 改同一个仓库不再打架：规则交给代码，活交给模型」：那次把协作规则写进代码，这次把整个 harness 砍到只剩一个 bash。也接 09-27 ②「把「下一步做什么」从生成改成匹配：快 9 到 13 倍，但工具从 8 个涨到 1,080 个时，准确率从 86% 掉到 17%」：那次量化工具膨胀的代价，这次给出拆掉脚手架后的涨分。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>+5.1% 和 -49.2% 是 11 组前沿模型维度的平均，不是单项承诺；成本 7.34 与 3.73 是评测口径，不等于订阅账单。Freehand 目前没有内置沙箱和执行审批弹窗，命令以本地用户权限运行，官方建议放在容器或虚拟机里隔离测试——这也是「极简」的代价。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>先用官方 harness 和 Freehand 在自己仓库上各跑一轮，重点看前沿模型和中低档模型是否出现反转。如果团队主要用前沿模型，可以把写死的工作流提示词逐步删掉、把工具收敛到 shell 加文件编辑；如果还在用中低档模型，先别急着拆，官方脚手架那几个百分点可能是刚需。试跑务必隔离环境。</p>
+    </div>
+  </div>
+
+  <div class="card coding" id="n2" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">2</div><span class="tag t-code">AI Coding · 安全审计</span></div>
+      <h2>21 个历史漏洞，最朴素的代码审查找出 20 个、复杂工具链交白卷：Claude 挖出藏了七年的 Rust 编译器漏洞</h2>
+    </div>
+    <div class="body">
+      <p class="summary">12 月 2 日，Anthropic 前沿红队发布《Finding logic bugs without general-purpose bug oracles》：不依赖通用漏洞预言机，让 Claude 直接读源码、提假设、跑测试，在四套以安全著称的底层基础设施里找出大批未知逻辑漏洞，12 月 3 日起中文集中解读。</p>
+      <ul>
+        <li><strong>战果：</strong>Rust 编译器几十个类型安全漏洞（5 行纯 safe Rust 即可触发释放后使用，问题自 2019 年潜伏约七年）；Linux eBPF 验证器 100 多个健全性缺陷，含可本地提权的 CVE-2026-98041；macOS 提权助手 DesktopServicesHelper 的 CVE-2026-43783；全 Rust 芯片安全根 Caliptra 的 CVE-2026-11835。后三者均已修复。</li>
+        <li><strong>方法对比：</strong>在 21 个历史逻辑漏洞基准（SQLite 9、zstd 3、brotli 1、image-png 8）上，给 fuzzing 写大模型断言与大模型驱动符号执行在盲测下都是 0/21；给 agentic 代码审查直接源码和测试权限，盲测 11/21、告知不变量 20/21；非正式正确性证明盲测 8/21、告知后 <strong>21/21 满分</strong>。</li>
+        <li><strong>代际跃升：</strong>Sonnet 4.5 到 Mythos 5.2，基准盲测从 1/21 升到 15/21；实验期间各代模型在目标代码库外额外挖出 316 个已验证漏洞，其中 Mythos 5.2 单个模型贡献 241 个、含 216 个深度逻辑漏洞。</li>
+        <li><strong>结论：</strong>越简单、越放权的接口效果越好。复杂工具链强迫模型通过繁琐中间通道表达意图，反而捆住手脚。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        <a href="https://www.anthropic.com/research/finding-logic-bugs">Anthropic 前沿红队报告</a>
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="https://www.infoq.cn/news/voNoklSOkqSvGuFmYDQq">InfoQ 中文</a> / <a href="https://m.x-techcon.com/article/214535.html">科技区角</a>
+      </span>
+    </footer>
+    <div class="body story-details">
+      <p>报告作者包括 Nicholas Carlini、Milad Nasr、Marius Fleischer、Alex Matrosov。过去「没有 Sanitizer 就没法自动挖逻辑漏洞」这条护城河，被前沿模型填平了。</p>
+    </div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>它和 Freehand 同一周给出同一个结论——给前沿模型更简洁的接口和更大自主权，比堆工具、堆规则更有效；只不过一个在写代码，一个在找漏洞。更实际的意义在防守侧：过去靠「语言安全」「经过多年审计」建立的安全承诺，现在需要把 agentic 代码审查和非正式正确性证明纳入日常发版门禁，否则攻击者会先拿到同样的能力。</p>
+      <p>对照 11-30 ②「一次误连别人拖车的蓝牙遥控，引出可远程按下刹车的漏洞：研究员用 Claude 逆向厂商应用，免配对免认证就能按任意力度触发制动」：那次是逆向一个设备应用挖单个漏洞，这次是跨四套基础设施的系统性方法，还附带基准和方法对比。也接 12-03 ①「五个月搭出的攻防靶场，被模型五小时十八分攻破：安全验证的时间尺度从天压到小时」：那次比的是攻破速度，这次比的是挖洞方法。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>报告 12 月 2 日发布，中文在 12 月 3 日至 6 日集中解读，属于一周内的新报告而非当天首发。21 个漏洞的基准由团队自建、样本偏小，「0/21」是特定配置下的结果，不代表 fuzzing 和符号执行在别的场景无效。Mythos 5.2 的 241 个额外漏洞尚无独立的第三方复核清单。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>先把「agent 读代码、提假设、跑测试」这条最朴素的路子做成发版门禁，用自己历史上修过的逻辑漏洞做一次小样本回归，看命中率再决定要不要上更复杂的工具链。安全团队还需要把「语言安全」这类承诺改成「工具链与验证器全栈可信」的表述。</p>
+    </div>
+  </div>
+
+  <div class="card coding" id="n3" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">3</div><span class="tag t-code">AI Coding · 智能体验收</span></div>
+      <h2>89 条董事总经理级红线，把 8 个大模型的均分从 49.8 打到 27.6：金融评测开始考「能不能签字交付」</h2>
+    </div>
+    <div class="body">
+      <p class="summary">12 月 5 日，MiniMax Research 发布 Finance Last Exam v1.0：约 40 位资深金融从业者（含黑石、高盛、麦肯锡背景）共建，覆盖 5 大垂直、28 个需数小时到数天的工作流，设 1,335 个原子二元检查和 89 项董事总经理级硬红线，对 8 个前沿模型做了 1,300 多次离线沙盒评测。</p>
+      <ul>
+        <li><strong>分数落差：</strong>无门槛加权均分 <strong>49.8</strong>（5 个闭源旗舰 54.0 至 59.4），套上 89 项红线后骤降到 <strong>27.6</strong>。</li>
+        <li><strong>分项：</strong>短简报口径下 Claude Opus 5.5 得 38.3、GPT-6.2 得 36.7 领先；带门槛综合分中 M4 内部预览版 28.9，高于 Kimi K3.1 Pro 的 23.8，低于 Claude Opus 5.5 的 50.2。</li>
+        <li><strong>题目形态：</strong>一道估值任务给智能体 213 个来源相互冲突的文件，要求在离线沙盒里完成；配套发布 78 页算力受限扩展报告。</li>
+        <li><strong>厂商自评：</strong>同日 MiniMax 伙伴日上，闫俊杰称 M4「可能是国内最好的模型」，但内部评分只有 50 分，并坦言此前 M3「做得非常不好」。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        MiniMax Research · Finance Last Exam v1.0 报告（发布方 X 账号）
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="https://www.toutiao.com/a7716362704469901833">今日头条 · AI 日报</a>
+      </span>
+    </footer>
+    <div class="body story-details">
+      <p>评测单位第三次换挡：从答题，到完成任务，再到「产出的东西能不能让人签字交付」。FLE 把「大部分子项答对」和「产出能直接用」分开。</p>
+    </div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>49.8 到 27.6 这个落差本身就是结论——聚合分数是糟糕的「可部署性代理变量」。真正的约束不是检索或算术，而是混乱真实条件下的判断力，这对金融、法务、医疗这类错误代价高的场景尤其关键。加上闫俊杰主动给 M4 打 50 分，行业叙事正在从跑分自嗨转向验收导向，对采购方是好事。</p>
+      <p>对照 11-24 ③「测试通过六成三，整单交付不到百分之八：SWE-CoWork 把 11 个模型放进模拟软件公司，证明「会写代码」和「把活干完」是两件事」：那次用整单交付拆穿测试通过率，这次用 89 条硬红线拆穿加权均分。也接 12-04 ③「九成代码已由 AI 生成，但编码只占交付不到 1%：阿里把 AI 编程的瓶颈挪到「验」和「批」」：那次把瓶颈挪到验和批，这次把「批」写成了 89 条可执行的红线。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>FLE 由 MiniMax 组织，不同模型未必在同一运行框架，离线沙盒不含实时数据与协作评审；约 40 人样本非统计代表，89 条红线是董事总经理级主观判断且评分者一致性未披露。27.6 为聚合站与媒体披露口径，原始节选未直接列出门槛后分数。闫俊杰的 50 分是主观自评，与 FLE 分数无换算关系。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>做垂直 agent 的团队，尽早把「硬性否决项」写进自己的评测流程，而不是继续优化加权平均分——先列出这个领域「错一条就不能交付」的红线，再去看模型在红线下的通过率。采购模型时，把厂商自评分和第三方硬门槛分分开记，别混成一个数。</p>
+    </div>
+  </div>
+
+  <div class="card embodied" id="n4" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">4</div><span class="tag t-emb">具身智能 · Harness 工程</span></div>
+      <h2>12 万美元、47 万次机器人实验熬出七条法则：谷歌开源 X-Harness，不改一行权重把成功率最高拉高 42.8 个百分点</h2>
+    </div>
+    <div class="body">
+      <p class="summary">12 月 6 日，谷歌联合埃默里大学、USC 等 8 所机构发布并开源 X-Harness：28,000 多个 H100 GPU 小时、420 亿 VLM token、12 万多美元 API、横跨 8 大基准 267 个任务与 15 个冻结 VLA/WAM 模型、累计 47 万多次机器人 rollout，把智能体机器人的脚手架设计变成可复现的工程。</p>
+      <ul>
+        <li><strong>架构：</strong>六层可组合 Policy Harness，正常执行以 16.7 到 25 Hz 本地全速跑、零大模型等待；测试前只在训练种子上让 VLM 看失败回放、自动修 bug 并做防退化检查后冻结；物理看门狗发现空抓、滑落、卡死才唤醒 VLM 多轮接管。</li>
+        <li><strong>反直觉法则一：</strong>别让 VLM 猜 3D 坐标，改成在图上标 2D 点，成功率从 17.3% 升到 51.9%（<strong>+34.6</strong>）。</li>
+        <li><strong>反直觉法则二：</strong>结构化模板给轻量模型提分 +7.6，套在 Sonnet、Opus 等强模型上反而掉 5.9 和 3.0 分——弱模型配模板，强模型写自由 Python。</li>
+        <li><strong>反直觉法则三：</strong>4 到 8 轮「只许涨分不许改坏旧题」的门控演化，把零样本草稿从 50.3% 拉到 91.7%，冻结部署、测试零额外延迟；半在线救援把复杂厨房任务从 65.6% 拉到 77.3%（+11.7）。</li>
+        <li><strong>战绩与开源：</strong>VLABench 常识推理 +42.8、RoboMME 长程记忆 +39.7、LIBERO-PRO 从 58.6% 到 95.4%（+36.8）；在 2,080 条未见布局、端侧小模型 Qwen3.6 35B 和双臂真机上验证泛化。开源 x-as-policies，核心只依赖 NumPy，无需 GPU 和 API Key。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">原文</span>
+        <a href="https://arxiv.org/abs/2611.34778">arXiv 论文</a> / <a href="https://github.com/google-research/x-as-policies">GitHub 仓库</a> / <a href="https://google-research.github.io/x-as-policies/">项目主页</a>
+      </span>
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="https://news.qq.com/rain/a/20261206A0B8NU00">机器之心（腾讯新闻）</a>
+      </span>
+    </footer>
+    <div class="body story-details">
+      <p>论文标题是《Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents》，arXiv 2611.34778。项目主页把七条法则做成三步交互式选型决策树。</p>
+    </div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>它和 Freehand 同一天给出了镜像答案。软件侧把脚手架拆掉，前沿模型更强；具身侧花 47 万次实验把脚手架做成七条法则，因为底层 VLA 还处在「小脑」阶段，大脑的调度必须写在外围。两条一起说明：脚手架不是越多越好，也不是越少越好，关键是和底座模型的能力匹配——这一判据在软件侧和具身侧同时成立。更实用的是，它把「换套脚手架成绩差几十个点」这件玄学事，变成了可复现、可组合的工程和一张选型决策树。</p>
+      <p>对照 11-20 ④「把编程 agent 那套「外面加一层」搬进机器人：清华团队开源 Harness VLA，底层模型一个权重不动，靠一个规划层把 LIBERO-Pro 扰动成功率从 50% 拉到 82.4%」：同一命题，那次是一个规划层，这次是 47 万次实验总结的六层架构和七条法则。也和本期主榜①构成正反两面：同一周，软件侧拆架子、具身侧建架子。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>+42.8、+39.7 这些是特定基准上的最大增幅，不是全面平均；门控演化只在训练种子上做，团队用 2,080 条未见布局做了泛化验证，但真机验证规模有限。评测由发布方自建，15 个冻结 VLA/WAM 是固定集合，换底座要重测。半在线救援依赖物理看门狗能可靠检出失败，检出率本身没给数字。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>做具身调度的团队直接拿三步决策树对号入座——先定底座 VLA 强弱和 VLM 强弱，再定延迟预算。工程上优先抄两条：用 2D 标记替代 3D 坐标、把测试前门控演化做成独立阶段并冻结。没有 GPU 也能跑内置示例，核心只依赖 NumPy。</p>
+    </div>
+  </div>
+
+  <div class="card embodied" id="n5" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">5</div><span class="tag t-emb">具身智能 · 量产与定价</span></div>
+      <h2>从亮相到批量出货不到五个月、Walker S3 价格腰斩到 18 万元：人形机器人开始按台数和价格说话</h2>
+    </div>
+    <div class="body">
+      <p class="summary">12 月 4 日至 6 日，仓储自动化上市公司极智嘉确认通用人形机器人 Gino 1 开始批量出货，进驻多家头部客户仓储实景做全场景验证；同期券商双周报显示，优必选 Walker S3 单价下探到 18 万元起，较 S2 的 40 至 50 万元减半。</p>
+      <ul>
+        <li><strong>Gino 1：</strong>168cm、63kg、双臂 14 自由度全关节力控、三指灵巧手、50Ah 电池加 3kW 无线快充、英伟达 Jetson Thor（2070 FP4 TFLOPS）；自研 Geek+Brain 用 VLA 快慢协同，做拣选、搬箱、打包、巡检四类作业。</li>
+        <li><strong>能力口径：</strong>Gravity 具身模型在无专项训练下完成 100 种陌生物品拣选、成功率 100%（公司口径）；全球累计部署机器人超 8.1 万台、服务超 1,000 家客户，未来三年具身产品累计出货目标超万台。</li>
+        <li><strong>价格线：</strong>Walker S3 18 万元起，59.3kg、2070 TOPS、8 小时续航；价格腰斩叠加真实产线落地，可能触发从技术验证到规模采购的拐点。</li>
+        <li><strong>未披露项：</strong>本批 Gino 1 出货数量、客户名称与定价均未披露；18 万元为研报与媒体口径，非官方定价。</li>
+      </ul>
+    </div>
+    <footer class="src source-groups" aria-label="新闻来源">
+      <span class="source-group"><span class="source-label">转述</span>
+        <a href="https://www.toutiao.com/a7716362704469901833">今日头条 · AI 日报</a> / <a href="https://data.eastmoney.com/report/zw_industry.jshtml?encodeUrl=jxAYO72zLI8xNLm8ueSUGxbbQ5QTNAUTTyjNyD2Mbqw=">东方财富 · 机器人行业周报</a>
+      </span>
+    </footer>
+    <div class="body story-details">
+      <p>起点不同决定落地速度。极智嘉靠轮式 AMR 与机械臂起家、已在港股上市，仓库是它的主战场而非新故事，这是场景牵引本体，不是本体满世界找场景。</p>
+    </div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>本周具身侧的叙事从「跑起来」换成「用起来」：马鞍山实景实训把 100 多支队伍放进真实岗位，这边 Gino 1 直接进仓接单、Walker S3 把价格砍到 18 万元。18 万元是工业 ROI 的心理阈值——价格腰斩叠加真实产线，采购决策的分母变了。但更关键的是场景牵引：有存量客户和仓储体系的厂商，把人形嵌进已有车队和拣选站，比本体厂商满世界找场景快得多。</p>
+      <p>对照 12-04 ⑤「人形机器人第一次有了明码标价：小鹏 IRON 定价超 30 万元，2027 年下半年开卖」：那头 30 万元起、明年开卖，这头 18 万元起、已经在仓库里做验证。也接 11-30 ⑤「优必选 Walker S3 把「好不好修」摆上台面：线束少 66%、螺丝少 50%、故障修复快 76%，一次作业 8 小时、换电 30 秒」：同一个 Walker S3，那次讲好不好修，这次讲多少钱——同主体不同事。</p>
+    </div>
+    <div class="caveat">
+      <p><b>需要留意：</b>Gino 1 的「批量出货」仍是验证阶段而非商业订单，数量、客户、定价、成功标准全未披露；100 种物品 100% 成功率和三年万台目标均为公司口径。Walker S3 的 18 万元是券商双周报口径，不是官方定价；是否含税、含不含维保均未说明。工信部「人机交互硬性边界」公示计划此前已在 12-04 ④ 讲过强制国标，本期不重复展开。</p>
+    </div>
+    <div class="act">
+      <p><b>可以怎么用：</b>判断具身项目是否真到拐点，看三个数——出货台数、复购订单、日均有效工时，而不是发布会上的成功率。做仓储选型的，重点问 Gino 1 在现有 AMR 车队里怎么调度、夜间能不能连续跑；看 Walker S3 报价的，先把 18 万元的口径问清楚再算 ROI。</p>
+    </div>
+  </div>
+
+  <div class="sec-title" id="mini" role="heading" aria-level="2" tabindex="-1">速览 · 4 条</div>
+  <div class="mini">
+    <div class="m">
+      <h3>苹果据报筹建 AI 智能体应用商店：一个应用配一个 agent</h3>
+      <p>彭博社 Gurman 12 月 6 日称，苹果讨论让 Siri 接入第三方 AI 智能体，可能为这类能力单开一块 App Store 形态，沿用既有收费、审核、权限与隐私规则；仍在内部讨论、未获确认。价值在分发路径：agent 若进商店，接入成本可预期，但自由编排要受应用商店约束。对照 11-20 ② Gemini 把编程 agent 搬进桌面的那次入口变化。</p>
+      <div class="src"><a href="https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store">The Verge 转述彭博社</a></div>
+    </div>
+    <div class="m code">
+      <h3>DeepSeek 把循环计算用在 KV 缓存：V4.1-Flash 四卡八轮，占用降到传统的 1/36.8</h3>
+      <p>12 月 5 日加州大学圣迭戈分校等机构研究显示，DeepSeek V4.1-Flash 用 Loop Transformer 在 4 张 GPU 上做 8 轮循环计算，全局 KV 缓存占用降到传统方案的 1/36.8。对照 11-24 ① 智谱 GLM-5.4 的循环计算：同一架构思路，那次用循环换推理深度，这次用循环换显存占用。</p>
+    </div>
+    <div class="m emb">
+      <h3>成都造鸿鹄贰号亮相：2.05 米全球最高全尺寸双足，负载超 50 千克</h3>
+      <p>12 月 6 日成都人形机器人创新中心披露本周推出鸿鹄贰号：2.05 米、100kg、74 个自由度、360 度全向回转、负载超 50kg；灵巧手电子皮肤 0.005N 感应精度、每平方厘米 10 万个感应单元、1500Hz 感知频率。面向工业立体仓库与车间重载上下料，已与中国电建、蜀道集团合作。参数均为发布方口径，「本周推出」不等于已交付。对照 10-30 速 蚂蚁领投织物电子皮肤。</p>
+      <div class="src"><a href="https://news.qq.com/rain/a/20261207A04F3H00">腾讯新闻</a></div>
+    </div>
+    <div class="m emb">
+      <h3>马鞍山实景实训开赛：100 多支队伍进真实岗位，考核从演示转向作业</h3>
+      <p>12 月 5 日至 6 日，2026 人形机器人与具身智能实景实训挑战赛在安徽马鞍山举行，围绕物流、制造、服务、安全、文体五大场景设 13 个赛项；落实工信部与国资委 6 月启动的专项行动，目标年底在代表性场景完成常态部署、凝练百个以上高价值场景、带动万台级落地能力。失败案例沉淀的数据集被认为比成功跑通的数据更有价值。对照 11-07 ① 智元灵犀 X2 的实景账。</p>
+    </div>
+  </div>
+
+  <div class="sec-title" id="thread" role="heading" aria-level="2" tabindex="-1">历史对照 · 本期与往期的承接</div>
+  <table>
+    <tr><th>本期条目</th><th>往期原文</th><th>关系</th></tr>
+    <tr>
+      <td>主榜① 工具瘦身</td>
+      <td>12-05 ③ 多接几个 MCP 就被工具定义吃掉上下文：Claude Code 给出按需检索加延迟加载的解法</td>
+      <td>那次把工具按需加载，这次连工作流提示词和专用工具一起拆</td>
+    </tr>
+    <tr>
+      <td>主榜① 规则代码化</td>
+      <td>12-03 ③ 让 Claude Code 和 Codex 改同一个仓库不再打架：规则交给代码，活交给模型</td>
+      <td>那次把协作规则写进代码，这次把整个 harness 砍到只剩一个 bash</td>
+    </tr>
+    <tr>
+      <td>主榜① 工具膨胀</td>
+      <td>09-27 ② 把「下一步做什么」从生成改成匹配：快 9 到 13 倍，但工具从 8 个涨到 1,080 个时，准确率从 86% 掉到 17%</td>
+      <td>那次量化工具膨胀的代价，这次给出拆掉脚手架后的涨分</td>
+    </tr>
+    <tr>
+      <td>主榜② AI 挖洞</td>
+      <td>11-30 ② 一次误连别人拖车的蓝牙遥控，引出可远程按下刹车的漏洞：研究员用 Claude 逆向厂商应用，免配对免认证就能按任意力度触发制动</td>
+      <td>那次逆向单个设备应用挖一个漏洞，这次跨四套基础设施并附方法对比</td>
+    </tr>
+    <tr>
+      <td>主榜② 攻防时间</td>
+      <td>12-03 ① 五个月搭出的攻防靶场，被模型五小时十八分攻破：安全验证的时间尺度从天压到小时</td>
+      <td>那次比攻破速度，这次比挖洞方法，都不靠复杂工具链</td>
+    </tr>
+    <tr>
+      <td>主榜③ 验收口径</td>
+      <td>11-24 ③ 测试通过六成三，整单交付不到百分之八：SWE-CoWork 把 11 个模型放进模拟软件公司，证明「会写代码」和「把活干完」是两件事</td>
+      <td>那次用整单交付拆穿测试通过率，这次用 89 条红线拆穿加权均分</td>
+    </tr>
+    <tr>
+      <td>主榜③ 验与批</td>
+      <td>12-04 ③ 九成代码已由 AI 生成，但编码只占交付不到 1%：阿里把 AI 编程的瓶颈挪到「验」和「批」</td>
+      <td>那次把瓶颈挪到验和批，这次把「批」写成 89 条可执行红线</td>
+    </tr>
+    <tr>
+      <td>主榜④ Harness 进具身</td>
+      <td>11-20 ④ 把编程 agent 那套「外面加一层」搬进机器人：清华团队开源 Harness VLA，底层模型一个权重不动，靠一个规划层把 LIBERO-Pro 扰动成功率从 50% 拉到 82.4%</td>
+      <td>同一命题，那次是一个规划层，这次是 47 万次实验总结的六层架构与七条法则</td>
+    </tr>
+    <tr>
+      <td>主榜⑤ 价格线</td>
+      <td>12-04 ⑤ 人形机器人第一次有了明码标价：小鹏 IRON 定价超 30 万元，2027 年下半年开卖</td>
+      <td>那头 30 万元起、明年开卖，这头 18 万元起、已在仓库验证</td>
+    </tr>
+    <tr>
+      <td>主榜⑤ Walker S3</td>
+      <td>11-30 ⑤ 优必选 Walker S3 把「好不好修」摆上台面：线束少 66%、螺丝少 50%、故障修复快 76%，一次作业 8 小时、换电 30 秒</td>
+      <td>同一本体不同阶段：那次讲可维修性，这次讲价格腰斩</td>
+    </tr>
+    <tr>
+      <td>速览① 分发入口</td>
+      <td>11-20 ② 编程 agent 从对话框走进你的桌面：谷歌给 macOS 版 Gemini 上线「电脑操控」，跨应用、读本地文件、填表单，在独立后台窗口里干活，关键动作要你点头</td>
+      <td>那次把 agent 搬进桌面，这次据报要把 agent 搬进应用商店</td>
+    </tr>
+    <tr>
+      <td>速览② 循环计算</td>
+      <td>11-24 ① 同一组权重多走两遍，750B 模型自称有 2 到 3 万亿参数的智能：智谱把「深度」从堆参数改成循环计算，代码顺手外推到 3D 与仿真</td>
+      <td>那次循环换推理深度，这次循环换 KV 缓存占用</td>
+    </tr>
+    <tr>
+      <td>速览③ 电子皮肤</td>
+      <td>10-30 速 具身的钱不再流向整机，流向了摸得到的东西：蚂蚁领投的织物电子皮肤拿到亿元 A 轮，触觉手套累计交付近万只</td>
+      <td>那次投触觉供应链，这次整机把每平方厘米 10 万个感应单元写进规格</td>
+    </tr>
+    <tr>
+      <td>速览④ 实景</td>
+      <td>11-07 ① 从会跳舞到能上班：智元灵犀 X2 焕新版，和它终于能拿出来讲的实景账</td>
+      <td>那次一家公司讲实景账，这次百余支队伍进真实岗位同场考核</td>
+    </tr>
+  </table>
+  <p style="font-size:13px;color:#6b7683;margin-top:14px">承 12-05「不动模型，动脚手架」，本期把脚手架本身推到台前：软件侧拆、具身侧建，拆与建的分界线是底座模型的能力。同一周里，验证的尺子也在收紧——朴素方法胜过复杂工具链，89 条红线把能力分打回真实水位，人形机器人则从展台走到仓库、标出了 18 万元的价格。</p>
+  <div class="foot">
+    <div>AI 日报 · 2026-12-07 · 北京时间 10:56</div>
+  </div>
+<nav class="post-nav" aria-label="相邻期数"><a class="post-nav-item" rel="prev" href="/ai-daily/2026-12-05.html"><span class="post-nav-label">上一期</span><span class="post-nav-title">← 2026-12-05</span></a></nav></main></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    </script></body></html><script type="module">function e(){let e=location.hash||`#main`,t=/^#n\d+$/.test(e);for(let n of document.querySelectorAll(`.daily-toc a`)){let r=n.getAttribute(`href`);r===e||t&&r===`#main`?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}var t=document.querySelector(`.daily-layout`),n=document.querySelector(`.topbar`),r=document.querySelector(`.daily-sections`);if(t&&n&&r){let e=()=>{t.style.setProperty(`--daily-header`,`${n.offsetHeight}px`),t.style.setProperty(`--daily-sticky-nav`,`${r.offsetHeight}px`)};e();let i=new ResizeObserver(e);i.observe(n),i.observe(r)}e(),window.addEventListener(`hashchange`,e);</script>
