@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>P034 · Orca 会话显示 NO_REPLY，为什么还要保留？ · walker</title><meta name="description" content="清理自动生成的会话时，列表里的末条预览可能只显示 NO_REPLY。把它当成“整段会话没有价值”的凭据很方便，却看不到前面是否有真人消息、工具操作或其他工作内容。末条预览只提供筛选线索，不能单独作为归档条件。"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="walker" href="/rss.xml"><link rel="canonical" href="https://blog.walkerhua.com/pits/p034-orca%E8%87%AA%E5%8A%A8%E5%BD%92%E6%A1%A3no_reply%E8%AF%AF%E5%88%A4%E9%98%B2%E6%8A%A4/"><meta property="og:type" content="article"><meta property="og:site_name" content="walker"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="P034 · Orca 会话显示 NO_REPLY，为什么还要保留？ · walker"><meta property="og:description" content="清理自动生成的会话时，列表里的末条预览可能只显示 NO_REPLY。把它当成“整段会话没有价值”的凭据很方便，却看不到前面是否有真人消息、工具操作或其他工作内容。末条预览只提供筛选线索，不能单独作为归档条件。"><meta property="og:url" content="https://blog.walkerhua.com/pits/p034-orca%E8%87%AA%E5%8A%A8%E5%BD%92%E6%A1%A3no_reply%E8%AF%AF%E5%88%A4%E9%98%B2%E6%8A%A4/"><meta property="og:image" content="https://blog.walkerhua.com/og/p034-orca%E8%87%AA%E5%8A%A8%E5%BD%92%E6%A1%A3no_reply%E8%AF%AF%E5%88%A4%E9%98%B2%E6%8A%A4.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="P034 · Orca 会话显示 NO_REPLY，为什么还要保留？ · walker"><meta name="twitter:description" content="清理自动生成的会话时，列表里的末条预览可能只显示 NO_REPLY。把它当成“整段会话没有价值”的凭据很方便，却看不到前面是否有真人消息、工具操作或其他工作内容。末条预览只提供筛选线索，不能单独作为归档条件。"><meta name="twitter:image" content="https://blog.walkerhua.com/og/p034-orca%E8%87%AA%E5%8A%A8%E5%BD%92%E6%A1%A3no_reply%E8%AF%AF%E5%88%A4%E9%98%B2%E6%8A%A4.png"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero"><div class="hero-inner"><a class="badge" href="/pits/">← 踩坑经验</a><h1>P034 · Orca 会话显示 NO_REPLY，为什么还要保留？</h1><p>清理自动生成的会话时，列表里的末条预览可能只显示 NO_REPLY。把它当成“整段会话没有价值”的凭据很方便，却看不到前面是否有真人消息、工具操作或其他工作内容。末条预览只提供筛选线索，不能单独作为归档条件。</p><div class="hero-meta"><span>踩坑于 2026-12-10</span><span>约 3 分钟</span><a class="tag" href="/tags/工具链/">工具链</a><a class="tag" href="/tags/自动化/">自动化</a></div></div></section><div class="layout-wrap"><aside class="toc"><div class="toc-title">目录</div><a class="toc-l2" href="#现象">现象</a><a class="toc-l2" href="#根因">根因</a><a class="toc-l2" href="#解法">解法</a><a class="toc-l2" href="#验证">验证</a><a class="toc-l2" href="#预防规则">预防规则</a><a class="toc-l2" href="#依据与边界">依据与边界</a></aside><article class="card prose"><table>
+<thead>
+<tr>
+<th>元信息</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日期</td>
+<td>2026-12-10</td>
+</tr>
+<tr>
+<td>领域</td>
+<td>工具链 / 自动化</td>
+</tr>
+<tr>
+<td>严重度</td>
+<td>中（可能误归档仍有用的会话）</td>
+</tr>
+<tr>
+<td>关键词</td>
+<td>Orca、Codex、NO_REPLY、会话归档、并发写入</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>有效</td>
+</tr>
+</tbody>
+</table>
+<h2 id="现象">现象</h2>
+<p>清理自动生成的会话时，列表里的末条预览可能只显示 <code>NO_REPLY</code>。把它当成“整段会话没有价值”的凭据很方便，却看不到前面是否有真人消息、工具操作或其他工作内容。<strong>末条预览只提供筛选线索，不能单独作为归档条件。</strong></p>
+<p>本例来自本机 Orca 与 Codex 的会话整理：目标是减少已完成的固定问候和已核实的静默例行会话，同时保留有实际交流或工作内容的会话。运行说明没有记录“仅凭 <code>NO_REPLY</code> 已经误归档”的真实事故；这里讨论的是为避免误判而设置的边界。</p>
+<h2 id="根因">根因</h2>
+<p><code>NO_REPLY</code> 说明的是一次回复不需要显示内容，并不能证明整个会话只有这一条回复。列表预览和完整会话回答的是不同的问题：前者展示末尾片段，后者才能用于检查来源、回合和实际内容。</p>
+<p>即使完整记录在扫描时符合条件，会话也可能仍在写入。只在扫描瞬间检查一次，会让后续到达的新活动与归档动作发生竞争。因此，内容判断和写入状态都需要复核。</p>
+<h2 id="解法">解法</h2>
+<p>本机只自动归档符合已核实模板的会话，归档前后都检查完整记录。</p>
+<ol>
+<li><strong>首次问候</strong>：原始记录与 Codex 已完成回合都必须符合一轮固定问候；出现真人消息、第二轮、工具执行、未完成输入或固定标记，就保留。</li>
+<li><strong>例行静默会话</strong>：只识别已核实的 Look around、Tidy-up 模板。前者逐项核对结构化项目、完整原始记录、归属、回合、工具参数和实际执行命令；后者要求符合已知记忆维护上下文且回复不含操作。未验证的工作内容保留。</li>
+<li><strong>等待和复核</strong>：每分钟检查，要求静默满两分钟并确认没有写入，再通过 Codex CLI 归档；归档后再次检查，处理期间出现新活动则恢复为活动会话。</li>
+<li><strong>遇到不确定性就延期</strong>：写入探测只做一次有限重试；两次超时、输出不完整或发现写入时，本轮保留，留待后续周期重新检查。</li>
+</ol>
+<p><code>NO_REPLY</code> 单独出现不会触发归档。规则针对已验证的模板；如果上游格式变化，未识别的会话先保留，待重新核对后再调整。</p>
+<h2 id="验证">验证</h2>
+<table>
+<thead>
+<tr>
+<th>样本或验证</th>
+<th>运行说明中的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>隔离历史目录中的纯首次问候</td>
+<td>实际通过 Codex CLI 归档一条</td>
+</tr>
+<tr>
+<td>同一隔离验证中的真人消息和已固定问候</td>
+<td>均保持活动</td>
+</tr>
+<tr>
+<td>首次问候历史抽查</td>
+<td>只读抽查匹配到 10 条已归档纯问候；含真人提问的活动会话保留</td>
+</tr>
+<tr>
+<td>模板扩展后的历史判定</td>
+<td>Look around 命中 4、拒绝 19；Tidy-up 命中 1、拒绝 11；Home 的 34 条回归判定一致（命中 28、拒绝 6）</td>
+</tr>
+<tr>
+<td>活动候选仍被写入者持有</td>
+<td>两次相关检查均新增归档 0 条，候选保留</td>
+</tr>
+</tbody>
+</table>
+<p>这些数字来自当时的运行说明：历史样本的“命中/拒绝”是规则判定，不等于每一条都在该轮执行了归档。隔离环境中的单条真实归档、反例保留和活动写入延期各自说明不同的行为，不能由此保证所有未来格式都已覆盖。</p>
+<h2 id="预防规则">预防规则</h2>
+<ul>
+<li>先用末条预览缩小候选，再用完整记录和明确的来源、回合、操作条件判断；不要把静默标记当成整段会话的结论。</li>
+<li>会话可能持续写入时，检查静默时间和写入状态；探测失败、结果不完整或格式未知，都留待下一轮。</li>
+<li>归档前后复核，并保留恢复路径。测试时分别准备可归档样本、包含真人消息或固定标记的反例，以及仍在写入的候选；把规则判定和实际归档结果分开报告。</li>
+</ul>
+<h2 id="依据与边界">依据与边界</h2>
+<p>依据为 2026 年 12 月 3 日至 4 日的本机自动归档运行说明及其中记录的验证结果。本文概括该次规则与实测，不代表其他版本的 Orca、Codex 或不同会话格式已通过同样验证；也未在本次写稿中重新执行归档或修改自动任务。</p>
+<!-- 文档walker 定时稿 2026-12-10 -->
+<nav class="post-nav"><a class="post-nav-item" href="/pits/p033-homebrew升走python版本导致venv集体断链/"><span class="post-nav-label">上一篇</span><span class="post-nav-title">P033 · agentctl 报 bad interpreter：Homebrew 升走 python@3.14，6 个 venv 同时断链</span></a></nav></article></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    </script></body></html><script>
+  // 代码块复制
+  (function () {
+    document.querySelectorAll('.prose pre').forEach(function (pre) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = '复制';
+      btn.addEventListener('click', function () {
+        var code = pre.querySelector('code');
+        var text = (code || pre).textContent || '';
+        navigator.clipboard
+          .writeText(text)
+          .then(function () {
+            btn.textContent = '已复制';
+          })
+          .catch(function () {
+            btn.textContent = '复制失败';
+          })
+          .finally(function () {
+            setTimeout(function () {
+              btn.textContent = '复制';
+            }, 1500);
+          });
+      });
+      pre.appendChild(btn);
+    });
+  })();
+
+  // 目录滚动高亮
+  (function () {
+    var links = document.querySelectorAll('.toc a');
+    if (!links.length) return;
+    var map = new Map();
+    links.forEach(function (a) {
+      var id = decodeURIComponent(a.hash.slice(1));
+      var el = document.getElementById(id);
+      if (el) map.set(el, a);
+    });
+    if (!map.size) return;
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            links.forEach(function (a) {
+              a.classList.remove('is-active');
+            });
+            var active = map.get(entry.target);
+            if (active) active.classList.add('is-active');
+          }
+        });
+      },
+      { rootMargin: '-80px 0px -70% 0px' }
+    );
+    map.forEach(function (_a, el) {
+      observer.observe(el);
+    });
+  })();
+</script>

@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 日报 · 2026-12-10 · walker</title><meta name="description" content="今天的共同动词是「松绑与接管」——Anthropic 给出脚手架减法手册，把过时的检查与强调逐条标价；Anything 关停提醒被托管的代码随时可能归零；阿里与字节同日重组，把 AI 编程和办公智能体收进统一入口。具身侧则从「机器人能不能干活」转到「谁来部署、数据从哪来」：领益工程师一周自主接通产线，地平线用近十万小时人类视频造基座。能力之外，交付权与数据归属成了新的分水岭。"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="walker" href="/rss.xml"><link rel="canonical" href="https://blog.walkerhua.com/ai-daily/2026-12-10.html"><meta property="og:type" content="website"><meta property="og:site_name" content="walker"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="AI 日报 · 2026-12-10 · walker"><meta property="og:description" content="今天的共同动词是「松绑与接管」——Anthropic 给出脚手架减法手册，把过时的检查与强调逐条标价；Anything 关停提醒被托管的代码随时可能归零；阿里与字节同日重组，把 AI 编程和办公智能体收进统一入口。具身侧则从「机器人能不能干活」转到「谁来部署、数据从哪来」：领益工程师一周自主接通产线，地平线用近十万小时人类视频造基座。能力之外，交付权与数据归属成了新的分水岭。"><meta property="og:url" content="https://blog.walkerhua.com/ai-daily/2026-12-10.html"><meta property="og:image" content="https://blog.walkerhua.com/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI 日报 · 2026-12-10 · walker"><meta name="twitter:description" content="今天的共同动词是「松绑与接管」——Anthropic 给出脚手架减法手册，把过时的检查与强调逐条标价；Anything 关停提醒被托管的代码随时可能归零；阿里与字节同日重组，把 AI 编程和办公智能体收进统一入口。具身侧则从「机器人能不能干活」转到「谁来部署、数据从哪来」：领益工程师一周自主接通产线，地平线用近十万小时人类视频造基座。能力之外，交付权与数据归属成了新的分水岭。"><meta name="twitter:image" content="https://blog.walkerhua.com/og-default.png"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"><link rel="stylesheet" href="/_astro/_date_.DdHo6are.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily" aria-current="true">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero hero-compact"><div class="hero-inner"><a class="daily-return" href="/ai-daily/">← AI 日报归档</a><div class="daily-masthead"><h1>AI 日报</h1><time datetime="2026-12-10">2026 年 12 月 10 日 · 周四</time></div><p class="daily-lead">今天的共同动词是「松绑与接管」——Anthropic 给出脚手架减法手册，把过时的检查与强调逐条标价；Anything 关停提醒被托管的代码随时可能归零；阿里与字节同日重组，把 AI 编程和办公智能体收进统一入口。具身侧则从「机器人能不能干活」转到「谁来部署、数据从哪来」：领益工程师一周自主接通产线，地平线用近十万小时人类视频造基座。能力之外，交付权与数据归属成了新的分水岭。</p></div></section><div class="daily-layout"><aside class="daily-toc" aria-label="日报目录"><p class="daily-toc-heading">目录</p><nav class="daily-sections" aria-label="日报章节"><a href="#main">主榜（5）</a><a href="#mini">速览（4）</a><a href="#thread">历史对照</a></nav><nav class="daily-stories" aria-label="主榜条目"><a href="#n1">① 松绑手册</a><a href="#n2">② 一键删库</a><a href="#n3">③ 抢入口</a><a href="#n4">④ 自主部署</a><a href="#n5">⑤ 人类视频</a></nav></aside><main class="daily-content">
+  <div class="sec-title" id="main" role="heading" aria-level="2" tabindex="-1">主榜 · 5 条</div>
+  <div class="card coding" id="n1" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">1</div><span class="tag t-code">AI Coding · Agent 工程</span></div>
+      <h2>删掉 80% 旧提示词、给每次审查标上代价：Anthropic 发布 Agent 脚手架「松绑」手册，44 张工单实测过度验证多烧 89% 的钱却零提升</h2>
+    </div>
+    <div class="body">
+      <p class="summary">12 月 8 日 Anthropic 工程师 Lance Martin 在 claude.dev 发布《Unhobbling agent harnesses》，系统列出束缚前沿模型的脚手架反模式，并在简化客服工单基准上逐项量化成本；12 月 9 至 10 日中文社区集中解读。结论是：为老模型补能力缺口的检查清单、Reviewer 与固定步骤，如今多数只增加开销。</p>
+      <ul>
+        <li><strong>审查每次工具调用：</strong>成本 +89%（每张工单 1.81 美分升至 3.42 美分），准确率零提升；退款后重复查单 +23%（1.59 升至 1.95）；强制委派给专家 +55%（1.63 升至 2.52）；强调用「格外小心」+11%（1.59 升至 1.77）。</li>
+        <li><strong>删掉 80% 的提示词：</strong>面向 Opus 5 / Fable 5，Claude Code 移除超 80% 系统提示词，编码评测无可测损失；旧的「默认不写注释」被改成「与周围代码的注释密度、命名和惯用写法保持一致」。</li>
+        <li><strong>千 Agent 自建协作协议：</strong>费马大定理形式化中只给 Git 与 SQL 数据库，Lead Agent 自建 announce、assign、notes、subtasks、landed 五张表，1000 个 Agent 跑约 30 小时，累计 36612 次写、311734 次读，输出 token 降到此前方案的约三分之一。</li>
+        <li><strong>预算是决策信号：</strong>一个班次处理 12 张工单，6000 token 预算时末尾工单完成率只有 41%，40000 token 预算时到 100%；系统并未强制上限，模型看到倒计时就提前写交接说明收尾。</li>
+        <li><strong>体检命令：</strong>harness-audit 与 prompt-audit。人为植入八类反模式后再跑审计，单张工单平均成本降约 23%、准确率升约 0.8 个百分点。</li>
+      </ul>
+    </div>
+<footer class="src source-groups" aria-label="新闻来源"><span class="source-group"><span class="source-label">原文</span><a href="https://claude.dev/blog/unhobbling-agent-harnesses/">claude.dev 原文</a></span><span class="source-group"><span class="source-label">转述</span><a href="https://mp.weixin.qq.com/s?__biz=MzA5ODEzMjIyMA==&amp;mid=2247751004&amp;idx=1&amp;sn=e8aa1b1938e9136bbe5961b34f7d225a">AI 科技评论</a></span></footer>
+    <div class="body story-details"><p>官方把设计重心概括为：系统提供目标、通用工具与资源状态，模型自行组织执行，只在交付边界按完成标准验收，并把具体缺陷反馈回去修复。验证从过程检查移到结果验收，是这套手册最核心的一句。</p></div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>承接 12-07 ① Freehand 把脚手架拆到只剩一个 bash，本期给出「哪些该拆、哪些必须留」的可执行清单；也是 09-14 ② 工具差 70 倍的后续——那次量出成本黑洞在脚手架，这次逐条标出黑在哪。对做 agent 的人，最有用的是把验证从过程检查挪到结果验收，并用 effort 参数代替 MUST 式强调。</p>
+      <p>对照 对照 12-04 速① Claude Code 2.1.335 自带旧版 agent harness 体检——那次只在版本号更新里一笔带过，这次给出完整方法论与量化依据。</p>
+    </div>
+    <div class="caveat"><p><b>需要留意：</b>成本百分比来自 Anthropic 自建的简化客服工单基准（44 张票）与内部游戏制作器实验，不是通用编程任务；官方明确说结果仅供示意、建议读者改前后各自跑评测；删 80% 提示词不掉分限于编码评测，安全闸门、不可逆操作确认不在可删之列。</p></div>
+    <div class="act"><p><b>可以怎么用：</b>给自己的 agent 做一次脚手架体检：把「再检查一遍」「每个工具调用都审」「必须委派给子 agent」类规则列出来，逐条关掉跑回归，看成本与准确率怎么变；验证点从每步挪到交付边界，「格外小心」换成 effort 参数。数据库写入、git push、发信、扣款这类不可逆操作的确认门禁必须保留。</p></div>
+  </div>
+  <div class="card coding" id="n2" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">2</div><span class="tag t-code">AI Coding · 生态教训</span></div>
+      <h2>150 万开发者的代码说删就删：Vibe Coding 明星平台 Anything 关停，评价标准从「谁生成更快」变成「谁让你更容易离开」</h2>
+    </div>
+    <div class="body">
+      <p class="summary">12 月 4 日 Anything 宣布停止 AI 应用构建与托管业务，官网称有 150 万开发者；12 月 7 至 10 日中文报道集中扩散。编辑器 12 月 11 日关闭、托管 2027 年 1 月 4 日停止，届时未导出的项目代码、数据库、资源文件与密钥将在 3 月 4 日被永久删除。</p>
+      <ul>
+        <li><strong>下线时间表：</strong>2026-12-11 关编辑器、2027-01-04 关托管、2027-03-04 永久删除；官方建议迁到竞品 Replit，200MB 以内导出包可直接导入，更大的项目要分别处理代码、密钥、数据库与资源。</li>
+        <li><strong>明星履历：</strong>2025 年 9 月融资 1100 万美元（Bessemer、Uncork 等参投），产品上线两周年化收入运行率宣称达 200 万美元；2025 年 12 月花 200 万美元买下 Anything.com；估值一度约 1 亿美元。关停原因未披露。</li>
+        <li><strong>不是孤例：</strong>印度 Vibe Coding 公司 Rocket（40 万用户、1500 万美元种子轮）11 月 29 日宣布 12 月 31 日关停，融资取消是主因；两家合计融资 2600 万美元、用户 190 万。</li>
+        <li><strong>用户往哪走：</strong>社区研究分析过去 12 个月 445 条 Reddit 讨论，66 人明确从 Lovable 转出——25 人去 Claude Code、17 人去 Cursor、7 人去 Codex，不是换一个建站平台，而是转向能直接操作代码仓库的编程 agent。</li>
+        <li><strong>平台自己也转向：</strong>Macaly 定位成「Agent 的生产环境」，只管云沙箱、数据库、构建、托管与域名；Base44 支持用 Claude Code、Cursor 操作其数据库与托管服务——不再和编程 agent 抢写代码，改做交付依赖的基础设施。</li>
+      </ul>
+    </div>
+<footer class="src source-groups" aria-label="新闻来源"><span class="source-group"><span class="source-label">原文</span><a href="https://www.infoq.cn/news/21oodbFCfk9S5Hm8GRxK">Anything 停服公告</a></span><span class="source-group"><span class="source-label">转述</span><a href="https://www.infoq.cn/news/21oodbFCfk9S5Hm8GRxK">InfoQ</a> / <a href="https://36kr.com/p/4103468173575943">36 氪 / CSDN</a></span></footer>
+    <div class="body story-details"><p>真正的坑不在停服而在「导出之后跑不起来」：这些平台的核心卖点恰恰是数据库、认证、存储、支付全部内置；拿到代码压缩包只是第一步，环境变量、认证回调、支付 Webhook、数据库都要自己重建。</p></div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>对照 11-04 ② 高盛把 Claude Code 收回给工程师——那次是使用方主动收缩 vibe coding，这次是平台方直接退场，方向相反、结论相同：生成代码是最便宜的那一段，托管、数据库、支付与维护才是最贵的。11-30 速 OpenAI 关停 Agent Builder 是同一条线的另一次退场。对 AI coding 的启示是评价标准变了：从「一句话能不能建站」变成「代码能不能导出、能不能本地跑起来、密钥能不能轮换」。</p>
+      <p>对照 对照 09-14 ② InfoQ 实测的 70 倍账单差——那次说成本黑洞在脚手架，这次说把整个脚手架托管给别人的代价。</p>
+    </div>
+    <div class="caveat"><p><b>需要留意：</b>150 万是累计注册口径，不等于活跃或付费用户；ARR 200 万美元与约 1 亿美元估值均为公司自述与媒体口径；关停原因官方未说明，不能断定就是资金问题；66 人迁移样本来自 Reddit 讨论分析，不是全量统计。</p></div>
+    <div class="act"><p><b>可以怎么用：</b>把「能不能离开」当选型第一问：注册前先看导出文档，确认代码、数据库、密钥、域名都能单独导出；每月做一次「本地跑通加实际部署」的导出演练；核心业务不要放在没有清晰导出路径的一站式平台；把生成和托管拆开买，代码在 GitHub、部署在 Vercel、数据在 Supabase，每层可单独替换。</p></div>
+  </div>
+  <div class="card coding" id="n3" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">3</div><span class="tag t-code">AI Coding · 产业组织</span></div>
+      <h2>阿里把 Qoder 与钉钉收进同一个事业部，字节打破 BU 制：大厂开始抢「企业工作流入口」而不是单点模型</h2>
+    </div>
+    <div class="body">
+      <p class="summary">12 月 9 日，阿里在 Alibaba Token Hub（ATH）事业群下成立企业 AI 事业部，把千问办公、钉钉、AI 编程产品 Qoder 与数据智能团队瓴羊合归一处，由陈宇森统筹；同日字节跳动 CEO 梁汝波发全员邮件宣布打破 BU 制，将抖音、大力教育、飞书等六大板块整合，共用算法、研发与产品能力。</p>
+      <ul>
+        <li><strong>阿里的逻辑：</strong>官方表述是大模型在 Coding 与 Agent 上的突破让软件边界加速消融，企业工作流将被多智能体协同重构；四块业务打通，意味着协同入口、办公 Agent、AI 编程与企业数据服务合成一条线。据 QuestMobile，千问办公 2023 年 10 月以约 4670 万多端月活居国内办公 Agent 榜首。</li>
+        <li><strong>字节的镜像动作：</strong>从独立核算单元转向职能化组织，借鉴苹果与台积电，集中算力与人才。两家同日调整、方向一致——把分散的 AI 能力收拢成统一入口。</li>
+        <li><strong>同一天的另一种声音：</strong>微软 CEO 纳德拉发长文称行业不该只追模型能力上限，应关注智能的产出与成本，别把最贵的前沿模型用于所有任务，善用轻量决策引擎、动态路由、评测体系与反馈闭环，否则等于「修了一条通往虚无的铁路」。</li>
+        <li><strong>与账本互为注脚：</strong>12-09 OpenRouter 年报已用真实账单证明，调用量涨 25 倍而支出只涨 8.4 倍，降价几乎全来自缓存与模型组合——纳德拉的表态与这份数据指向同一件事：成本主导变量在路由与组合，不在换更便宜的模型。</li>
+      </ul>
+    </div>
+<footer class="src source-groups" aria-label="新闻来源"><span class="source-group"><span class="source-label">原文</span><a href="https://www.cls.cn/detail/2556028">阿里巴巴公告</a></span><span class="source-group"><span class="source-label">转述</span><a href="https://www.tmtpost.com/8232120.html">钛媒体</a> / <a href="https://mp.weixin.qq.com/s?__biz=MzI1NTUxMzE4NA==&amp;mid=2247485625&amp;idx=1&amp;sn=23ff7191dd1383be156b480aafbe4622">AI 早报（公众号）</a></span></footer>
+    <div class="body story-details"><p>两条公告本身都是组织调整，不是产品发布；但把 AI 编程产品 Qoder 与办公协同、企业数据放进同一个汇报线，是一次明确的下注：企业侧的多智能体协同被当成入口，而不是某个单点工具。</p></div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>对照 12-04 ③ 阿里码上2027——那次讲交付流程里编码只占不到 1%、瓶颈在验和批，这次把 Qoder 与钉钉、瓴羊放进同一个事业部，等于把那次诊断落成组织调整：让 Agent 跨办公、编程、数据流转，而不是单点提效。竞争重心从「谁的模型更强」移到「谁掌握企业工作流入口」。</p>
+      <p>对照 对照 12-08 ③ 四家联名公开信让 Skill 与 MCP 跨智能体复用——那次停在倡议层，这次落到组织层。</p>
+    </div>
+    <div class="caveat"><p><b>需要留意：</b>两条均为组织调整公告，尚无产品与数字佐证「多智能体重构工作流」的实际效果；千问办公月活为 2023 年 10 月的历史口径，不是最新数据；纳德拉观点为个人长文，与微软产品路线未必完全对齐；合并后数据能否真正打通仍要看落地。</p></div>
+    <div class="act"><p><b>可以怎么用：</b>如果你是 ToB 产品负责人，把自家 AI 能力按「入口—执行—数据」三段拆开看：哪一段可能被别人收编、哪一段是自己的护城河；选型时优先看 Agent 能否跨办公与编程流转、数据是否留在自己这边。个人开发者可借纳德拉的思路做路由：简单任务走轻量模型，复杂任务再上前沿模型，别一律用最贵的。</p></div>
+  </div>
+  <div class="card embodied" id="n4" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">4</div><span class="tag t-emb">具身智能 · 落地范式</span></div>
+      <h2>机器人进厂不再等厂商驻场：智元精灵 G2 进领益产线，工厂团队一周自主完成部署</h2>
+    </div>
+    <div class="body">
+      <p class="summary">12 月 10 日消息，首批智元精灵 G2 具身智能机器人在领益智造 AOI 尺寸检测产线完成并线上岗，承担料盘上下料工序，已稳定连续作业多日；从开箱调试到接入产线全程只用一周，且全部由领益内部团队自主完成，智元方面没有派驻工程人员。</p>
+      <ul>
+        <li><strong>一周对近一个月：</strong>以往具身机器人进厂往往需要近一个月驻场调试，这次依托智元 Genie Studio 标准化工具链，领益团队独立完成工位定义、场景适配、模型训练与现场调试全流程。</li>
+        <li><strong>本体是什么：</strong>精灵 G2 是面向工业场景的通用轮式具身机器人，配多传感器感知系统与高精度力控臂，适配 3C 制造多品种、快换型的生产特点。</li>
+        <li><strong>为什么关键：</strong>把「厂商驻场开发」切换成「用户自主实施」，直接压缩产线导入周期；行业分析认为驻场周期长、落地成本高正是人形机器人规模化的阻碍。</li>
+        <li><strong>后续动作：</strong>双方将推进场景联合打磨、数据共享与模型迭代，意味着产线产生的物理交互数据会回流到模型侧。</li>
+      </ul>
+    </div>
+<footer class="src source-groups" aria-label="新闻来源"><span class="source-group"><span class="source-label">原文</span>智元 / 领益方面发布</span><span class="source-group"><span class="source-label">转述</span><a href="https://news.qq.com/rain/a/20261210A03GBR00">腾讯新闻（IT 时代网）</a> / <a href="https://www.eefocus.com/article/2132406.html">与非网</a></span></footer>
+    <div class="body story-details"><p>这条与上一期地瓜的 Agentic Making 指向同一个拐点：具身落地的瓶颈正在从「机器人会不会干」移到「工具链能不能让客户自己把它用起来」。前者是能力问题，后者是交付问题。</p></div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>对照 12-09 ④ 地瓜 Agentic Making——那次让 coding agent 在真机上跑完从部署到验收，这次把同一件事交给工厂自己的工程师：工具链标准化到什么程度，决定了具身能不能像软件一样被自助部署。11-04 ⑤ 小米证明机器人能干满整班，本期证明不需要厂商蹲在旁边——从「能用」到「别人也能把它用起来」，是规模化更关键的一步。</p>
+      <p>对照 对照 09-12 速 进产线与出海——那次是厂商带队进厂，这次是用户自己接手。</p>
+    </div>
+    <div class="caveat"><p><b>需要留意：</b>数字全部来自 IT 时代网转述的企业口径，未见第三方核验；「稳定连续作业多日」没有给出具体天数、良率或节拍数据；单个工站跑通不等于全产线通用；自主部署依托的 Genie Studio 仍要求工厂具备相应工程能力，并非零门槛。</p></div>
+    <div class="act"><p><b>可以怎么用：</b>评估具身方案时把「部署是谁做的」单列一问：要求厂商给出工具链清单与自主部署培训，现场验证一次换型要多久；把工位定义、场景适配、模型训练、现场调试四步的耗时分别记下来，作为导入周期基线。</p></div>
+  </div>
+  <div class="card embodied" id="n5" tabindex="-1">
+    <div class="card-head">
+      <div class="card-meta"><div class="num">5</div><span class="tag t-emb">具身智能 · 世界模型</span></div>
+      <h2>不靠真机堆数据，地平线用 9.8 万小时人类视频造出具身基座 HWM-0，八项仿真基准领先</h2>
+    </div>
+    <div class="body">
+      <p class="summary">12 月 9 日地平线机器人实验室发布第一代具身基座世界模型 HWM-0，从超过 10.7 万小时多源物理交互数据中学习，把具身理解、世界预测与动作预测统一进一个模型；12 月 10 日技术细节公开。</p>
+      <ul>
+        <li><strong>数据构成：</strong>约 9.8 万小时人类第一视角视频、约 7000 小时真机数据、约 2200 小时仿真数据，真机覆盖 15 款不同形态的机器人本体；另引入约 1.2 亿条视觉语言问答监督，把语言指令与视觉场景对齐。</li>
+        <li><strong>三能力统一：</strong>具身理解解析任务意图与空间关系，世界预测判断物理演化（如衣架穿入领口时布料怎么形变），动作预测生成控制；动作分支直接基于世界预测的隐藏特征出指令，不必等完整未来视频生成。</li>
+        <li><strong>关键成绩：</strong>RoboDojo Sim 五类能力等权成功率 40.89%（最佳对比模型 38.58%）；Mind2Act World 9000 局成功 1553 局、17.26%（对比最高 9.04%）；DexJoCo-10 灵巧操作 77.5%，高 8.5 个百分点；DROID 八项标准真机任务平均进展分 75.75%，参与对比模型中第一。</li>
+        <li><strong>泛化表现：</strong>RoboTwin 2.0 平均成功率 91.35%、LIBERO-Plus 94.2%、RoboLab-120 52.0%、RoboCasa365 64.1%。</li>
+        <li><strong>跨本体接口：</strong>用共享的任务空间动作表征连接人手与不同机器人本体的运动，并保留各本体原生控制能力，为人类经验向不同本体迁移提供统一接口。</li>
+      </ul>
+    </div>
+<footer class="src source-groups" aria-label="新闻来源"><span class="source-group"><span class="source-label">原文</span>地平线机器人实验室发布</span><span class="source-group"><span class="source-label">转述</span><a href="https://www.itbear.com.cn/html/2026-12/1620440.html">ITBear</a> / <a href="https://mp.weixin.qq.com/s?__biz=MzI1NTUxMzE4NA==&amp;mid=2247485625&amp;idx=1&amp;sn=23ff7191dd1383be156b480aafbe4622">早间 AI 新闻（公众号）</a></span></footer>
+    <div class="body story-details"><p>官方给的定位是「面向通用物理智能的规模化学习尝试」：以挂衬衫这类双臂可变形物体任务为例，真机示教成本高且受本体、任务、场景限制，人类第一视角视频被当成扩大数据来源的主力。</p></div>
+    <div class="why">
+      <p><b>为什么值得关注：</b>对照 09-18 ④ 小米 U0——那次把世界模型从评测指标变成数据工厂，这次把人类第一视角视频直接当主力数据源（9.8 万 / 10.7 万小时），绕开真机示教的高成本；对照 11-19 ⑤ 11 个视频世界模型集体答不过随机猜——那次指出视频世界模型只学会「未来长什么样」没学会因果，这次用真机加仿真数据、并把预测接到动作分支上。与 12-08 ④ Spirit v1.8 的「改数据效率曲线」相比，HWM-0 改的是数据来源与建模方式。</p>
+      <p>对照 对照 12-09 ⑤ 哈佛 RAGS——那次让 agent 自己在物理世界写代码、不攒示教数据，这次反过来把 10 万小时人类经验统一建模，两条路线正好相反。</p>
+    </div>
+    <div class="caveat"><p><b>需要留意：</b>数据小时数为官方口径，未公开清洗与去重细节；成绩多为仿真基准，真机只报了 DROID 八项进展分且未给样本量；部分基准与对比模型差距只有 1 到 2 个百分点，是否显著需看置信区间；官方称其为规模化学习尝试，不等于已可部署。</p></div>
+    <div class="act"><p><b>可以怎么用：</b>做具身数据方案时先算「每一小时真机数据的成本」：如果人类第一视角视频能覆盖大部分交互规律，就把预算从真机采集转向视频采集与语言对齐；评测别只看单一总分，按复杂任务、场景泛化、跨任务、灵巧操作四类拆开看，尤其盯仿真与真机之间的落差。</p></div>
+  </div>
+  <div class="sec-title" id="mini" role="heading" aria-level="2" tabindex="-1">速览 · 4 条</div>
+  <div class="mini">
+    <div class="m code">
+      <h3>GitHub 日榜出现 t3code：一个面板统管 Claude Code、Codex、Cursor、Grok Build 与 OpenCode</h3>
+      <p>t3code 把自己定位成「AI 编程智能体控制面板」，用统一界面管理本机运行的多种编码 agent，支持移动端、Web 与桌面端接入，解决跨设备远程控制本机工具的痛点。对照 12-09 速② fastsh——那次给 Windows 上的 agent 命令提速，这次给多个 agent 做统一入口。工具层继续往「编排与管控」长。</p>
+      <div class="src"><a href="https://www.cnblogs.com/wflynn/p/23926570">博客园 GitHub 日榜</a></div>
+    </div>
+    <div class="m code">
+      <h3>纳德拉长文：别把最贵的前沿模型用于所有任务，否则等于「修了一条通往虚无的铁路」</h3>
+      <p>12 月 9 日微软 CEO 纳德拉撰文称，行业不该只追模型能力上限，还要关注智能的产出与成本：善用轻量决策引擎和动态路由，围绕模型搭评测体系与反馈闭环。与 12-09 ① OpenRouter 年报互为注脚——那份账单显示降价几乎全来自缓存与模型组合，新模型降价只贡献 3 个百分点。</p>
+      <div class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzI0Mjc2NzYzNw==&amp;mid=2247504118&amp;idx=1&amp;sn=17aafa7d0da71f218750a1a38c68eb8f">量子位（公众号）</a></div>
+    </div>
+    <div class="m emb">
+      <h3>文远知行发布 GENESIS 2.0：世界模型从「重建路况」升级为多分支平行推演</h3>
+      <p>12 月 10 日消息，文远知行新一代世界模型把世界变量精准控制、多分支可交互平行世界推演、超长时序闭环仿真与极限对抗分级演练放进统一框架，可批量生成现实难采集的高风险场景，用于自动驾驶训练与验证。对照 11-04 ④ 百度 Apollo World——那次让世界模型当「考官」，这次让它当批量造题的靶场。</p>
+      <div class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzI1NTUxMzE4NA==&amp;mid=2247485625&amp;idx=1&amp;sn=23ff7191dd1383be156b480aafbe4622">早间 AI 新闻（公众号）</a></div>
+    </div>
+    <div class="m emb">
+      <h3>钛虎发布 Core-1 关节模组：性能同级、成本与售价降 60%，直接压人形机器人量产的大头</h3>
+      <p>12 月 8 日钛虎机器人发布新一代关节模组 Core-1 系列，全栈自研自产，与 Pro-2 系列性能同级但成本和售价降低 60%。麦肯锡此前分析，关节模组占整机硬件成本的 40% 至 60%。对照 12-07 ⑤ Walker S3 价格腰斩到 18 万元——那次是整机降价，这次从零部件这一大头下手。</p>
+      <div class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzI0Mjc2NzYzNw==&amp;mid=2247504118&amp;idx=1&amp;sn=17aafa7d0da71f218750a1a38c68eb8f">雷峰网（公众号早报转述）</a></div>
+    </div>
+  </div>
+  <div class="sec-title" id="thread" role="heading" aria-level="2" tabindex="-1">历史对照 · 本期与往期的承接</div>
+  <table>
+    <tr><th>本期条目</th><th>往期原文</th><th>关系</th></tr>
+    <tr>
+      <td>主榜① 拆脚手架</td>
+      <td>只给一个 bash 和约 200 词说明，把全套脚手架拆掉：MSRA 开源 Freehand，前沿模型上比御三家官方框架强 5.1%、单任务成本砍掉一半</td>
+      <td>那次把脚手架拆到只剩一个 bash，这次给「哪些该拆、哪些必须留」列清单并标价</td>
+    </tr>
+    <tr>
+      <td>主榜① 体检命令</td>
+      <td>Claude Code 2.1.335 更新：命令行直连远程 MCP，自带旧版 agent harness 体检</td>
+      <td>那次只在版本更新里一笔带过，这次是完整方法论与 44 工单实测</td>
+    </tr>
+    <tr>
+      <td>主榜① 成本在脚手架</td>
+      <td>InfoQ 实测：同一个模型，换不同编程工具，账单能差 70 倍——成本黑洞在「脚手架」不在模型</td>
+      <td>那次量出工具间差 70 倍，这次逐条标出冗余验证各加多少</td>
+    </tr>
+    <tr>
+      <td>主榜② 使用方收缩</td>
+      <td>高盛把 Claude Code 收回给工程师：数月前还在公开鼓励投行与交易员「vibe coding」，10 月的内部指引把权限收缩到工程岗 —— 工具没变，认账的人变了</td>
+      <td>那次是使用方收回权限，这次是平台方直接关停，方向相反结论一致</td>
+    </tr>
+    <tr>
+      <td>主榜② 可视化退场</td>
+      <td>OpenAI 今天关停 Agent Builder：可视化搭建退场，开发者转向 Agents SDK</td>
+      <td>那次关的是可视化搭建工具，这次倒下的是一站式托管平台</td>
+    </tr>
+    <tr>
+      <td>主榜③ 交付瓶颈</td>
+      <td>九成代码已由 AI 生成，但编码只占交付不到 1%：阿里把 AI 编程的瓶颈挪到「验」和「批」</td>
+      <td>那次诊断编码只占交付不到 1%，这次把编程、办公、数据收进一个事业部</td>
+    </tr>
+    <tr>
+      <td>主榜③ 路由与成本</td>
+      <td>智能体已经吃掉近八成 token：OpenRouter 年度报告里，调用量涨 25 倍、单价跌 84%，账单却只涨 8.4 倍</td>
+      <td>那次用真实账单证明降价靠缓存与组合，这次由微软 CEO 口头呼应</td>
+    </tr>
+    <tr>
+      <td>主榜④ 进厂干活</td>
+      <td>小米人形机器人第一次在汽车工厂干满 8 小时整班：中控台侧盖板排序工站满足全天生产需求、能自主纠偏并与产线系统协同，具身基座模型同时在青年公寓跑通 50 多个任务的长程链</td>
+      <td>那次证明机器人能干满整班，这次证明客户能自己把它部署上产线</td>
+    </tr>
+    <tr>
+      <td>主榜④ 交付权</td>
+      <td>把 AI Coding 搬进真机：地瓜提出「Agentic Making」，开源 Agent Moss 跑完写代码、驱动适配到真机验收</td>
+      <td>那次让 agent 在真机闭环，这次把部署交给工厂工程师</td>
+    </tr>
+    <tr>
+      <td>主榜⑤ 数据工厂</td>
+      <td>小米开源 Xiaomi-Robotics-U0：380 亿参数具身世界基座，把世界模型从评测指标变成数据工厂</td>
+      <td>那次把世界模型变成数据工厂，这次让人类第一视角视频当主力数据源</td>
+    </tr>
+    <tr>
+      <td>主榜⑤ 因果短板</td>
+      <td>把箱子往桌沿挪几毫米，未来就该翻转——11 个视频世界模型集体答不过随机猜：它们学会了「未来长什么样」，没学会「什么决定未来」</td>
+      <td>那次指出视频世界模型不懂因果，这次用多源数据加动作分支把预测接到控制</td>
+    </tr>
+    <tr>
+      <td>主榜⑤ 数据路线</td>
+      <td>不攒示教数据，让 coding agent 在物理世界自己写代码：哈佛 RAGS 把动作空间压成工具调用，困难任务做到约 78%</td>
+      <td>那次不攒数据让 agent 自己写，这次把 10 万小时人类经验统一建模，路线相反</td>
+    </tr>
+    <tr>
+      <td>速览① 工具层</td>
+      <td>InfoQ 实测：同一个模型，换不同编程工具，账单能差 70 倍——成本黑洞在「脚手架」不在模型</td>
+      <td>那次量出脚手架是成本黑洞，这次在工具层做多 agent 统一控制台</td>
+    </tr>
+    <tr>
+      <td>速览③ 世界模型</td>
+      <td>百度首次披露 Apollo World 世界模型：世界模型不当「画师」而当「考官」，提出因果性与交互性两道门槛加物理准确性、持久性、实时性三项进阶指标，萝卜快跑已用它做全球化测试与验证</td>
+      <td>那次让世界模型当考官，这次让它当批量出题的靶场</td>
+    </tr>
+  </table>
+  <p style="font-size:13px;color:#6b7683;margin-top:14px">承 12-09「谁在接管」——那次问谁在跑、成本怎么算，本期问交付权归谁：软件侧把过时的脚手架拆掉、把代码从托管平台拿回自己手里；具身侧把部署交给客户、把数据来源换成人类经验。接管之后，真正稀缺的是能交付、能迁移、能自己用起来的那一层。</p>
+  <div class="foot">
+    <div>AI 日报 · 2026-12-10 · 北京时间 10:08</div>
+  </div>
+<nav class="post-nav" aria-label="相邻期数"><a class="post-nav-item" rel="prev" href="/ai-daily/2026-12-09.html"><span class="post-nav-label">上一期</span><span class="post-nav-title">← 2026-12-09</span></a><a class="post-nav-item post-nav-next" rel="next" href="/ai-daily/2026-12-11.html"><span class="post-nav-label">下一期</span><span class="post-nav-title">2026-12-11 →</span></a></nav></main></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    </script></body></html><script type="module">function e(){let e=location.hash||`#main`,t=/^#n\d+$/.test(e);for(let n of document.querySelectorAll(`.daily-toc a`)){let r=n.getAttribute(`href`);r===e||t&&r===`#main`?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}var t=document.querySelector(`.daily-layout`),n=document.querySelector(`.topbar`),r=document.querySelector(`.daily-sections`);if(t&&n&&r){let e=()=>{t.style.setProperty(`--daily-header`,`${n.offsetHeight}px`),t.style.setProperty(`--daily-sticky-nav`,`${r.offsetHeight}px`)};e();let i=new ResizeObserver(e);i.observe(n),i.observe(r)}e(),window.addEventListener(`hashchange`,e);</script>
