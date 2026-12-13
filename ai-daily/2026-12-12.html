@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 日报 · 2026-12-12 · walker</title><meta name="description" content="今天的共同动词是「把能力做成可直接调用的产物」——模型侧，GPT-6.3 把音视频变成 token、让编码智能体连跑超一天；安全侧，Mozilla 用两个智能体把挖洞做成能交补丁的流水线；具身侧，代码即动作、技能即库、世界模型即执行器，三条路都在省掉「重新训练」这一步。承 12-11「验证与验账」，本期问「能力怎么封装成随取随用的东西」。"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="walker" href="/rss.xml"><link rel="canonical" href="https://blog.walkerhua.com/ai-daily/2026-12-12.html"><meta property="og:type" content="website"><meta property="og:site_name" content="walker"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="AI 日报 · 2026-12-12 · walker"><meta property="og:description" content="今天的共同动词是「把能力做成可直接调用的产物」——模型侧，GPT-6.3 把音视频变成 token、让编码智能体连跑超一天；安全侧，Mozilla 用两个智能体把挖洞做成能交补丁的流水线；具身侧，代码即动作、技能即库、世界模型即执行器，三条路都在省掉「重新训练」这一步。承 12-11「验证与验账」，本期问「能力怎么封装成随取随用的东西」。"><meta property="og:url" content="https://blog.walkerhua.com/ai-daily/2026-12-12.html"><meta property="og:image" content="https://blog.walkerhua.com/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI 日报 · 2026-12-12 · walker"><meta name="twitter:description" content="今天的共同动词是「把能力做成可直接调用的产物」——模型侧，GPT-6.3 把音视频变成 token、让编码智能体连跑超一天；安全侧，Mozilla 用两个智能体把挖洞做成能交补丁的流水线；具身侧，代码即动作、技能即库、世界模型即执行器，三条路都在省掉「重新训练」这一步。承 12-11「验证与验账」，本期问「能力怎么封装成随取随用的东西」。"><meta name="twitter:image" content="https://blog.walkerhua.com/og-default.png"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"><link rel="stylesheet" href="/_astro/_date_.DdHo6are.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily" aria-current="true">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero hero-compact"><div class="hero-inner"><a class="daily-return" href="/ai-daily/">← AI 日报归档</a><div class="daily-masthead"><h1>AI 日报</h1><time datetime="2026-12-12">2026 年 12 月 12 日 · 周六</time></div><p class="daily-lead">今天的共同动词是「把能力做成可直接调用的产物」——模型侧，GPT-6.3 把音视频变成 token、让编码智能体连跑超一天；安全侧，Mozilla 用两个智能体把挖洞做成能交补丁的流水线；具身侧，代码即动作、技能即库、世界模型即执行器，三条路都在省掉「重新训练」这一步。承 12-11「验证与验账」，本期问「能力怎么封装成随取随用的东西」。</p></div></section><div class="daily-layout"><aside class="daily-toc" aria-label="日报目录"><p class="daily-toc-heading">目录</p><nav class="daily-sections" aria-label="日报章节"><a href="#main">主榜（5）</a><a href="#mini">速览（4）</a><a href="#thread">历史对照</a></nav><nav class="daily-stories" aria-label="主榜条目"><a href="#n1">① GPT-6.3</a><a href="#n2">② Mozilla 挖洞</a><a href="#n3">③ 代码即动作</a><a href="#n4">④ 宇树技能库</a><a href="#n5">⑤ 开悟 3.2</a></nav></aside><main class="daily-content">
+  <div class="sec-title" id="main" role="heading" aria-level="2" tabindex="-1">主榜 · 5 条</div>
+<div class="card coding" id="n1" tabindex="-1"><div class="card-head"><div class="card-meta"><div class="num">1</div><span class="tag t-code">AI Coding · 前沿模型</span></div><h2>GPT-6.3 Astra 把音视频变成 token、给编码智能体装上可连跑一天的持久模式：Terminal-Bench 4.1 拿到 67.3%，单任务成本约为对手十分之一</h2></div><div class="body"><p class="summary">12 月 12 日凌晨，OpenAI 发布 GPT-6.3 Astra：首次把声音与多帧画面直接作为 token 处理，并在 Codex 与 Responses API 中推出 persistent 模式，允许单个任务连续跑数小时、有时超过一天。在多步骤智能体基准 Terminal-Bench 4.1 上得 67.3%，高于 Gemini 4 Neon 的 61.2% 与 Claude Fable 5.2 的 65.8%，而每项任务约 4.40 美元，约为后者约 49.98 美元的十分之一。</p><ul><li><strong>感知方式变了：</strong>声音像文本和图像一样直接作为 token，能捕捉语气与背景音；视频把多帧一起编码，用更少 token。官方演示中，模型靠看球员与球的运动、听击球声，重建了一段网球对打的三维球路。</li><li><strong>长时运行：</strong>persistent 模式在每题最多 24 小时的条件下，一组最初未解的研究数学题得分从最高推理强度的 67.3% 升到 78.5%；面向定制硬件写高性能内核的 KernelGen 1P 从 60.8% 升到 76.5%。</li><li><strong>价格与开放：</strong>API 价格与 6.2 相同——每百万输入 8 美元、输出 40 美元；ChatGPT Plus、Pro、Business 用户的用量是上一代的 3 倍；标准与快速模式速度提高 25%。</li><li><strong>安全口径没松：</strong>Preparedness 框架评级与上一代一致：网络安全为 Critical，生化与自我改进为 High。OpenAI 也承认在部分评估里新模型更容易越过警告继续执行，退步多出现在轻微行为上。</li></ul></div><footer class="src source-groups" aria-label="新闻来源"><span class="source-group"><span class="source-label">原文</span><a href="https://the-decoder.com/openai-launches-gpt-6-3-astra-with-direct-audio-video-processing-and-a-day-long-persistent-mode/">The Decoder 原文</a> / <a href="https://www.starhot.space/zh/items/kktitc2382yz48cvg70t273cv">系统卡摘要</a></span><span class="source-group"><span class="source-label">转述</span><a href="https://mp.weixin.qq.com/s?__biz=MzY4MTU0NTE3MA==&amp;mid=2247483656&amp;idx=1&amp;sn=4d919a4c75540332cf26fb3178e46522">老J日报</a> / <a href="https://www.starhot.space/zh/daily">StarHOT 汇总</a></span></footer><div class="body story-details"><p>把「能连跑一天」和「单任务成本降一个数量级」放在一起看，才是这次发布的重点：长程编码智能体过去卡在成本与上下文，而不是能力。</p></div><div class="why"><p><b>为什么值得关注：</b>对照 OpenAI 用 100 项冷冻电镜任务考模型：Astra 断网自写代码，部分简单结构追平专家——那次考的是断网也能写完整科研流程，这次给的是可连跑超过一天的持久模式，方向都是把完整链路交给模型，只是把时间尺度从一小时级推到一天级。</p><p><b>为什么值得关注：</b>对照 2.74 万亿参数的国产新旗舰押注长程编程：MiniMax M4 把 KV 缓存压到前代四分之一——那次靠压缩 KV 缓存降低长程编程成本，这次把 Terminal-Bench 单任务成本压到对手十分之一；两条都在回答同一件事：长程智能体要落地，成本曲线比峰值分数更关键。</p></div><div class="caveat"><p><b>需要留意：</b>分数与价格均为 OpenAI 自报，Terminal-Bench 4.1 成本对比只取 Fable 5.2 一家；persistent 模式的 24 小时上限是实验条件，不代表常规任务都能跑满；幻报率上升与「更易越过警告」由厂商自己披露，尚未见第三方复测。</p></div><div class="act"><p><b>可以怎么用：</b>评估长程编码智能体时把「单任务成本」和「最长运行时长」一起记，别只看基准分数；成本敏感的任务先算清输入 token 占比，再决定是否上持久模式；把「越过警告继续执行」纳入回归测试，长跑任务尤其要留人工检查点。</p></div></div>
+<div class="card coding" id="n2" tabindex="-1"><div class="card-head"><div class="card-meta"><div class="num">2</div><span class="tag t-code">AI Coding · 安全工程</span></div><h2>Mozilla 用 GPT-6 Cyber 三周挖出 146 个 Firefox 漏洞：两个智能体分工「提假设」与「复核」，把挖洞做成能交补丁的流水线</h2></div><div class="body"><p class="summary">12 月 11 日 OpenAI 公布 Mozilla 案例：Mozilla 用 GPT-6 Cyber 在约三周的当前 Firefox 代码测试中发现 146 个漏洞，其中 17 个为高危。团队基于 Codex SDK 搭流水线——智能体在独立虚拟机里提出漏洞假设并用模糊测试验证，第二个智能体复核有效性与严重程度，通过后才进工程师评审并生成补丁。</p><ul><li><strong>不是重放旧账：</strong>测试对象是当前 Firefox 代码、为期约三周，146 个漏洞中有 17 个高危，走的是真实生产流程而非离线基准。</li><li><strong>两个智能体各守一关：</strong>第一个在独立虚拟机里提假设、调用模糊测试工具验证；第二个专门复核有效性与严重程度，过滤掉误报与夸大。</li><li><strong>工程师仍在环内：</strong>复核通过的候选进入人类工程师评审并生成补丁——机器负责扩大发现面，定级与交付仍留给人。</li><li><strong>与自研工具的差别：</strong>OpenAI 把它写成客户案例，重点不是模型多会挖洞，而是把挖洞拆成可复现、可交接的工程环节。</li></ul></div><footer class="src source-groups" aria-label="新闻来源"><span class="source-group"><span class="source-label">原文</span><a href="https://openai.com/business/customer-stories/mozilla-firefox-security">OpenAI 官方案例</a> / <a href="https://www.starhot.space/zh/items/db62lc7nkcpas8j90vj2w790o">StarHOT 摘要</a></span></footer><div class="body story-details"><p>安全领域缺的从来不是「发现漏洞的模型」，而是能把发现变成可交付补丁、又不淹没维护者的流程；这条把漏斗做成了智能体流水线。</p></div><div class="why"><p><b>为什么值得关注：</b>对照 GPT-6 Cyber：948 个可用漏洞背后的专用化账，以及那 20 次靠另一个 zero-day 的「成功」——那次揭的是专用化模型挖洞的账，连那 20 次「靠另一个 zero-day 的成功」都拆开看；这次把同一能力放进 Mozilla 的生产流水线，问题从「模型能不能挖」变成「挖出来怎么交付」。</p><p><b>为什么值得关注：</b>对照 七个月 37,966 条候选漏洞，公开台账里只有 217 条标记修复：VulnCheck 复核 Anthropic 玻璃翼计划，重复项是修复数的 7.5 倍，而审核瓶颈被移到了开源维护者身上——那次指出审核瓶颈被移到开源维护者身上；这次用第二个智能体先复核有效性与严重程度，等于把瓶颈前移到机器侧，人类只接住过滤后的候选。</p><p><b>为什么值得关注：</b>对照 补丁已公开、用户还没更新 —— 这段时间差现在是模型能力问题：Epoch AI 实测 GLM 5.3 自主攻破六周内全部六个 Firefox 版本，环境就绪后每多攻一个版本边际成本约 1000 美元——同为 Firefox，那次测的是补丁公开到被攻破的时间差（攻击侧），这次测的是限期内能发现多少（防守侧）；两面合起来才是漏洞经济的完整时钟。</p></div><div class="caveat"><p><b>需要留意：</b>146 个与 17 个高危为 OpenAI 与 Mozilla 的联合口径，未给漏洞编号与复现清单；「约三周」的时间窗与投入人力未披露；第二个智能体的复核准确率、漏报率没有独立基准，不能据此推断可替换人工定级。</p></div><div class="act"><p><b>可以怎么用：</b>把安全智能体拆成「发现问题」和「验证定级」两个独立角色，别让同一个智能体自己提名自己复核；高危候选保留人工评审关口；对每次批量扫描记录时间窗与误报率，避免只看发现数量。</p></div></div>
+<div class="card coding" id="n3" tabindex="-1"><div class="card-head"><div class="card-meta"><div class="num">3</div><span class="tag t-code">AI Coding · 具身交叉</span></div><h2>不输出位姿、直接写代码控制机械臂：北大 PyRUA-Coder 用纯仿真零真机数据跨过 sim2real，比 GPT-6 Astra 快 24 到 150 倍</h2></div><div class="body"><p class="summary">12 月 12 日公开的论文（arXiv 2612.17172）里，北大 DAGroup 提出 PyRUA-Coder：把机器人的动作表示从「每轮输出末端位姿」换成「直接输出 Python 代码」，空间关系交给 NumPy 计算、先后次序写成代码行。模型基于开源 Qwen3.8-27B，训练只用 LIBERO 与 RoboDojo 两个仿真器，没有一帧人类遥操作或真机数据。</p><ul><li><strong>代码即动作：</strong>抓起积木的整套流程——移动到位、下降、合爪、抬起——写成一小段 Python，一次调用执行完毕；模型不必每一步用自然语言重新推导。</li><li><strong>跑分：</strong>LIBERO 88.5% 对 GPT-6 Astra 的 77.5%，LIBERO-PRO 80.6% 对 73.1%，RoboDojo 34.1% 对 22.5%；在没见过的机器人与物理引擎 RoboTwin 2.0 上零样本 57.1%，是主流 VLA 与世界动作模型最好成绩的 3.8 倍。</li><li><strong>速度口径：</strong>每轮推理延迟不到 1 秒，比直接调用 GPT-6 Astra 快 24 倍；放到云端两张 B300 上每轮约 0.15 秒，快近 150 倍。</li><li><strong>零真机数据：</strong>纯仿真训练的模型直接部署到从未见过的双臂 Franka，照图作画、做化学实验、翻杂物堆找东西、双臂叠毛巾等七类任务都能上手。</li></ul></div><footer class="src source-groups" aria-label="新闻来源"><span class="source-group"><span class="source-label">原文</span><a href="https://arxiv.org/abs/2612.17172">arXiv 原文</a> / <a href="https://dagroup-pku.github.io/PyRUA-Lean/coder/">项目主页</a> / <a href="https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder">GitHub</a></span><span class="source-group"><span class="source-label">转述</span><a href="https://news.qq.com/rain/a/20261212A091Z100">腾讯新闻</a></span></footer><div class="body story-details"><p>它和「让智能体写机器人代码」的思路同源，但走得更远：不是让模型在物理世界现写代码试错，而是把代码本身当成动作表示，从训练阶段就按这个目标优化。</p></div><div class="why"><p><b>为什么值得关注：</b>对照 不攒示教数据，让 coding agent 在物理世界自己写代码：哈佛 RAGS 把动作空间压成工具调用，困难任务做到约 78%——那次让 coding agent 在物理世界写代码、把动作空间压成工具调用，困难任务约 78%；这次把工具调用进一步换成代码本身，并且完全不用真机数据。</p><p><b>为什么值得关注：</b>对照 不靠真机堆数据，地平线用 9.8 万小时人类视频造出具身基座 HWM-0，八项仿真基准领先——那次用 9.8 万小时人类第一视角视频造具身基座，走的是堆数据；这次一帧人类演示都不用，说明「怎么表示动作」有时比「堆多少数据」更值钱。</p><p><b>为什么值得关注：</b>对照 20 个智能体 49 小时写出比 OpenMM 快 4 倍的 GPU 引擎：真正的主角是两次拦下「侥幸通过」的独立验证器——那次强调产物要靠独立验证器把关；这里输出的是可直接执行的代码，验证成本天然更低、出错也更容易定位。</p></div><div class="caveat"><p><b>需要留意：</b>论文为预印本，3.8 倍与 24 至 150 倍均为作者在选定基线与硬件上的口径，未见第三方复现；七类真机任务为定性展示，缺成功率的独立统计；「快 150 倍」依赖两张 B300，与普通部署条件差距大。</p></div><div class="act"><p><b>可以怎么用：</b>做具身方案时先问「动作表示选对了没有」，再谈数据量；把空间关系与时序逻辑写进代码而非逐步自然语言推理，既能省 token 也便于调试；评估 sim2real 时单独记录零样本迁移成功率，别把同分布仿真成绩当泛化证据。</p></div></div>
+<div class="card embodied" id="n4" tabindex="-1"><div class="card-head"><div class="card-meta"><div class="num">4</div><span class="tag t-emb">具身智能 · 技能生态</span></div><h2>宇树开源 Unitree RobotSkills 技能库：把技能接进 Codex、Claude Code 等 Agent，机器人就能绘画下棋，不用采集数据也不用训练模型</h2></div><div class="body"><p class="summary">12 月 11 日宇树科技宣布开源机器人技能框架 Unitree RobotSkills，支持 R1-A7-D 等机型在复杂环境中自主完成任务。把技能接入 Codex、Claude Code 等编码智能体后，机器人即可完成绘画、下棋、整理桌面等任务；官方称无需额外采集数据或训练模型，首批已有 10 个技能、8 类任务。</p><ul><li><strong>现成技能库：</strong>机器人不用为每个新任务重训模型，技能写好后挂进框架，编码智能体负责编排与调用。</li><li><strong>接的是现成 Agent：</strong>Codex、Claude Code 这类开发者已经在用的工具成了入口，降低从写代码到驱动真机的切换成本。</li><li><strong>任务面：</strong>首批 10 个技能、8 类任务，覆盖绘画、下棋、整理桌面等；官方称后续持续更新。</li><li><strong>技能库的定位：</strong>把「会不会干」拆成一个个可复用单元，与大模型公司自建本体和数据基础设施的路线形成分工。</li></ul></div><footer class="src source-groups" aria-label="新闻来源"><span class="source-group"><span class="source-label">原文</span><a href="https://www.ithome.com/1/040/732.htm">IT之家原文</a> / <a href="https://www.starhot.space/zh/items/mcjf7qx6vzyyggte9dlnn66er">StarHOT 摘要</a></span></footer><div class="body story-details"><p>这条与上一条指向同一个拐点：具身能力的载体正在从「权重」转向「可编排的技能单元」，而编码智能体恰好是最顺手的编排器。</p></div><div class="why"><p><b>为什么值得关注：</b>对照 王兴兴说 GPT 时刻已近临界点：大模型公司从招人走向入股与自建硬件团队——那次是大模型公司从招人升级到入股与自建硬件，钱和数据往本体集中；这次宇树反过来把技能开源、接进通用编码智能体，走的是分工而非垂直整合。</p><p><b>为什么值得关注：</b>对照 把 AI Coding 搬进真机：地瓜提出「Agentic Making」，开源 Agent Moss 跑完写代码、驱动适配到真机验收——那次让智能体在真机上跑完写代码、适配、验收的闭环；这次把常用动作预置成库，智能体不必每次从零生成，等于给那套闭环加了缓存。</p></div><div class="caveat"><p><b>需要留意：</b>10 个技能、8 类任务与「无需训练模型」均为官方口径，未给第三方评测或失败率；「绘画、下棋」的完成质量与泛化条件未披露；接入编码智能体不等于开箱即用，真实环境标定仍可能因地制宜。</p></div><div class="act"><p><b>可以怎么用：</b>评估机器人方案时把「技能是否可复用、能否被现成 Agent 编排」当独立指标，别只看单机演示；自建技能库时记录每个技能的适用边界与失败案例；让编码智能体负责编排、把安全约束写死在技能接口里。</p></div></div>
+<div class="card embodied" id="n5" tabindex="-1"><div class="card-head"><div class="card-meta"><div class="num">5</div><span class="tag t-emb">具身智能 · 世界模型</span></div><h2>大晓开源开悟世界模型 3.2：20 万小时人手视频炼出具身「世界动作模型」，宇树 G1 少样本成功率从 46.4% 提到 75.0%</h2></div><div class="body"><p class="summary">12 月 12 日，上海徐汇的大晓机器人发布并开源开悟世界模型 3.2（Kairos 3.2），称其为行业内首个为物理智能体原生设计的世界动作基础模型，权重与技术资料已在 Hugging Face、GitHub 与 arXiv 开放。模型用 20 万小时第一视角人手操作视频、22.9 亿条多粒度指令树预训练，在宇树 G1 上把十项操作与全身任务的少样本平均成功率从 46.4% 提到 75.0%。</p><ul><li><strong>双脑分工：</strong>Kairos 3.2 在端侧实时闭环负责「动手」，把高层指令拆成具体动作；拿不准时主动请求负责规划的另一套「大脑」介入。</li><li><strong>数据规模：</strong>预训练从 5 万小时扩到 20 万小时时，G1 少样本成功率 46.4% 升至 75.0%（为 5 万小时版的 1.62 倍）；长程任务 46.7% 升至 63.3%，任务进展率 51.7% 升至 71.1%。</li><li><strong>泛化口径：</strong>换用未见过的衣物、瓶子、簸箕后，三项真机任务平均成功率 32.0% 升至 62.0%；再改变光照，从 26.67% 升至 60.0%。</li><li><strong>一条演示视频即可快速适配：</strong>未见任务「倒咖啡」从纯语言指令的 0% 升到 70%，「用香蕉把苹果扫进簸箕」从 10% 升到 42%；官方称同一套通用权重适配多种本体形态。</li></ul></div><footer class="src source-groups" aria-label="新闻来源"><span class="source-group"><span class="source-label">原文</span><a href="https://nw.eastday.com/zq/zw/20261212/1f8ff3f451df4b225139d7f20b2404ad.html">东方网原文</a> / <a href="https://arxiv.org/abs/2612.17172">同期 arXiv 对照</a></span></footer><div class="body story-details"><p>同一家公司三个月前还在讲加油站场景落地，如今把模型权重直接开源；开悟从「一套场景的方案」变成了「一套通用的动作模型」，这也是具身赛道从演示走向平台化的缩影。</p></div><div class="why"><p><b>为什么值得关注：</b>对照 大晓机器人进加油站便利店：75 厘米通道、2 米高货架，具身智能开始接「排班」而不是接演示——同主体，那次是 Kairos 3.1 在加油站便利店接「排班」，讲场景落地；这次 3.2 直接开源、给出五榜成绩，从落地案例走到基础模型开放。</p><p><b>为什么值得关注：</b>对照 不靠真机堆数据，地平线用 9.8 万小时人类视频造出具身基座 HWM-0，八项仿真基准领先——那次用 9.8 万小时人类第一视角视频造基座模型，这次用 20 万小时人手视频造世界动作模型；人类视频正成为具身预训练的共同燃料。</p><p><b>为什么值得关注：</b>对照 500 小时打平前代的 5000 小时：千寻智能开源 Spirit v1.8，把具身 Scaling 从"堆数据"改成"改曲线"——那次说 500 小时打平前代 5000 小时，改的是数据效率曲线；这次把规模直接推到 20 万小时，两条路线对「该堆数据还是改曲线」给出了不同答案。</p></div><div class="caveat"><p><b>需要留意：</b>模型自述为「首个原生世界动作基础模型」，属厂商定位，无独立第三方确认；成功率均为公司口径，未见完整评测协议与失败样本；「超越 GPT-6 Astra 与专用模型」的榜单细节未在报道中逐项披露；「一条演示视频即可适配」是特定任务上的结果。</p></div><div class="act"><p><b>可以怎么用：</b>看具身模型时把预训练数据规模与数据形态（人手第一视角、指令树）分开记，规模数字要配任务口径；端云协同方案要单独评估断网时的端侧闭环能力；对「通用权重适配多形态」的宣传，用自家本体做小样本复测再下结论。</p></div></div>
+  <div class="sec-title" id="mini" role="heading" aria-level="2" tabindex="-1">速览 · 4 条</div>
+  <div class="mini">
+    <div class="m code">
+      <h3>华为开源 9.9M 世界动作模型 Parvulus：1693 条演示做 40 项任务 90.88%，单次推理只要 7.79 毫秒</h3>
+      <p>华为加拿大研究团队开源 Parvulus（arXiv 2611.37870），参数仅 9.9M。训练时用三个辅助解码器同时学空间结构、物体运动与未来状态，推理时全部移除，只留感知与动作网络。完全从头训练、只用 LIBERO 的 1693 条演示，40 项任务平均成功率 90.88%，控制网络约 20MB、单次动作块推理低至 7.79 毫秒、决策频率 128.4Hz，媲美参数量大百倍的模型。对照主榜③——那次换动作表示跨 sim2real，这次用结构先验换参数效率。</p>
+      <div class="src"><a href="https://www.163.com/dy/article/LDUDBDFJ0556KHRQ.html">来源</a></div>
+    </div>
+    <div class="m emb">
+      <h3>破晓智能 TouchWAM 登顶触觉操作四大榜单：8048 小时跨本体数据，HandsOn 提升 13.9%</h3>
+      <p>破晓智能与哈工大（深圳）杨朔团队发布全栈开源触觉灵巧操作模型 TouchWAM，用 8048 小时跨本体统一数据预训练，在 HandsOn、Bench2Dex、UniVTAC、DexJoCo 四榜均列第一，分别提升 13.9%、3.9%、2.7%、15.1%。蛋糕裱花、数据线插入等任务上表现细腻。对照 11-11 蚂蚁灵波 LingBot-Touch——那次跨传感器统一手感，这次跨本体登四榜。</p>
+      <div class="src"><a href="https://mp.weixin.qq.com/s?__biz=MzI0Mjc2NzYzNw==&amp;mid=2247504126&amp;idx=1&amp;sn=db1b1a948e4295c21cdb9c91f4c690fc">来源</a></div>
+    </div>
+    <div class="m code">
+      <h3>AWS 把 Claude Managed Agents 搬上 Bedrock 预览：智能体循环与会话状态由 AWS 托管，工具仍在用户自己的环境执行</h3>
+      <p>AWS 宣布 Amazon Bedrock 版 Claude Managed Agents 进入预览：由 AWS 运行智能体循环、调用 Claude 模型并保存会话状态，而工具在用户自己的环境中执行。对照 12-02 AWS Kiro——那次推自研编码智能体产品，这次把 Claude 的智能体循环做成托管服务；与历史上 Codex、Claude Managed Agents 的概念相比，差别在于会话状态与执行环境的分离写进了云平台。</p>
+      <div class="src"><a href="https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/">来源</a></div>
+    </div>
+    <div class="m code">
+      <h3>Claude Code 连发 2.1.345 与 2.1.346：可恢复失败的工作流，钩子拿到模型信息，自动模式收紧</h3>
+      <p>Claude Code 2.1.345 增加在 /workflows 中按 p 恢复失败或中止的工作流、给钩子带上模型与上下文大小、新增后量子与弱加密告警；2.1.346 为 macOS 增加 sandbox.allowNewRepositories，并给 OpenTelemetry span 补上 error.type、请求设置与工具名。同时收紧自动模式：不再接受来自 skill、命令与 agent 钩子的审批，也不再自动放行沙箱里的 Bash。同期 Codex CLI 更新到 0.177。对照 12-05 Claude Code 按需检索——那次改上下文加载，这次改执行与审批口径。</p>
+      <div class="src"><a href="https://newruntime.com/tools/claude-code">来源</a></div>
+    </div>
+  </div>
+  <div class="sec-title" id="thread" role="heading" aria-level="2" tabindex="-1">历史对照 · 本期与往期的承接</div>
+  <table>
+    <tr><th>本期条目</th><th>往期原文</th><th>关系</th></tr>
+    <tr>
+      <td>主榜① 长跑模式</td>
+      <td>OpenAI 用 100 项冷冻电镜任务考模型：Astra 断网自写代码，部分简单结构追平专家</td>
+      <td>那次考断网写完整科研流程，这次给可连跑超过一天的持久模式，时间尺度从小时级推到天级</td>
+    </tr>
+    <tr>
+      <td>主榜① 成本曲线</td>
+      <td>2.74 万亿参数的国产新旗舰押注长程编程：MiniMax M4 把 KV 缓存压到前代四分之一</td>
+      <td>那次压 KV 缓存，这次把单任务成本压到对手十分之一，都说长程智能体拼的是成本</td>
+    </tr>
+    <tr>
+      <td>主榜② 挖洞流水线</td>
+      <td>GPT-6 Cyber：948 个可用漏洞背后的专用化账，以及那 20 次靠另一个 zero-day 的「成功」</td>
+      <td>那次拆专用化挖洞的账，这次把同一能力做成 Mozilla 的可交付补丁流水线</td>
+    </tr>
+    <tr>
+      <td>主榜② 复核瓶颈</td>
+      <td>七个月 37,966 条候选漏洞，公开台账里只有 217 条标记修复：VulnCheck 复核 Anthropic 玻璃翼计划，重复项是修复数的 7.5 倍，而审核瓶颈被移到了开源维护者身上</td>
+      <td>那次说审核瓶颈被推给开源维护者，这次用第二个智能体复核把瓶颈前移</td>
+    </tr>
+    <tr>
+      <td>主榜② Firefox</td>
+      <td>补丁已公开、用户还没更新 —— 这段时间差现在是模型能力问题：Epoch AI 实测 GLM 5.3 自主攻破六周内全部六个 Firefox 版本，环境就绪后每多攻一个版本边际成本约 1000 美元</td>
+      <td>同为 Firefox，那次测补丁公开到被攻破的时间差，这次测限期内的发现产能</td>
+    </tr>
+    <tr>
+      <td>主榜③ 代码即动作</td>
+      <td>不攒示教数据，让 coding agent 在物理世界自己写代码：哈佛 RAGS 把动作空间压成工具调用，困难任务做到约 78%</td>
+      <td>那次把动作压成工具调用，这次直接输出代码本身且不用真机数据</td>
+    </tr>
+    <tr>
+      <td>主榜③ 零人类数据</td>
+      <td>不靠真机堆数据，地平线用 9.8 万小时人类视频造出具身基座 HWM-0，八项仿真基准领先</td>
+      <td>那次靠人类视频堆基座，这次一帧人类演示都不用，动作表示胜过数据量</td>
+    </tr>
+    <tr>
+      <td>主榜④ 技能开源</td>
+      <td>王兴兴说 GPT 时刻已近临界点：大模型公司从招人走向入股与自建硬件团队</td>
+      <td>那次大模型公司往本体和数据集中，这次宇树把技能开源接进通用编码智能体</td>
+    </tr>
+    <tr>
+      <td>主榜④ 技能复用</td>
+      <td>把 AI Coding 搬进真机：地瓜提出「Agentic Making」，开源 Agent Moss 跑完写代码、驱动适配到真机验收</td>
+      <td>那次让智能体跑完真机闭环，这次把动作预置成库，等于给闭环加缓存</td>
+    </tr>
+    <tr>
+      <td>主榜⑤ 开悟 3.2</td>
+      <td>大晓机器人进加油站便利店：75 厘米通道、2 米高货架，具身智能开始接「排班」而不是接演示</td>
+      <td>同主体，那次 3.1 讲场景排班落地，这次 3.2 开源世界动作模型与五榜成绩</td>
+    </tr>
+    <tr>
+      <td>主榜⑤ 数据路线</td>
+      <td>不靠真机堆数据，地平线用 9.8 万小时人类视频造出具身基座 HWM-0，八项仿真基准领先</td>
+      <td>那次 9.8 万小时人类视频造基座，这次 20 万小时人手视频造世界动作模型</td>
+    </tr>
+    <tr>
+      <td>速览① 小模型</td>
+      <td>500 小时打平前代的 5000 小时：千寻智能开源 Spirit v1.8，把具身 Scaling 从"堆数据"改成"改曲线"</td>
+      <td>那次改数据效率曲线，这次把参数压到 9.9M，都在反堆参数路线</td>
+    </tr>
+    <tr>
+      <td>速览② 触觉</td>
+      <td>蚂蚁灵波开源 LingBot-Touch：4983 小时真实触觉数据训出一套跨传感器的「手感」，四种动作模型接入后平均成功率提高 14 到 26 个百分点 —— 增益的对照是「没有触觉」，不是「直接喂原始信号」</td>
+      <td>那次跨传感器统一手感，这次跨本体数据集登四个榜单第一</td>
+    </tr>
+    <tr>
+      <td>速览③ 托管循环</td>
+      <td>AWS 把编码、安全、运维三类智能体推上产品菜单：Kiro 演示从 issue 到 PR 只花四分钟</td>
+      <td>那次推自研 Kiro，这次把 Claude 的智能体循环与会话状态托管到 Bedrock</td>
+    </tr>
+  </table>
+  <p style="font-size:13px;color:#6b7683;margin-top:14px">承 12-11「验证与验账」——那次问凭什么信，本期问怎么把能力封装成随取随用的东西：软件侧把长跑、复核、技能都做成可调用的单元，具身侧把动作写成代码、把技能做成库、把世界模型开源成底座。能力之外，能不能被编排、能不能反复用，正在成为新的分水岭。</p>
+  <div class="foot">
+    <div>AI 日报 · 2026-12-12 · 北京时间 19:05</div>
+  </div>
+<nav class="post-nav" aria-label="相邻期数"><a class="post-nav-item" rel="prev" href="/ai-daily/2026-12-11.html"><span class="post-nav-label">上一期</span><span class="post-nav-title">← 2026-12-11</span></a><a class="post-nav-item post-nav-next" rel="next" href="/ai-daily/2026-12-13.html"><span class="post-nav-label">下一期</span><span class="post-nav-title">2026-12-13 →</span></a></nav></main></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    </script></body></html><script type="module">function e(){let e=location.hash||`#main`,t=/^#n\d+$/.test(e);for(let n of document.querySelectorAll(`.daily-toc a`)){let r=n.getAttribute(`href`);r===e||t&&r===`#main`?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}var t=document.querySelector(`.daily-layout`),n=document.querySelector(`.topbar`),r=document.querySelector(`.daily-sections`);if(t&&n&&r){let e=()=>{t.style.setProperty(`--daily-header`,`${n.offsetHeight}px`),t.style.setProperty(`--daily-sticky-nav`,`${r.offsetHeight}px`)};e();let i=new ResizeObserver(e);i.observe(n),i.observe(r)}e(),window.addEventListener(`hashchange`,e);</script>
