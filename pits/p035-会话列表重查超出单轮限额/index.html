@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>P035 · 会话列表每类限取 50 条，怎么一轮取回了 100 条和 87 条？ · walker</title><meta name="description" content="12 月 14 日，一次例行抽查要从前一天的会话里找出反复出现、值得做成 Skill 的操作。为控制读取量，活跃会话和归档会话分开算，每类每轮最多取 50 条。"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="walker" href="/rss.xml"><link rel="canonical" href="https://blog.walkerhua.com/pits/p035-%E4%BC%9A%E8%AF%9D%E5%88%97%E8%A1%A8%E9%87%8D%E6%9F%A5%E8%B6%85%E5%87%BA%E5%8D%95%E8%BD%AE%E9%99%90%E9%A2%9D/"><meta property="og:type" content="article"><meta property="og:site_name" content="walker"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="P035 · 会话列表每类限取 50 条，怎么一轮取回了 100 条和 87 条？ · walker"><meta property="og:description" content="12 月 14 日，一次例行抽查要从前一天的会话里找出反复出现、值得做成 Skill 的操作。为控制读取量，活跃会话和归档会话分开算，每类每轮最多取 50 条。"><meta property="og:url" content="https://blog.walkerhua.com/pits/p035-%E4%BC%9A%E8%AF%9D%E5%88%97%E8%A1%A8%E9%87%8D%E6%9F%A5%E8%B6%85%E5%87%BA%E5%8D%95%E8%BD%AE%E9%99%90%E9%A2%9D/"><meta property="og:image" content="https://blog.walkerhua.com/og/p035-%E4%BC%9A%E8%AF%9D%E5%88%97%E8%A1%A8%E9%87%8D%E6%9F%A5%E8%B6%85%E5%87%BA%E5%8D%95%E8%BD%AE%E9%99%90%E9%A2%9D.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="P035 · 会话列表每类限取 50 条，怎么一轮取回了 100 条和 87 条？ · walker"><meta name="twitter:description" content="12 月 14 日，一次例行抽查要从前一天的会话里找出反复出现、值得做成 Skill 的操作。为控制读取量，活跃会话和归档会话分开算，每类每轮最多取 50 条。"><meta name="twitter:image" content="https://blog.walkerhua.com/og/p035-%E4%BC%9A%E8%AF%9D%E5%88%97%E8%A1%A8%E9%87%8D%E6%9F%A5%E8%B6%85%E5%87%BA%E5%8D%95%E8%BD%AE%E9%99%90%E9%A2%9D.png"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero"><div class="hero-inner"><a class="badge" href="/pits/">← 踩坑经验</a><h1>P035 · 会话列表每类限取 50 条，怎么一轮取回了 100 条和 87 条？</h1><p>12 月 14 日，一次例行抽查要从前一天的会话里找出反复出现、值得做成 Skill 的操作。为控制读取量，活跃会话和归档会话分开算，每类每轮最多取 50 条。</p><div class="hero-meta"><span>踩坑于 2026-12-15</span><span>约 3 分钟</span><a class="tag" href="/tags/工具链/">工具链</a><a class="tag" href="/tags/Skill 管理/">Skill 管理</a></div></div></section><div class="layout-wrap"><aside class="toc"><div class="toc-title">目录</div><a class="toc-l2" href="#现象">现象</a><a class="toc-l2" href="#根因">根因</a><a class="toc-l2" href="#解法">解法</a><a class="toc-l2" href="#验证">验证</a><a class="toc-l2" href="#预防规则">预防规则</a></aside><article class="card prose"><table>
+<thead>
+<tr>
+<th>元信息</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日期</td>
+<td>2026-12-15</td>
+</tr>
+<tr>
+<td>领域</td>
+<td>工具链 / Skill 管理</td>
+</tr>
+<tr>
+<td>严重度</td>
+<td>中（重复读取，容易高估审查范围）</td>
+</tr>
+<tr>
+<td>关键词</td>
+<td>分页游标、增量查询、重复请求、单轮限额、抽样覆盖</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>有效</td>
+</tr>
+</tbody>
+</table>
+<h2 id="现象">现象</h2>
+<p>12 月 14 日，一次例行抽查要从前一天的会话里找出反复出现、值得做成 Skill 的操作。为控制读取量，活跃会话和归档会话分开算，每类每轮最多取 50 条。</p>
+<p>最后两次请求恰好各返回 50 条。只看这两页，一切正常。把同一轮的请求往前翻，还有两次。</p>
+<table>
+<thead>
+<tr>
+<th>会话列表</th>
+<th style="text-align: right">沿用历史游标</th>
+<th style="text-align: right">从首页重查</th>
+<th style="text-align: right">本轮累计返回</th>
+<th style="text-align: right">超出限额</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>活跃</td>
+<td style="text-align: right">50</td>
+<td style="text-align: right">50</td>
+<td style="text-align: right">100</td>
+<td style="text-align: right">50</td>
+</tr>
+<tr>
+<td>归档</td>
+<td style="text-align: right">37</td>
+<td style="text-align: right">50</td>
+<td style="text-align: right">87</td>
+<td style="text-align: right">37</td>
+</tr>
+</tbody>
+</table>
+<p>两批结果有重叠。表里数的是接口返回的条目，不能据此说查了 187 个不同的会话。</p>
+<h2 id="根因">根因</h2>
+<p><strong>抽查时把历史分页游标当成了增量查询的起点。没找到目标日期的记录，又从首页查了一遍，重查前没扣掉已经读过的条数。</strong></p>
+<p>历史分页游标记着“上次翻到哪儿了”。拿它续读，会接着往历史列表里翻。可这次要找的是“昨天有哪些会话更新过”。假如一条旧会话昨天又有了动静，按最近更新时间倒序排列，它就可能跑到首页。沿着旧游标往后翻，恰好会错过它。</p>
+<p>归档列表最能说明问题。第一次取回 37 条，还剩 13 条额度。哪怕第一批一条都没选中，第二次再取 50 条，这一轮仍然读了 87 条。事后去重能省下重复打开会话的工夫，省不掉已经发生的列表请求。</p>
+<h2 id="解法">解法</h2>
+<p>发现超限后，这轮抽查就停止了翻页，审查结果标为“覆盖不完整”。运行清单随后补了一条限制，<strong>每类列表每轮最多请求一次，每次最多取 50 条</strong>。</p>
+<p>要抽查昨天的活动，可以先确认列表按更新时间倒序排列，再从首页取样，按任务所在时区筛选。要接着查历史，才用上次的分页游标。选定一种读法，即使没命中，也不换个入口再取一整页。</p>
+<p>复查时，我把每类列表历次返回的条数依次传给下面的 Python 函数。它只核对数字，返回的两个值分别表示请求次数和累计条数是否合规。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> check</span><span style="color:#E1E4E8">(sizes):</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#79B8FF"> len</span><span style="color:#E1E4E8">(sizes) </span><span style="color:#F97583">&lt;=</span><span style="color:#79B8FF"> 1</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">sum</span><span style="color:#E1E4E8">(sizes) </span><span style="color:#F97583">&lt;=</span><span style="color:#79B8FF"> 50</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> check([</span><span style="color:#79B8FF">50</span><span style="color:#E1E4E8">]) </span><span style="color:#F97583">==</span><span style="color:#E1E4E8"> (</span><span style="color:#79B8FF">True</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">True</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> check([</span><span style="color:#79B8FF">37</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">13</span><span style="color:#E1E4E8">]) </span><span style="color:#F97583">==</span><span style="color:#E1E4E8"> (</span><span style="color:#79B8FF">False</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">True</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> check([</span><span style="color:#79B8FF">50</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">50</span><span style="color:#E1E4E8">]) </span><span style="color:#F97583">==</span><span style="color:#E1E4E8"> (</span><span style="color:#79B8FF">False</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">False</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> check([</span><span style="color:#79B8FF">37</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">50</span><span style="color:#E1E4E8">]) </span><span style="color:#F97583">==</span><span style="color:#E1E4E8"> (</span><span style="color:#79B8FF">False</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">False</span><span style="color:#E1E4E8">)</span></span></code></pre>
+<p><code>37 + 13</code> 是专门补的边界样例。允许续页、只限制总条数的任务可以这样读。按修订后的清单，第一次取回 37 条就该停，余下 13 条不用凑满。</p>
+<h2 id="验证">验证</h2>
+<p>用当天的运行记录复算，四次返回单独看都没有超过 50 条。按类别累加，两类都超限。试着只把两类的最后一页交给检查函数，得到的都是 <code>(True, True)</code>，恰好漏掉了这次问题。</p>
+<p>两类合起来多取了 87 条（50 + 37），前一天的会话就查全了吗？</p>
+<p>看第二批列表，更新时间落在 12 月 13 日的活跃会话有 7 个，归档会话有 0 个。打开这 7 个会话，3 个读了 1 页，4 个读了 2 页，合计 11 页、32 个对话回合。读到这里，仍有 3 个会话的 <code>hasMore</code> 为真，后面还有内容。</p>
+<p>这 32 个回合里，能确认由用户在目标日发出的任务消息是 0 条。会话当天有更新，未必是用户发了新任务。反过来，读到的部分没找到任务，也不能推断一整天都没有。</p>
+<p>这次复核用的是 12 月 14 日的运行明细和周复盘。离线检查能识别当时的超限，要验证新规则是否落实，还得核对后续运行的逐次请求记录。</p>
+<h2 id="预防规则">预防规则</h2>
+<p>每次取下一页前，先核对<strong>这一类已经请求了几次、累计取回多少条</strong>。到写报告时，再单列筛中了多少个会话、实际读了多少页、哪里还有下一页。下次再看到“0 条”，先看它旁边写的是“列表返回 0 条”，还是“在已读的 32 个回合里命中 0 条”。</p>
+<!-- 文档walker 定时稿 2026-12-15 -->
+<nav class="post-nav"><a class="post-nav-item" href="/pits/p034-orca自动归档no_reply误判防护/"><span class="post-nav-label">上一篇</span><span class="post-nav-title">P034 · Orca 会话显示 NO_REPLY，为什么还要保留？</span></a></nav></article></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    </script></body></html><script>
+  // 代码块复制
+  (function () {
+    document.querySelectorAll('.prose pre').forEach(function (pre) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = '复制';
+      btn.addEventListener('click', function () {
+        var code = pre.querySelector('code');
+        var text = (code || pre).textContent || '';
+        navigator.clipboard
+          .writeText(text)
+          .then(function () {
+            btn.textContent = '已复制';
+          })
+          .catch(function () {
+            btn.textContent = '复制失败';
+          })
+          .finally(function () {
+            setTimeout(function () {
+              btn.textContent = '复制';
+            }, 1500);
+          });
+      });
+      pre.appendChild(btn);
+    });
+  })();
+
+  // 目录滚动高亮
+  (function () {
+    var links = document.querySelectorAll('.toc a');
+    if (!links.length) return;
+    var map = new Map();
+    links.forEach(function (a) {
+      var id = decodeURIComponent(a.hash.slice(1));
+      var el = document.getElementById(id);
+      if (el) map.set(el, a);
+    });
+    if (!map.size) return;
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            links.forEach(function (a) {
+              a.classList.remove('is-active');
+            });
+            var active = map.get(entry.target);
+            if (active) active.classList.add('is-active');
+          }
+        });
+      },
+      { rootMargin: '-80px 0px -70% 0px' }
+    );
+    map.forEach(function (_a, el) {
+      observer.observe(el);
+    });
+  })();
+</script>
