@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>P037 · Windows 已装好 Apple Devices，为什么 Pinky 还说缺驱动？ · walker</title><meta name="description" content="用 winget 安装 Apple Devices，终端显示 Successfully installed。紧接着跑 Pinky.exe devices，屏幕上还是那句 iPhones need Apple's iPho"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="walker" href="/rss.xml"><link rel="canonical" href="https://blog.walkerhua.com/pits/p037-%E8%A3%85%E5%A5%BDappledevices%E5%90%8Epinky%E4%BB%8D%E6%8F%90%E7%A4%BA%E7%BC%BA%E9%A9%B1%E5%8A%A8/"><meta property="og:type" content="article"><meta property="og:site_name" content="walker"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="P037 · Windows 已装好 Apple Devices，为什么 Pinky 还说缺驱动？ · walker"><meta property="og:description" content="用 winget 安装 Apple Devices，终端显示 Successfully installed。紧接着跑 Pinky.exe devices，屏幕上还是那句 iPhones need Apple's iPho"><meta property="og:url" content="https://blog.walkerhua.com/pits/p037-%E8%A3%85%E5%A5%BDappledevices%E5%90%8Epinky%E4%BB%8D%E6%8F%90%E7%A4%BA%E7%BC%BA%E9%A9%B1%E5%8A%A8/"><meta property="og:image" content="https://blog.walkerhua.com/og/p037-%E8%A3%85%E5%A5%BDappledevices%E5%90%8Epinky%E4%BB%8D%E6%8F%90%E7%A4%BA%E7%BC%BA%E9%A9%B1%E5%8A%A8.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="P037 · Windows 已装好 Apple Devices，为什么 Pinky 还说缺驱动？ · walker"><meta name="twitter:description" content="用 winget 安装 Apple Devices，终端显示 Successfully installed。紧接着跑 Pinky.exe devices，屏幕上还是那句 iPhones need Apple's iPho"><meta name="twitter:image" content="https://blog.walkerhua.com/og/p037-%E8%A3%85%E5%A5%BDappledevices%E5%90%8Epinky%E4%BB%8D%E6%8F%90%E7%A4%BA%E7%BC%BA%E9%A9%B1%E5%8A%A8.png"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero"><div class="hero-inner"><a class="badge" href="/pits/">← 踩坑经验</a><h1>P037 · Windows 已装好 Apple Devices，为什么 Pinky 还说缺驱动？</h1><p>用 winget 安装 Apple Devices，终端显示 Successfully installed。紧接着跑 Pinky.exe devices，屏幕上还是那句 iPhones need Apple&#39;s iPho</p><div class="hero-meta"><span>踩坑于 2026-12-23</span><span>约 3 分钟</span><a class="tag" href="/tags/工具链/">工具链</a><a class="tag" href="/tags/Skill 管理/">Skill 管理</a></div></div></section><div class="layout-wrap"><aside class="toc"><div class="toc-title">目录</div><a class="toc-l2" href="#现象">现象</a><a class="toc-l2" href="#根因">根因</a><a class="toc-l2" href="#解法">解法</a><a class="toc-l2" href="#验证">验证</a><a class="toc-l2" href="#预防规则">预防规则</a></aside><article class="card prose"><table>
+<thead>
+<tr>
+<th>元信息</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日期</td>
+<td>2026-12-23</td>
+</tr>
+<tr>
+<td>领域</td>
+<td>工具链 / Skill 管理</td>
+</tr>
+<tr>
+<td>严重度</td>
+<td>中（容易反复重装驱动，耽误设备排查）</td>
+</tr>
+<tr>
+<td>关键词</td>
+<td>Pinky、Windows、Apple Devices、iPhone、usbmuxd、27015、No phones</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>有效</td>
+</tr>
+</tbody>
+</table>
+<h2 id="现象">现象</h2>
+<p>用 <code>winget</code> 安装 Apple Devices，终端显示 <code>Successfully installed</code>。紧接着跑 <code>Pinky.exe devices</code>，屏幕上还是那句 <code>iPhones need Apple's iPhone driver</code>。后来打开了一次 Apple Devices，Pinky 的回答变成了 <code>No phones</code>。</p>
+<p>前后都没看到手机名。提示从“缺驱动”变成了“没手机”，究竟哪一步通过了？</p>
+<h2 id="根因">根因</h2>
+<p><strong>Apple Devices 已装好，负责设备通信的后台进程却还没开始监听。</strong> Pinky 连不上它，给出的提示和安装前一样。</p>
+<p>2026 年 11 月 11 日的排查用的是 Windows 11 x64、Pinky <code>2026.1111.13</code>，从 Microsoft Store 安装的 Apple Devices 版本为 <code>1.1792.39682.0</code>。</p>
+<p>当时的排查记录里有一段 Pinky 的源码摘录。<code>internal/driver/ios/host.go</code> 中的 <code>CheckHost()</code> 调用 <code>goios.ListDevices()</code>，向本机的 usbmuxd 接口查询设备。这个接口负责电脑与经 USB 接入的苹果设备之间的通信。Windows 分支连不上它时，就会建议安装 Apple Devices。触发这条提示的条件是设备查询失败，程序并未核对安装清单。</p>
+<p>结合当天的记录，安装后第一次查询连“接了几台”都没问出来，打开应用后才得到了空列表。</p>
+<h2 id="解法">解法</h2>
+<p>打开 <strong>Windows PowerShell</strong>，进入 <code>Pinky.exe</code> 所在目录。先查当前用户的安装记录，再看哪个进程正在监听本机的 27015 端口。下面是根据当时的检查步骤整理的命令示例。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#79B8FF">Get-AppxPackage</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">Name </span><span style="color:#9ECBFF">'AppleInc.AppleDevices'</span><span style="color:#F97583"> |</span></span>
+<span class="line"><span style="color:#79B8FF">    Select-Object</span><span style="color:#E1E4E8"> Name</span><span style="color:#F97583">,</span><span style="color:#E1E4E8"> Version</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF">Get-NetTCPConnection</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">State Listen </span><span style="color:#F97583">|</span></span>
+<span class="line"><span style="color:#79B8FF">    Where-Object</span><span style="color:#E1E4E8"> { </span><span style="color:#79B8FF">$_</span><span style="color:#E1E4E8">.LocalPort </span><span style="color:#F97583">-eq</span><span style="color:#79B8FF"> 27015</span><span style="color:#E1E4E8"> } </span><span style="color:#F97583">|</span></span>
+<span class="line"><span style="color:#79B8FF">    ForEach-Object</span><span style="color:#E1E4E8"> { </span><span style="color:#79B8FF">Get-Process</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">Id </span><span style="color:#79B8FF">$_</span><span style="color:#E1E4E8">.OwningProcess } </span><span style="color:#F97583">|</span></span>
+<span class="line"><span style="color:#79B8FF">    Select-Object</span><span style="color:#E1E4E8"> Id</span><span style="color:#F97583">,</span><span style="color:#E1E4E8"> ProcessName</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">.\</span><span style="color:#79B8FF">Pinky.exe</span><span style="color:#E1E4E8"> devices</span></span></code></pre>
+<p>第一段用 <a href="https://learn.microsoft.com/en-us/powershell/module/appx/get-appxpackage?view=windows-11">Get-AppxPackage</a> 查当前用户的应用包。第二段从 <a href="https://learn.microsoft.com/zh-cn/powershell/module/nettcpip/get-nettcpconnection?view=windowsserver2025-ps">TCP 监听记录</a> 取出进程号，再用 <a href="https://learn.microsoft.com/zh-cn/powershell/module/microsoft.powershell.management/get-process?view=powershell-7.5">Get-Process</a> 查名字。</p>
+<ul>
+<li>查不到包时，先核对当前 Windows 用户和安装渠道。这条命令只查指定的商店应用包。</li>
+<li>查到了版本，监听查询正常结束却没有输出，就从开始菜单打开一次“Apple 设备”，等窗口出现后再跑后两段。</li>
+<li>如果查到的是其他进程，先核实端口归属。若命令报错，保留错误信息，不能把查询失败记成“没有监听”。</li>
+</ul>
+<h2 id="验证">验证</h2>
+<p>同一台电脑上做了三次检查。安装完成时，端口状态和 Pinky 提示都没变。打开应用后，两项才一起变化。</p>
+<table>
+<thead>
+<tr>
+<th>检查时点</th>
+<th>本机 27015 端口</th>
+<th>Pinky 的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>安装前</td>
+<td>无监听</td>
+<td>提示需要 iPhone 驱动</td>
+</tr>
+<tr>
+<td>安装完成，尚未打开应用</td>
+<td>无监听</td>
+<td>同一句提示</td>
+</tr>
+<tr>
+<td>打开一次 Apple Devices 后</td>
+<td>监听进程为 <code>AppleMobileDeviceProcess.exe</code></td>
+<td>驱动提示消失，显示 <code>No phones</code></td>
+</tr>
+</tbody>
+</table>
+<p>用上面的命令复查时，<code>ProcessName</code> 列里的名字是 <code>AppleMobileDeviceProcess</code>，不带 <code>.exe</code> 后缀。</p>
+<p><strong>当天复测时还没插上 iPhone</strong>，空列表正好符合现场情况。排查到这里，电脑端已能回应查询，真机识别、配对和操控仍待验证。</p>
+<h2 id="预防规则">预防规则</h2>
+<p>再碰到这句提示，把<strong>应用版本、监听进程名和设备列表</strong>一起记下来。应用已经装好、监听却还没出现时，先启动应用并复查，就能少走一遍卸载重装的弯路。</p>
+<p>如果已经插了手机却仍显示 <code>No phones</code>，先看“Apple 设备”的边栏。边栏里也没有，就按 <a href="https://support.apple.com/zh-cn/108643">Apple 的识别故障说明</a> 检查数据线是否支持传输，以及手机上是否出现了信任提示。边栏里已经有这台手机，而 Pinky 里还没有，就把两边的结果和版本号一起记下来，继续查 Pinky 的设备识别。这部分是后续排查建议。本次整理沿用 11 月 11 日的实测记录，未在 Windows 上重新执行。</p>
+<!-- 文档walker 定时稿 2026-12-23 -->
+<nav class="post-nav"><a class="post-nav-item" href="/pits/p036-ccusage月报用量相同却漏算费用/"><span class="post-nav-label">上一篇</span><span class="post-nav-title">P036 · ccusage 两份月报的 Token 一样，为什么估算费用差了 3.65%？</span></a></nav></article></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    </script></body></html><script>
+  // 代码块复制
+  (function () {
+    document.querySelectorAll('.prose pre').forEach(function (pre) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = '复制';
+      btn.addEventListener('click', function () {
+        var code = pre.querySelector('code');
+        var text = (code || pre).textContent || '';
+        navigator.clipboard
+          .writeText(text)
+          .then(function () {
+            btn.textContent = '已复制';
+          })
+          .catch(function () {
+            btn.textContent = '复制失败';
+          })
+          .finally(function () {
+            setTimeout(function () {
+              btn.textContent = '复制';
+            }, 1500);
+          });
+      });
+      pre.appendChild(btn);
+    });
+  })();
+
+  // 目录滚动高亮
+  (function () {
+    var links = document.querySelectorAll('.toc a');
+    if (!links.length) return;
+    var map = new Map();
+    links.forEach(function (a) {
+      var id = decodeURIComponent(a.hash.slice(1));
+      var el = document.getElementById(id);
+      if (el) map.set(el, a);
+    });
+    if (!map.size) return;
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            links.forEach(function (a) {
+              a.classList.remove('is-active');
+            });
+            var active = map.get(entry.target);
+            if (active) active.classList.add('is-active');
+          }
+        });
+      },
+      { rootMargin: '-80px 0px -70% 0px' }
+    );
+    map.forEach(function (_a, el) {
+      observer.observe(el);
+    });
+  })();
+</script>

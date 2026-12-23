@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>P036 · ccusage 两份月报的 Token 一样，为什么估算费用差了 3.65%？ · walker</title><meta name="description" content="2026 年 10 月 8 日，核对 9 月的 Codex 月报时，AI 助手用 npx ccusage codex monthly 算出的费用，比另一个终端截图里的低。两个终端跑的是同一条命令，助手少读了几天日志吗？"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="walker" href="/rss.xml"><link rel="canonical" href="https://blog.walkerhua.com/pits/p036-ccusage%E6%9C%88%E6%8A%A5%E7%94%A8%E9%87%8F%E7%9B%B8%E5%90%8C%E5%8D%B4%E6%BC%8F%E7%AE%97%E8%B4%B9%E7%94%A8/"><meta property="og:type" content="article"><meta property="og:site_name" content="walker"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="P036 · ccusage 两份月报的 Token 一样，为什么估算费用差了 3.65%？ · walker"><meta property="og:description" content="2026 年 10 月 8 日，核对 9 月的 Codex 月报时，AI 助手用 npx ccusage codex monthly 算出的费用，比另一个终端截图里的低。两个终端跑的是同一条命令，助手少读了几天日志吗？"><meta property="og:url" content="https://blog.walkerhua.com/pits/p036-ccusage%E6%9C%88%E6%8A%A5%E7%94%A8%E9%87%8F%E7%9B%B8%E5%90%8C%E5%8D%B4%E6%BC%8F%E7%AE%97%E8%B4%B9%E7%94%A8/"><meta property="og:image" content="https://blog.walkerhua.com/og/p036-ccusage%E6%9C%88%E6%8A%A5%E7%94%A8%E9%87%8F%E7%9B%B8%E5%90%8C%E5%8D%B4%E6%BC%8F%E7%AE%97%E8%B4%B9%E7%94%A8.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="P036 · ccusage 两份月报的 Token 一样，为什么估算费用差了 3.65%？ · walker"><meta name="twitter:description" content="2026 年 10 月 8 日，核对 9 月的 Codex 月报时，AI 助手用 npx ccusage codex monthly 算出的费用，比另一个终端截图里的低。两个终端跑的是同一条命令，助手少读了几天日志吗？"><meta name="twitter:image" content="https://blog.walkerhua.com/og/p036-ccusage%E6%9C%88%E6%8A%A5%E7%94%A8%E9%87%8F%E7%9B%B8%E5%90%8C%E5%8D%B4%E6%BC%8F%E7%AE%97%E8%B4%B9%E7%94%A8.png"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero"><div class="hero-inner"><a class="badge" href="/pits/">← 踩坑经验</a><h1>P036 · ccusage 两份月报的 Token 一样，为什么估算费用差了 3.65%？</h1><p>2026 年 10 月 8 日，核对 9 月的 Codex 月报时，AI 助手用 npx ccusage codex monthly 算出的费用，比另一个终端截图里的低。两个终端跑的是同一条命令，助手少读了几天日志吗？</p><div class="hero-meta"><span>踩坑于 2026-12-22</span><span>约 3 分钟</span><a class="tag" href="/tags/工具链/">工具链</a><a class="tag" href="/tags/Skill 管理/">Skill 管理</a></div></div></section><div class="layout-wrap"><aside class="toc"><div class="toc-title">目录</div><a class="toc-l2" href="#现象">现象</a><a class="toc-l2" href="#根因">根因</a><a class="toc-l2" href="#解法">解法</a><a class="toc-l2" href="#验证">验证</a><a class="toc-l2" href="#预防规则">预防规则</a></aside><article class="card prose"><table>
+<thead>
+<tr>
+<th>元信息</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日期</td>
+<td>2026-12-22</td>
+</tr>
+<tr>
+<td>领域</td>
+<td>工具链 / Skill 管理</td>
+</tr>
+<tr>
+<td>严重度</td>
+<td>中（月报漏算部分费用，容易误判用量变化）</td>
+</tr>
+<tr>
+<td>关键词</td>
+<td>ccusage、Codex、月报、missingPricing、unpricedModels、代理环境变量</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>有效</td>
+</tr>
+</tbody>
+</table>
+<h2 id="现象">现象</h2>
+<p>2026 年 10 月 8 日，核对 9 月的 Codex 月报时，AI 助手用 <code>npx ccusage codex monthly</code> 算出的费用，比另一个终端截图里的低。两个终端跑的是同一条命令，助手少读了几天日志吗？</p>
+<p>把两份结果逐列对齐，从 Input、Output、Reasoning 到 Cache Create、Cache Read、Total Tokens，六项一个 Token 都不差。再看金额较低那份报告的 JSON，发现一个模型带着 <code>"missingPricing": true</code> 标记。</p>
+<h2 id="根因">根因</h2>
+<p><strong>这个模型的用量进了统计，费用却没计入合计。</strong> 当时助手的终端继承了三项代理环境变量。只在生成月报的子进程里去掉这三项，那个模型就能查到价格了。</p>
+<p>排查时一度怀疑是版本差异。直接查 <code>ccusage --version</code>，得到的是全局安装的 18.0.10，连 <code>codex</code> 子命令都不支持。再看两边出报表的命令，开头都有 <code>npx</code>。沿着这个入口查，两边跑的都是 20.0.26。全局版本确实老，但它没参与这两次计算。</p>
+<p>为什么少算了一个模型，月报还能给出合计？<a href="https://ccusage.com/guide/json-output">ccusage 的 JSON 输出说明</a>解释了这一点。需要根据用量计算费用时，查不到单价的部分按零计入。表格模式会给出警告，JSON 则把缺价信息放进数据里。只摘最后一行金额，恰好会把这条线索丢掉。</p>
+<h2 id="解法">解法</h2>
+<p>先在两个终端里用出月报的命令查版本。如果版本一致，再选同一份日志、同一时区和同一个已结束的月份。下面用的是当时的日期和参数，复查自己的月报时换成对应的起止日。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">npx</span><span style="color:#9ECBFF"> ccusage</span><span style="color:#79B8FF"> -v</span></span>
+<span class="line"><span style="color:#B392F0">npx</span><span style="color:#9ECBFF"> ccusage</span><span style="color:#9ECBFF"> codex</span><span style="color:#9ECBFF"> monthly</span><span style="color:#79B8FF"> -s</span><span style="color:#79B8FF"> 20260901</span><span style="color:#79B8FF"> -u</span><span style="color:#79B8FF"> 20260930</span><span style="color:#79B8FF"> --json</span></span></code></pre>
+<p>如果两份报告的用量已经不同，先查日志范围和日期边界。用量相同时，看 <code>totals.unpricedModels</code> 有没有列出缺价的模型，再到对应月份的 <code>models</code> 里找 <code>missingPricing</code>。同一个模型在一边有价、另一边缺价，就有了能做对照的对象。</p>
+<p>这次在金额偏低的终端里做了一个对照。<strong>仅在允许直连的环境下</strong>，让这一次命令不继承三个大写代理变量，保留当前终端和系统的代理设置。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">env</span><span style="color:#79B8FF"> -u</span><span style="color:#9ECBFF"> HTTP_PROXY</span><span style="color:#79B8FF"> -u</span><span style="color:#9ECBFF"> HTTPS_PROXY</span><span style="color:#79B8FF"> -u</span><span style="color:#9ECBFF"> ALL_PROXY</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#9ECBFF">  npx</span><span style="color:#9ECBFF"> ccusage</span><span style="color:#9ECBFF"> codex</span><span style="color:#9ECBFF"> monthly</span><span style="color:#79B8FF"> -s</span><span style="color:#79B8FF"> 20260901</span><span style="color:#79B8FF"> -u</span><span style="color:#79B8FF"> 20260930</span><span style="color:#79B8FF"> --json</span></span></code></pre>
+<p>如果网络要求使用指定代理，跳过这步，保留代理设置，按缺价的模型名检查定价请求和加载警告。</p>
+<h2 id="验证">验证</h2>
+<p>10 月 8 日的两次对照都用 ccusage 20.0.26 读取同一份 9 月日志。以下按当时的排查记录复算，把第二次估算值记作 100，隐去实际金额。</p>
+<table>
+<thead>
+<tr>
+<th>助手终端的两次运行</th>
+<th>同一模型的定价状态</th>
+<th style="text-align: right">相对估算值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>继承原环境</td>
+<td>有缺价标记</td>
+<td style="text-align: right">96.35</td>
+</tr>
+<tr>
+<td>仅对子进程移除三个变量</td>
+<td>缺价标记消失</td>
+<td style="text-align: right">100.00</td>
+</tr>
+</tbody>
+</table>
+<p>六项用量没变。用两次估算值的差除以第二次估算值，第一份少算了约 3.65%。再把第二次的原始金额四舍五入到小数点后两位，恰好和另一个终端的截图一致。</p>
+<p>三项变量一起移除，只能确认这组环境差异影响了当时的定价加载。具体是哪一项、请求在哪一步出了问题，当时没有逐项验证。本次整理没有重跑当时的网络请求。</p>
+<h2 id="预防规则">预防规则</h2>
+<p>以后把月报里的金额抄进汇总表时，旁边多留一列“缺价模型”。只要还有模型缺价，就标明“部分估算”，先别拿这个月的合计去算节省比例。</p>
+<p>缺价列表为空时，还要看报表有没有计算费用。以 2026 年 12 月 22 日查阅的 <a href="https://ccusage.com/guide/codex/">Codex 报表说明</a>为例，<code>--mode display</code> 只看日志自带的费用，Codex 日志没有这项数据时会显示零。这种情况下，先核对计算模式。即使两份估算都对上了，实际扣费仍以账单为准。</p>
+<!-- 文档walker 定时稿 2026-12-22 -->
+<nav class="post-nav"><a class="post-nav-item" href="/pits/p035-会话列表重查超出单轮限额/"><span class="post-nav-label">上一篇</span><span class="post-nav-title">P035 · 会话列表每类限取 50 条，怎么一轮取回了 100 条和 87 条？</span></a><a class="post-nav-item post-nav-next" href="/pits/p037-装好appledevices后pinky仍提示缺驱动/"><span class="post-nav-label">下一篇</span><span class="post-nav-title">P037 · Windows 已装好 Apple Devices，为什么 Pinky 还说缺驱动？</span></a></nav></article></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    </script></body></html><script>
+  // 代码块复制
+  (function () {
+    document.querySelectorAll('.prose pre').forEach(function (pre) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = '复制';
+      btn.addEventListener('click', function () {
+        var code = pre.querySelector('code');
+        var text = (code || pre).textContent || '';
+        navigator.clipboard
+          .writeText(text)
+          .then(function () {
+            btn.textContent = '已复制';
+          })
+          .catch(function () {
+            btn.textContent = '复制失败';
+          })
+          .finally(function () {
+            setTimeout(function () {
+              btn.textContent = '复制';
+            }, 1500);
+          });
+      });
+      pre.appendChild(btn);
+    });
+  })();
+
+  // 目录滚动高亮
+  (function () {
+    var links = document.querySelectorAll('.toc a');
+    if (!links.length) return;
+    var map = new Map();
+    links.forEach(function (a) {
+      var id = decodeURIComponent(a.hash.slice(1));
+      var el = document.getElementById(id);
+      if (el) map.set(el, a);
+    });
+    if (!map.size) return;
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            links.forEach(function (a) {
+              a.classList.remove('is-active');
+            });
+            var active = map.get(entry.target);
+            if (active) active.classList.add('is-active');
+          }
+        });
+      },
+      { rootMargin: '-80px 0px -70% 0px' }
+    );
+    map.forEach(function (_a, el) {
+      observer.observe(el);
+    });
+  })();
+</script>
