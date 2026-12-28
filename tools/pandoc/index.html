@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pandoc：移动 Markdown 前，先把链接和图片列出来 · walker</title><meta name="description" content="用 Pandoc 和 jq 从 Markdown 正文提取链接和图片，连引用式写法也能识别。实测一篇草稿有 8 条相对链接会在移稿后失效，文件是否可达还要另查。"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="walker" href="/rss.xml"><link rel="canonical" href="https://blog.walkerhua.com/tools/pandoc/"><meta property="og:type" content="article"><meta property="og:site_name" content="walker"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="Pandoc：移动 Markdown 前，先把链接和图片列出来 · walker"><meta property="og:description" content="用 Pandoc 和 jq 从 Markdown 正文提取链接和图片，连引用式写法也能识别。实测一篇草稿有 8 条相对链接会在移稿后失效，文件是否可达还要另查。"><meta property="og:url" content="https://blog.walkerhua.com/tools/pandoc/"><meta property="og:image" content="https://blog.walkerhua.com/og/pandoc.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pandoc：移动 Markdown 前，先把链接和图片列出来 · walker"><meta name="twitter:description" content="用 Pandoc 和 jq 从 Markdown 正文提取链接和图片，连引用式写法也能识别。实测一篇草稿有 8 条相对链接会在移稿后失效，文件是否可达还要另查。"><meta name="twitter:image" content="https://blog.walkerhua.com/og/pandoc.png"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero"><div class="hero-inner"><a class="badge" href="/tools/">← 工具推荐</a><h1>Pandoc：移动 Markdown 前，先把链接和图片列出来</h1><p>一篇文章往上挪一层，原来能打开的 8 份记录就全找不到了。</p><div class="hero-meta"><span>第 19 期</span><span>发布于 2026-12-26</span><span>约 4 分钟</span><a class="tag" href="https://pandoc.org/" target="_blank" rel="noopener noreferrer">官网 / 仓库 ↗</a><a class="tag" href="/tags/Markdown/">Markdown</a><a class="tag" href="/tags/文档管理/">文档管理</a><a class="tag" href="/tags/命令行/">命令行</a></div></div></section><div class="layout-wrap"><aside class="toc"><div class="toc-title">目录</div><a class="toc-l2" href="#工具定位">工具定位</a><a class="toc-l2" href="#它解决什么痛点">它解决什么痛点</a><a class="toc-l2" href="#核心能力">核心能力</a><a class="toc-l3" href="#把清单放回真实目录">把清单放回真实目录</a><a class="toc-l2" href="#平台与安装授权">平台与安装／授权</a><a class="toc-l2" href="#边界与注意">边界与注意</a><a class="toc-l2" href="#适合谁">适合谁</a></aside><article class="card prose"><h2 id="工具定位">工具定位</h2>
+<p>今天要把一篇 Markdown 从“草稿”目录移到上一级，文件名不变，正文一个字也不改。我按原来的链接逐一核对，文中引用的 8 份排查记录都在。把起点换成新目录再查一遍，8 条链接全断了。</p>
+<p>这次我用 Pandoc 列出了文章里的引用。这个命令行工具常用来把 Markdown 转成 Word 或 HTML，转换时会先把文章解析成一棵结构树。它的<a href="https://pandoc.org/MANUAL.html">用户手册</a>里还有个很适合查稿的选项，能把这棵树直接输出成 JSON。这样就能按类型找出文中的链接和图片。</p>
+<h2 id="它解决什么痛点">它解决什么痛点</h2>
+<p>检查 Markdown 里的链接，直接搜 <code>](</code> 行不行？我写了一个小样本，把几种容易混淆的写法放在一起。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#E1E4E8">[</span><span style="color:#DBEDFF;text-decoration:underline">记录</span><span style="color:#E1E4E8">](&lt;</span><span style="color:#E1E4E8;text-decoration:underline">../../资料/检查 1.md</span><span style="color:#E1E4E8">&gt;)</span></span>
+<span class="line"><span style="color:#E1E4E8">![</span><span style="color:#DBEDFF;text-decoration:underline">截图</span><span style="color:#E1E4E8">][</span><span style="color:#DBEDFF;text-decoration:underline">shot</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#DBEDFF;text-decoration:underline">shot</span><span style="color:#E1E4E8">]: &lt;</span><span style="color:#E1E4E8;text-decoration:underline">../图/步骤 1.png</span><span style="color:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF">`[示例](ignore.md)`</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">&lt;img src="raw.png" alt="示意图"&gt;</span></span></code></pre>
+<p>搜 <code>](</code> 得到两处结果。一处是“记录”，另一处是行内代码里的 <code>ignore.md</code>。真正要随文带走的截图却没搜到。正文只写了 <code>[shot]</code>，文件名放在下面的定义里。</p>
+<h2 id="核心能力">核心能力</h2>
+<p>把上面几行存成 <code>文章.md</code>，在这个文件所在的目录打开终端。装好 Pandoc 和 <a href="https://jqlang.org/manual/v1.7/">jq</a> 后，在 Bash 或 zsh 里运行下面的命令。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#B392F0">pandoc</span><span style="color:#79B8FF"> --from</span><span style="color:#9ECBFF"> 'gfm'</span><span style="color:#79B8FF"> --to</span><span style="color:#9ECBFF"> 'json'</span><span style="color:#9ECBFF"> '文章.md'</span><span style="color:#F97583"> |</span></span>
+<span class="line"><span style="color:#B392F0">  jq</span><span style="color:#79B8FF"> -r</span><span style="color:#9ECBFF"> '.blocks | .. | objects</span></span>
+<span class="line"><span style="color:#9ECBFF">  | select(.t == "Link" or .t == "Image")</span></span>
+<span class="line"><span style="color:#9ECBFF">  | [.t, .c[2][0]] | @tsv'</span></span></code></pre>
+<p><code>gfm</code> 指 GitHub 风格的 Markdown。<code>.blocks</code> 选正文，<code>..</code> 逐层往下找，<code>select</code> 只留链接和图片。在这次输出的 JSON 里，<code>.t</code> 是类型，<code>.c[2][0]</code> 是目标地址。两列之间用制表符分开，文件名里的空格原样保留。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>Link	../../资料/检查 1.md</span></span>
+<span class="line"><span>Image	../图/步骤 1.png</span></span></code></pre>
+<p>输出行数恰好和文本搜索一样，第二行却换成了 <code>[shot]</code> 对应的图片地址。行内代码归在 <code>Code</code>，最后那张用 HTML 写的图归在 <code>RawBlock</code>，两者都没进清单。<strong>如果正文混写了 HTML，记得另查 <code>&lt;img&gt;</code> 的 <code>src</code>。</strong></p>
+<h3 id="把清单放回真实目录">把清单放回真实目录</h3>
+<p>在 macOS 26.6.2（Apple 芯片）上，用 Pandoc 3.15 和 jq 1.7.1-apple 检查开头那篇草稿，得到 15 条链接。7 条是 HTTPS 网址，这次没测外网可用性。另有 8 条分别指向 8 份 Markdown 文件，路径里都有空格。</p>
+<p>以其中一条为例，目录和文件名做了简化，层级保持不变。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>文库/</span></span>
+<span class="line"><span>├── 博客/</span></span>
+<span class="line"><span>│   └── 草稿/</span></span>
+<span class="line"><span>│       └── 文章.md</span></span>
+<span class="line"><span>└── 资料/</span></span>
+<span class="line"><span>    └── 检查 1.md</span></span></code></pre>
+<p>示例中的链接是 <code>../../资料/检查 1.md</code>。从 <code>文库/博客/草稿/</code> 出发，退两层刚好到 <code>文库/</code>，接着就能找到 <code>资料/</code>。如果文章移到 <code>文库/博客/</code>，再退两层就出了文库。</p>
+<p>Pandoc 列出了地址，文件在不在得另查。我把 8 条真实路径分别接在原目录和计划移入的目录后面，检查文件是否存在。对能找到的文件，我再用 Python 3.15.3 的 <a href="https://docs.python.org/zh-cn/3/library/os.path.html#os.path.samefile"><code>os.path.samefile</code></a> 核对是不是原来那一份。</p>
+<table>
+<thead>
+<tr>
+<th>用来解析链接的目录</th>
+<th>路径开头</th>
+<th style="text-align: right">找到文件</th>
+<th style="text-align: right">指向原文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>草稿目录</td>
+<td><code>../../</code></td>
+<td style="text-align: right">8</td>
+<td style="text-align: right">8</td>
+</tr>
+<tr>
+<td>上一级目录</td>
+<td><code>../../</code></td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td>上一级目录</td>
+<td>只在内存中试改成 <code>../</code></td>
+<td style="text-align: right">8</td>
+<td style="text-align: right">8</td>
+</tr>
+</tbody>
+</table>
+<p>第三行只试算了去掉一个 <code>../</code> 的效果，原稿没动。为什么还要核对最后一列？假如文库外也有一个“资料”目录，恰好还有同名文件，链接照样能打开，读者看到的却可能是另一份记录。</p>
+<h2 id="平台与安装授权">平台与安装／授权</h2>
+<p>2026 年 12 月 26 日核对了 <a href="https://pandoc.org/installing.html">Pandoc 官方安装说明</a>。macOS 和 Windows 都有安装包，Linux 可用发行版包管理器或官方二进制包。Mac 上用 Homebrew 可以运行 <code>brew install pandoc</code>。上面的命令另用到 <a href="https://jqlang.org/download/">jq</a>，缺少时可用 <code>brew install jq</code> 安装。</p>
+<p><a href="https://github.com/jgm/pandoc">Pandoc 官方仓库</a>列明开源许可为 GPL 2.0 或更高版本。命令行工具可免费使用，这次在本地提取链接无需登录，也不消耗在线转换额度。安装方式来自官方资料，本次使用已安装的 Mac 版本，未在 Windows 和 Linux 上测试。</p>
+<h2 id="边界与注意">边界与注意</h2>
+<ul>
+<li><strong>没输出，先看报错。</strong> 我在同一台 Mac 上给命令传了一个不存在的文件名。Bash 3.2.57 和 zsh 5.9 的结果一致。Pandoc 都报了文件不存在，jq 都没有输出。关闭 <code>pipefail</code> 时，整条管道的退出码却是 <code>0</code>。先运行 <code>set -o pipefail</code> 再试，退出码变成了 <code>1</code>。批量跑时，遇到这类错误先停下来，别把空清单记成“没有附件”。</li>
+<li><strong>按地址类型分开核对。</strong> <code>#小节</code> 要看文内标题，网址要看远端响应，相对文件路径从文章所在目录算起。这里验证的是本地文件，站点发布后的地址还要看站点怎么生成。</li>
+<li><strong>先拿一小段样本校准。</strong> 如果笔记里还有双链、嵌入语法或自定义标签，挑一条已知引用试跑，确认它出现在输出里，再查整批。</li>
+</ul>
+<h2 id="适合谁">适合谁</h2>
+<p>如果你经常合并笔记目录、整理图文手册，或者要把排查报告连同附件交给别人，可以先用这条命令列一份随文清单。只搬文章、附件留在原处时，先按新目录把清单里的相对路径算一遍。像这次的 8 条链接，文章还没挪，已经知道该改哪一级目录了。</p>
+<!-- 文档walker 定时稿 2026-12-26 -->
+<nav class="post-nav"><a class="post-nav-item" href="/tools/orbstack/"><span class="post-nav-label">上一期</span><span class="post-nav-title">OrbStack：换掉 Docker Desktop 之前，先读那行「个人非商用」</span></a></nav></article></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    </script></body></html><script>
+  // 代码块复制
+  (function () {
+    document.querySelectorAll('.prose pre').forEach(function (pre) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = '复制';
+      btn.addEventListener('click', function () {
+        var code = pre.querySelector('code');
+        var text = (code || pre).textContent || '';
+        navigator.clipboard
+          .writeText(text)
+          .then(function () {
+            btn.textContent = '已复制';
+          })
+          .catch(function () {
+            btn.textContent = '复制失败';
+          })
+          .finally(function () {
+            setTimeout(function () {
+              btn.textContent = '复制';
+            }, 1500);
+          });
+      });
+      pre.appendChild(btn);
+    });
+  })();
+
+  // 目录滚动高亮
+  (function () {
+    var links = document.querySelectorAll('.toc a');
+    if (!links.length) return;
+    var map = new Map();
+    links.forEach(function (a) {
+      var id = decodeURIComponent(a.hash.slice(1));
+      var el = document.getElementById(id);
+      if (el) map.set(el, a);
+    });
+    if (!map.size) return;
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            links.forEach(function (a) {
+              a.classList.remove('is-active');
+            });
+            var active = map.get(entry.target);
+            if (active) active.classList.add('is-active');
+          }
+        });
+      },
+      { rootMargin: '-80px 0px -70% 0px' }
+    );
+    map.forEach(function (_a, el) {
+      observer.observe(el);
+    });
+  })();
+</script>
