@@ -6,7 +6,7 @@
           document.documentElement.dataset.theme = dark ? 'dark' : 'light';
         } catch (e) {}
       })();
-    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero"><div class="hero-inner"><a class="badge" href="/archives/">← 文章</a><h1>GitLab 双 Remote 协作：pull upstream、push origin、再提 PR</h1><p>记录把 Astro 博客源码推上 GitLab 时踩到的几个坑——新仓自带无关的占位提交、受保护分支禁止 force push、以及 fork 模型下不应直推 upstream。附标准协作流程与速查命令。</p><div class="hero-meta"><span>发表于 2026-09-09</span><span>约 4 分钟</span><a class="tag" href="/tags/GitLab/">GitLab</a><a class="tag" href="/tags/Git/">Git</a><a class="tag" href="/tags/协作/">协作</a><a class="tag" href="/tags/博客/">博客</a></div></div></section><div class="layout-wrap"><aside class="toc"><div class="toc-title">目录</div><a class="toc-l2" href="#为什么要双-remote">为什么要双 Remote</a><a class="toc-l2" href="#标准协作流程">标准协作流程</a><a class="toc-l2" href="#坑一新仓自带无关占位提交">坑一：新仓自带“无关”占位提交</a><a class="toc-l2" href="#坑二受保护分支禁止-force-push">坑二：受保护分支禁止 force push</a><a class="toc-l2" href="#绕行合并占位--普通推送">绕行：合并占位 + 普通推送</a><a class="toc-l2" href="#坑三我直推了-upstream违规">坑三：我直推了 upstream（违规）</a><a class="toc-l2" href="#速查表">速查表</a><a class="toc-l2" href="#小结">小结</a></aside><article class="card prose"><p>把博客源码纳入版本控制时，我按自己的约定给仓库配了双 remote：一个个人 fork，一个组织仓。结果第一次推送就连踩三个坑。这篇把过程和正确姿势记下来，省得下次再交一遍学费。</p>
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.CWWZ3kWl.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/archives" aria-current="page">文章</a><a href="/pits">踩坑经验</a><a href="/tools">工具推荐</a><a href="/ai-daily">AI 日报</a><a href="/about">关于</a></nav><button class="find" aria-label="站内搜索" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8"></circle><path d="m16 16 6 6"></path></svg></button><dialog aria-label="站内搜索"><div class="line"><input type="search" autofocus placeholder="搜索文章、踩坑、工具和日报" aria-label="搜索全站"><button aria-label="关闭搜索">关闭</button></div><p role="status"></p><div class="results"></div></dialog><script type="module">var e=document.querySelector(`dialog`),t=document.querySelector(`.find`),n=e.querySelector(`input`),r=e.querySelector(`.results`),i=e.querySelector(`p`),a;function o(){if(!a)return;r.replaceChildren();let e=n.value.trim().toLowerCase(),t=a.filter(t=>[t.section,t.title,t.keywords].join(` `).toLowerCase().includes(e));i.textContent=t.length?`共 ${t.length} 条结果`:`没有匹配的内容，请换个关键词`;for(let e of t){let t=document.createElement(`a`);t.href=e.href,t.textContent=e.section+` · `+e.title,r.append(t)}}t.onclick=async()=>{if(e.showModal(),n.select(),!a){i.textContent=`正在加载…`;try{let e=await fetch(`/search.json`);if(!e.ok)throw Error();a=await e.json()}catch{i.textContent=`搜索暂不可用，请关闭后重试`;return}}o()},e.querySelector(`button`).onclick=()=>e.close(),e.onclose=()=>t.focus(),n.oninput=o,e.onkeydown=t=>{if(t.key===`Escape`){t.preventDefault(),e.close();return}let i=document.activeElement,a=r.querySelector(`a`);if(t.key===`Enter`&&i===n&&a?.click(),t.key===`ArrowDown`||t.key===`ArrowUp`){t.preventDefault();let e=t.key===`ArrowDown`?i===n?a:i?.nextElementSibling:i?.previousElementSibling||n;e instanceof HTMLElement&&e.focus()}},document.addEventListener(`keydown`,n=>{(n.metaKey||n.ctrlKey)&&n.key===`k`&&(n.preventDefault(),e.open||t.click())});</script><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><header class="story sheet"><img src="/illustrations/walker/cover-terminal.svg" alt=""><a class="back" href="/archives/">← 返回文章</a><h1>GitLab 双 Remote 协作：pull upstream、push origin、再提 PR</h1><div class="story-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M7 3v4m10-4v4M3 10h18"></path></svg>2026-09-09</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6l4 2"></path></svg>约 4 分钟</span><a class="tag" href="/tags/GitLab/">GitLab</a><a class="tag" href="/tags/Git/">Git</a><a class="tag" href="/tags/协作/">协作</a><a class="tag" href="/tags/博客/">博客</a></div></header><div class="sheet split reading"><aside class="toc"><div class="toc-title">目录</div><a class="toc-l2" href="#为什么要双-remote">为什么要双 Remote</a><a class="toc-l2" href="#标准协作流程">标准协作流程</a><a class="toc-l2" href="#坑一新仓自带无关占位提交">坑一：新仓自带“无关”占位提交</a><a class="toc-l2" href="#坑二受保护分支禁止-force-push">坑二：受保护分支禁止 force push</a><a class="toc-l2" href="#绕行合并占位--普通推送">绕行：合并占位 + 普通推送</a><a class="toc-l2" href="#坑三我直推了-upstream违规">坑三：我直推了 upstream（违规）</a><a class="toc-l2" href="#速查表">速查表</a><a class="toc-l2" href="#小结">小结</a></aside><article class="card prose"><p>把博客源码纳入版本控制时，我按自己的约定给仓库配了双 remote：一个个人 fork，一个组织仓。结果第一次推送就连踩三个坑。这篇把过程和正确姿势记下来，省得下次再交一遍学费。</p>
 <h2 id="为什么要双-remote">为什么要双 Remote</h2>
 <p>个人项目我也习惯用 fork 模型：自己有一个 fork 随便折腾，组织仓作为“官方/规范”来源。约定如下：</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>origin    git@internal.example.com:walker/astro-blog.git   # 我的 fork，日常推送目标</span></span>
@@ -111,7 +111,7 @@
 <h2 id="小结">小结</h2>
 <p>三个坑串起来就是一条经验：<strong>fork 模型下，upstream 是“被合入”的对象，不是“被推送”的对象</strong>。遇到受保护分支 + 无关占位提交，用“合并占位、普通推送”绕开，而不是去解保护做 force push。把这套写进了 my-gitlab 技能，下次直接照流程走。</p>
 <p>博客源码现在落在四个地方：GitLab 的 <code>walker/astro-blog</code>（fork）、<code>my-app/astro-blog</code>（组织仓，仅经 MR 收变更）、GitHub Pages 构建产物、以及自托管的 <code>blog.walkerhua.com</code>。</p>
-<nav class="post-nav"><a class="post-nav-item" href="/blog/astro-blog-tech-stack/"><span class="post-nav-label">上一篇</span><span class="post-nav-title">Astro + GitHub + 自定义域名：技术博客方案</span></a><a class="post-nav-item post-nav-next" href="/blog/personal-agent-digital-twin/"><span class="post-nav-label">下一篇</span><span class="post-nav-title">打造自己的智能体：从个人助手到&quot;数字分身&quot;</span></a></nav></article></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+<a href="/archives/">← 返回文章列表</a><nav class="post-nav"><a class="post-nav-item" href="/blog/astro-blog-tech-stack/"><span class="post-nav-label">上一篇</span><span class="post-nav-title">Astro + GitHub + 自定义域名：技术博客方案</span></a><a class="post-nav-item post-nav-next" href="/blog/personal-agent-digital-twin/"><span class="post-nav-label">下一篇</span><span class="post-nav-title">打造自己的智能体：从个人助手到&quot;数字分身&quot;</span></a></nav></article></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
       document.querySelector('.theme-toggle').addEventListener('click', function () {
         var root = document.documentElement;
         var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -160,22 +160,20 @@
       if (el) map.set(el, a);
     });
     if (!map.size) return;
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            links.forEach(function (a) {
-              a.classList.remove('is-active');
-            });
-            var active = map.get(entry.target);
-            if (active) active.classList.add('is-active');
-          }
-        });
-      },
-      { rootMargin: '-80px 0px -70% 0px' }
-    );
-    map.forEach(function (_a, el) {
-      observer.observe(el);
-    });
+    // 快速回顶时所有标题都可能在观察区以外，按实际位置回退到首节。
+    function highlight() {
+      var current = links[0];
+      map.forEach(function (link, heading) {
+        if (heading.getBoundingClientRect().top <= 115) current = link;
+      });
+      if (current.classList.contains('is-active')) return;
+      links.forEach(function (link) {
+        link.classList.toggle('is-active', link === current);
+      });
+    }
+    highlight();
+    window.addEventListener('scroll', highlight, { passive: true });
+    window.addEventListener('resize', highlight);
+    window.addEventListener('load', highlight);
   })();
 </script>

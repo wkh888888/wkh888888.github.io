@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" width="700" height="400" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<filter id="soft" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+<linearGradient id="bg" x2="90%" y2="70%"><stop offset="0%" stop-color="#bbf1e6"/><stop offset="50%" stop-color="#d6fcf4"/><stop offset="100%" stop-color="#a5ecdb"/></linearGradient>
+<linearGradient id="pane" x2="90%" y2="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#e7ffff"/><stop offset="100%" stop-color="#d5f7f6"/></linearGradient>
+<linearGradient id="bar" x2="90%" y2="70%"><stop offset="0%" stop-color="#b8eeec"/><stop offset="100%" stop-color="#85d5d2"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="700" height="400" rx="0" fill="url(#bg)" />
+<path d="M0 250C153 74 224 176 361 71S616 61 700 -65V59C615 228 514 113 367 216S103 220 0 401Z" fill="#4ad4bf66" stroke="none"/>
+<path d="M0 351C120 167 222 346 381 239S587 262 700 172V255C569 376 404 257 274 408H0Z" fill="#1ebcab66" stroke="none"/>
+<g transform="translate(3 10)" opacity=".23" filter="url(#soft)">
+<rect x="112" y="74" width="344" height="202" rx="20" fill="#006762" />
+</g>
+<g transform="translate(109 90)" >
+<g transform="matrix(1 -.08 0 1 0 0)" >
+<rect x="0" y="0" width="346" height="210" rx="17" fill="url(#pane)" stroke="#006a69" stroke-width="3.5"/>
+<path d="M4 41V18Q4 4 18 4H328Q342 4 342 18V41Z" fill="url(#bar)" stroke="none"/>
+<ellipse cx="28" cy="22" rx="8" ry="8" fill="#fb6567" stroke="#ffffffaa" stroke-width="1"/>
+<ellipse cx="54" cy="22" rx="8" ry="8" fill="#f7ba39" stroke="#ffffffaa" stroke-width="1"/>
+<ellipse cx="80" cy="22" rx="8" ry="8" fill="#09b88a" stroke="#ffffffaa" stroke-width="1"/>
+<rect x="25" y="65" width="294" height="22" rx="7" fill="url(#bar)" />
+<rect x="25" y="108" width="207" height="15" rx="7" fill="url(#bar)" />
+<rect x="25" y="136" width="126" height="15" rx="7" fill="url(#bar)" />
+</g>
+</g>
+<g transform="translate(3 10)" opacity=".23" filter="url(#soft)">
+<rect x="231" y="123" width="350" height="209" rx="20" fill="#006762" />
+</g>
+<g transform="translate(231 132)" >
+<g transform="matrix(1 -.08 0 1 0 0)" >
+<rect x="0" y="0" width="346" height="210" rx="17" fill="url(#pane)" stroke="#006a69" stroke-width="3.5"/>
+<path d="M4 41V18Q4 4 18 4H328Q342 4 342 18V41Z" fill="url(#bar)" stroke="none"/>
+<ellipse cx="28" cy="22" rx="8" ry="8" fill="#fb6567" stroke="#ffffffaa" stroke-width="1"/>
+<ellipse cx="54" cy="22" rx="8" ry="8" fill="#f7ba39" stroke="#ffffffaa" stroke-width="1"/>
+<ellipse cx="80" cy="22" rx="8" ry="8" fill="#09b88a" stroke="#ffffffaa" stroke-width="1"/>
+<rect x="25" y="65" width="294" height="22" rx="7" fill="url(#bar)" />
+<rect x="25" y="108" width="207" height="15" rx="7" fill="url(#bar)" />
+<rect x="25" y="136" width="126" height="15" rx="7" fill="url(#bar)" />
+</g>
+</g>
+<g transform="translate(3 10)" opacity=".23" filter="url(#soft)">
+<path d="M480 256Q479 248 486 252L550 293Q557 299 549 301L525 305 543 328 528 337 507 310 493 332Q487 340 486 331Z" fill="#057171" stroke="none"/>
+</g>
+<path d="M480 256Q479 248 486 252L550 293Q557 299 549 301L525 305 543 328 528 337 507 310 493 332Q487 340 486 331Z" fill="#fff" stroke="#005959" stroke-width="5"/>
+</svg>

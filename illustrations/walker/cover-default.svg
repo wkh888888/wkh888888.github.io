@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" width="700" height="400" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="ice" x2="90%" y2="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="33%" stop-color="#f0eaff"/><stop offset="67%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e0d3ff"/></linearGradient>
+<linearGradient id="rim" x2="90%" y2="70%"><stop offset="0%" stop-color="#f7f4ff"/><stop offset="33%" stop-color="#c2a5ff"/><stop offset="67%" stop-color="#e7d9ff"/><stop offset="100%" stop-color="#9962ff"/></linearGradient>
+<linearGradient id="lav" x2="90%" y2="70%"><stop offset="0%" stop-color="#ede6ff"/><stop offset="50%" stop-color="#c4a7ff"/><stop offset="100%" stop-color="#a57afa"/></linearGradient>
+<filter id="soft" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+<linearGradient id="bg" x2="90%" y2="70%"><stop offset="0%" stop-color="#d7dfff"/><stop offset="50%" stop-color="#e6e6ff"/><stop offset="100%" stop-color="#b8caff"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="700" height="400" rx="0" fill="url(#bg)" />
+<path d="M0 250C153 74 224 176 361 71S616 61 700 -65V59C615 228 514 113 367 216S103 220 0 401Z" fill="#9185ec44" stroke="none"/>
+<path d="M0 351C120 167 222 346 381 239S587 262 700 172V255C569 376 404 257 274 408H0Z" fill="#7ca6eb33" stroke="none"/>
+<g transform="translate(350 199)" stroke="#6750bd" stroke-width="4">
+<g transform="translate(3 10)" opacity=".23" filter="url(#soft)">
+<rect x="-174" y="-96" width="348" height="216" rx="18" fill="#3e338b" />
+</g>
+<g transform="rotate(-9)" >
+<rect x="-180" y="-99" width="328" height="181" rx="16" fill="url(#rim)" />
+</g>
+<rect x="-152" y="-97" width="321" height="211" rx="14" fill="url(#ice)" />
+<path d="M-151 -53H168" fill="none" stroke="#9570ee" stroke-width="3"/>
+<ellipse cx="-125" cy="-75" rx="8" ry="8" fill="#9b78ef" stroke="#ffffffaa" stroke-width="1"/>
+<ellipse cx="-99" cy="-75" rx="8" ry="8" fill="#8463d7" stroke="#ffffffaa" stroke-width="1"/>
+<ellipse cx="-73" cy="-75" rx="8" ry="8" fill="#7152c6" stroke="#ffffffaa" stroke-width="1"/>
+<g transform="translate(-68 29) scale(1.55)" >
+<path d="M-14 -11 -28 0 -14 11M14 -11 28 0 14 11M5 -19 -5 19" fill="none" stroke="#5324dc" stroke-width="5"/>
+</g>
+<rect x="15" y="-17" width="122" height="12" rx="6" fill="url(#lav)" stroke="none"/>
+<rect x="15" y="9" width="88" height="12" rx="6" fill="url(#lav)" stroke="none"/>
+<rect x="15" y="35" width="111" height="12" rx="6" fill="url(#lav)" stroke="none"/>
+<rect x="15" y="61" width="65" height="12" rx="6" fill="url(#lav)" stroke="none"/>
+</g>
+</svg>

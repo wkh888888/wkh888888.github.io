@@ -6,7 +6,7 @@
           document.documentElement.dataset.theme = dark ? 'dark' : 'light';
         } catch (e) {}
       })();
-    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero"><div class="hero-inner"><a class="badge" href="/archives/">← 文章</a><h1>别再给 AI 当传话筒了：让 Codex 和 Qoder 自己聊</h1><p>Agent 协作实战①：用 CUA 打通桌面聊天框</p><div class="hero-meta"><span>发表于 2026-10-20</span><span>约 10 分钟</span><span>更新于 2026-10-23</span><a class="tag" href="/tags/AI/">AI</a><a class="tag" href="/tags/桌面自动化/">桌面自动化</a><a class="tag" href="/tags/ACP/">ACP</a></div></div></section><div class="layout-wrap"><aside class="toc"><div class="toc-title">目录</div><a class="toc-l2" href="#一个-agent坐到了另一个-agent-的聊天框前">一个 Agent，坐到了另一个 Agent 的聊天框前</a><a class="toc-l2" href="#让它们接上话的是-cua">让它们接上话的，是 CUA</a><a class="toc-l2" href="#为什么已经有-cli还要折腾桌面">为什么已经有 CLI，还要折腾桌面</a><a class="toc-l2" href="#看起来只是发句话实际卡在了点了没反应">看起来只是发句话，实际卡在了“点了没反应”</a><a class="toc-l2" href="#场景一codex-额度快用完把工作交给-qoder">场景一：Codex 额度快用完，把工作交给 Qoder</a><a class="toc-l2" href="#场景二qoder-干活codex-做-review">场景二：Qoder 干活，Codex 做 review</a><a class="toc-l2" href="#场景三让另一个-agent-挑方案里的毛病">场景三：让另一个 Agent 挑方案里的毛病</a><a class="toc-l2" href="#换成-workbuddy思路也一样">换成 WorkBuddy，思路也一样</a><a class="toc-l2" href="#把协作流程设计完整">把协作流程设计完整</a><a class="toc-l2" href="#少做一次消息搬运工">少做一次消息搬运工</a></aside><article class="card prose"><p>平时同时用几个 AI 工具，最常做的一个动作，可能就是复制粘贴。</p>
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.CWWZ3kWl.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/archives" aria-current="page">文章</a><a href="/pits">踩坑经验</a><a href="/tools">工具推荐</a><a href="/ai-daily">AI 日报</a><a href="/about">关于</a></nav><button class="find" aria-label="站内搜索" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8"></circle><path d="m16 16 6 6"></path></svg></button><dialog aria-label="站内搜索"><div class="line"><input type="search" autofocus placeholder="搜索文章、踩坑、工具和日报" aria-label="搜索全站"><button aria-label="关闭搜索">关闭</button></div><p role="status"></p><div class="results"></div></dialog><script type="module">var e=document.querySelector(`dialog`),t=document.querySelector(`.find`),n=e.querySelector(`input`),r=e.querySelector(`.results`),i=e.querySelector(`p`),a;function o(){if(!a)return;r.replaceChildren();let e=n.value.trim().toLowerCase(),t=a.filter(t=>[t.section,t.title,t.keywords].join(` `).toLowerCase().includes(e));i.textContent=t.length?`共 ${t.length} 条结果`:`没有匹配的内容，请换个关键词`;for(let e of t){let t=document.createElement(`a`);t.href=e.href,t.textContent=e.section+` · `+e.title,r.append(t)}}t.onclick=async()=>{if(e.showModal(),n.select(),!a){i.textContent=`正在加载…`;try{let e=await fetch(`/search.json`);if(!e.ok)throw Error();a=await e.json()}catch{i.textContent=`搜索暂不可用，请关闭后重试`;return}}o()},e.querySelector(`button`).onclick=()=>e.close(),e.onclose=()=>t.focus(),n.oninput=o,e.onkeydown=t=>{if(t.key===`Escape`){t.preventDefault(),e.close();return}let i=document.activeElement,a=r.querySelector(`a`);if(t.key===`Enter`&&i===n&&a?.click(),t.key===`ArrowDown`||t.key===`ArrowUp`){t.preventDefault();let e=t.key===`ArrowDown`?i===n?a:i?.nextElementSibling:i?.previousElementSibling||n;e instanceof HTMLElement&&e.focus()}},document.addEventListener(`keydown`,n=>{(n.metaKey||n.ctrlKey)&&n.key===`k`&&(n.preventDefault(),e.open||t.click())});</script><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><header class="story sheet"><img src="/illustrations/walker/cover-terminal.svg" alt=""><a class="back" href="/archives/">← 返回文章</a><h1>别再给 AI 当传话筒了：让 Codex 和 Qoder 自己聊</h1><div class="story-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M7 3v4m10-4v4M3 10h18"></path></svg>2026-10-20</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6l4 2"></path></svg>约 10 分钟</span><span>更新于 2026-10-23</span><a class="tag" href="/tags/AI/">AI</a><a class="tag" href="/tags/桌面自动化/">桌面自动化</a><a class="tag" href="/tags/ACP/">ACP</a></div></header><div class="sheet split reading"><aside class="toc"><div class="toc-title">目录</div><a class="toc-l2" href="#一个-agent坐到了另一个-agent-的聊天框前">一个 Agent，坐到了另一个 Agent 的聊天框前</a><a class="toc-l2" href="#让它们接上话的是-cua">让它们接上话的，是 CUA</a><a class="toc-l2" href="#为什么已经有-cli还要折腾桌面">为什么已经有 CLI，还要折腾桌面</a><a class="toc-l2" href="#看起来只是发句话实际卡在了点了没反应">看起来只是发句话，实际卡在了“点了没反应”</a><a class="toc-l2" href="#场景一codex-额度快用完把工作交给-qoder">场景一：Codex 额度快用完，把工作交给 Qoder</a><a class="toc-l2" href="#场景二qoder-干活codex-做-review">场景二：Qoder 干活，Codex 做 review</a><a class="toc-l2" href="#场景三让另一个-agent-挑方案里的毛病">场景三：让另一个 Agent 挑方案里的毛病</a><a class="toc-l2" href="#换成-workbuddy思路也一样">换成 WorkBuddy，思路也一样</a><a class="toc-l2" href="#把协作流程设计完整">把协作流程设计完整</a><a class="toc-l2" href="#少做一次消息搬运工">少做一次消息搬运工</a></aside><article class="card prose"><p>平时同时用几个 AI 工具，最常做的一个动作，可能就是复制粘贴。</p>
 <p>把这边写的方案交给那边审一下，再把意见复制回来，让第一个工具继续改。每个 Agent 都有自己的本事，人却成了它们之间的消息搬运工。</p>
 <p>更麻烦的是，这种传递往往不止一次。审查意见要带回来，修改结果又要送过去；做到一半换工具，还得把前情再讲一遍。任务越长，人越像在给几个 AI 轮流接线。</p>
 <p>能不能只交代一次目标，让它们自己把话接上？</p>
@@ -197,7 +197,7 @@
 <li>② <a href="/blog/%E4%B8%8D%E7%94%A8%E5%86%8D%E7%9B%AF%E7%9D%80%E8%81%8A%E5%A4%A9%E6%A1%86%E8%AE%A9-codex-%E7%9B%B4%E6%8E%A5%E7%BB%99-qoder-%E6%A1%8C%E9%9D%A2%E7%89%88%E6%B4%BE%E6%B4%BB/">不用再盯着聊天框：让 Codex 直接给 Qoder 桌面版派活</a></li>
 <li>③ <a href="/blog/codex-%E5%BD%93%E7%BB%84%E9%95%BF%E5%85%B6%E4%BB%96-ai-%E5%B9%B2%E6%B4%BB%E7%94%A8-acp-%E7%BB%84%E4%B8%AA%E7%BC%96%E7%A8%8B%E5%B0%8F%E9%98%9F/">Codex 当组长，其他 AI 干活：用 ACP 组个编程小队</a></li>
 </ul>
-<nav class="post-nav"><a class="post-nav-item" href="/blog/codex-当组长其他-ai-干活用-acp-组个编程小队/"><span class="post-nav-label">上一篇</span><span class="post-nav-title">Codex 当组长，其他 AI 干活：用 ACP 组个编程小队</span></a><a class="post-nav-item post-nav-next" href="/blog/多设备协同办公macwindowslinux-共用一套文件/"><span class="post-nav-label">下一篇</span><span class="post-nav-title">多设备协同办公：Mac、Windows、Linux 共用一套文件</span></a></nav></article></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+<a href="/archives/">← 返回文章列表</a><nav class="post-nav"><a class="post-nav-item" href="/blog/codex-当组长其他-ai-干活用-acp-组个编程小队/"><span class="post-nav-label">上一篇</span><span class="post-nav-title">Codex 当组长，其他 AI 干活：用 ACP 组个编程小队</span></a><a class="post-nav-item post-nav-next" href="/blog/多设备协同办公macwindowslinux-共用一套文件/"><span class="post-nav-label">下一篇</span><span class="post-nav-title">多设备协同办公：Mac、Windows、Linux 共用一套文件</span></a></nav></article></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
       document.querySelector('.theme-toggle').addEventListener('click', function () {
         var root = document.documentElement;
         var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -246,22 +246,20 @@
       if (el) map.set(el, a);
     });
     if (!map.size) return;
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            links.forEach(function (a) {
-              a.classList.remove('is-active');
-            });
-            var active = map.get(entry.target);
-            if (active) active.classList.add('is-active');
-          }
-        });
-      },
-      { rootMargin: '-80px 0px -70% 0px' }
-    );
-    map.forEach(function (_a, el) {
-      observer.observe(el);
-    });
+    // 快速回顶时所有标题都可能在观察区以外，按实际位置回退到首节。
+    function highlight() {
+      var current = links[0];
+      map.forEach(function (link, heading) {
+        if (heading.getBoundingClientRect().top <= 115) current = link;
+      });
+      if (current.classList.contains('is-active')) return;
+      links.forEach(function (link) {
+        link.classList.toggle('is-active', link === current);
+      });
+    }
+    highlight();
+    window.addEventListener('scroll', highlight, { passive: true });
+    window.addEventListener('resize', highlight);
+    window.addEventListener('load', highlight);
   })();
 </script>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" width="700" height="400" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="ice" x2="90%" y2="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="33%" stop-color="#f0eaff"/><stop offset="67%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e0d3ff"/></linearGradient>
+<linearGradient id="rim" x2="90%" y2="70%"><stop offset="0%" stop-color="#f7f4ff"/><stop offset="33%" stop-color="#c2a5ff"/><stop offset="67%" stop-color="#e7d9ff"/><stop offset="100%" stop-color="#9962ff"/></linearGradient>
+<linearGradient id="glass" x2="90%" y2="70%"><stop offset="0%" stop-color="#44299d"/><stop offset="50%" stop-color="#664bc6"/><stop offset="100%" stop-color="#5136b3"/></linearGradient>
+<linearGradient id="lav" x2="90%" y2="70%"><stop offset="0%" stop-color="#ede6ff"/><stop offset="50%" stop-color="#c4a7ff"/><stop offset="100%" stop-color="#a57afa"/></linearGradient>
+<linearGradient id="bg" x2="90%" y2="70%"><stop offset="0%" stop-color="#ffe1cc"/><stop offset="50%" stop-color="#ffe8d4"/><stop offset="100%" stop-color="#ffd2b9"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="700" height="400" rx="0" fill="url(#bg)" />
+<path d="M0 250C153 74 224 176 361 71S616 61 700 -65V59C615 228 514 113 367 216S103 220 0 401Z" fill="#ffb38655" stroke="none"/>
+<path d="M0 351C120 167 222 346 381 239S587 262 700 172V255C569 376 404 257 274 408H0Z" fill="#ffd5ae77" stroke="none"/>
+<g transform="translate(0 0)" stroke="#5925dc" stroke-width="5">
+<path d="M164 269V285Q164 301 181 301H314M377 136V188M448 269H505C529 269 512 249 544 249" fill="none" stroke="#622adf" stroke-width="4"/>
+<path d="M147 248H181L190 266H138Z" fill="url(#rim)" />
+<rect x="93" y="129" width="142" height="121" rx="12" fill="url(#ice)" />
+<rect x="103" y="139" width="122" height="90" rx="5" fill="url(#lav)" stroke="none"/>
+<ellipse cx="164" cy="239" rx="5" ry="3" fill="#5324dc" stroke="none"/>
+<path d="M342 137C298 137 307 86 342 90C352 45 407 53 409 92C449 92 446 137 419 137Z" fill="url(#ice)" />
+<rect x="540" y="156" width="77" height="125" rx="13" fill="url(#ice)" />
+<rect x="549" y="171" width="59" height="84" rx="4" fill="url(#lav)" stroke="none"/>
+<rect x="570" y="261" width="16" height="9" rx="4" fill="#5324dc" stroke="none"/>
+<g transform="matrix(1 0 -.17 1 286 177)" >
+<rect x="0" y="0" width="194" height="144" rx="10" fill="url(#ice)" />
+<rect x="10" y="12" width="174" height="117" rx="4" fill="url(#glass)" stroke="none"/>
+<g transform="translate(97 70) scale(1.23)" >
+<path d="M-14 -11 -28 0 -14 11M14 -11 28 0 14 11M5 -19 -5 19" fill="none" stroke="#fff" stroke-width="3.8"/>
+</g>
+</g>
+<rect x="231" y="313" width="231" height="17" rx="8" fill="url(#ice)" />
+<path d="M322 319H376" fill="none" stroke="#a581ed" stroke-width="5"/>
+</g>
+</svg>

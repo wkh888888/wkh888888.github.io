@@ -6,7 +6,7 @@
           document.documentElement.dataset.theme = dark ? 'dark' : 'light';
         } catch (e) {}
       })();
-    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero"><div class="hero-inner"><a class="badge" href="/archives/">← 文章</a><h1>Codex 当组长，其他 AI 干活：用 ACP 组个编程小队</h1><p>Agent 协作实战③：通过统一协议调度 CLI Agent</p><div class="hero-meta"><span>发表于 2026-10-20</span><span>约 9 分钟</span><span>更新于 2026-10-23</span><a class="tag" href="/tags/AI/">AI</a><a class="tag" href="/tags/AI编码工具/">AI编码工具</a><a class="tag" href="/tags/ACP/">ACP</a></div></div></section><div class="layout-wrap"><aside class="toc"><div class="toc-title">目录</div><a class="toc-l2" href="#从换个终端问一下到让-codex-帮我问">从“换个终端问一下”，到“让 Codex 帮我问”</a><a class="toc-l2" href="#acp-把小队接起来acpx-负责本次接入">ACP 把小队接起来，acpx 负责本次接入</a><a class="toc-l2" href="#跑通第一条链路codex--acpx--qoder">跑通第一条链路：Codex → acpx → Qoder</a><a class="toc-l2" href="#换成-opencode复用同一套调度思路">换成 OpenCode，复用同一套调度思路</a><a class="toc-l2" href="#小队再加一员minimax-code-cli">小队再加一员：MiniMax Code CLI</a><a class="toc-l2" href="#场景一qoder-实现codex-review">场景一：Qoder 实现，Codex review</a><a class="toc-l2" href="#场景二额度快用完提前把工作交出去">场景二：额度快用完，提前把工作交出去</a><a class="toc-l2" href="#场景三让另一个-agent-挑方案里的毛病">场景三：让另一个 Agent 挑方案里的毛病</a><a class="toc-l2" href="#一个真坑退出码是-0不代表任务成功">一个真坑：退出码是 0，不代表任务成功</a><a class="toc-l2" href="#有-cli-用-acp要进桌面就用-cua">有 CLI 用 ACP，要进桌面就用 CUA</a><a class="toc-l2" href="#把换个-ai-试试变成一次明确的交接">把“换个 AI 试试”，变成一次明确的交接</a></aside><article class="card prose"><p>同时装了几个 AI 编程工具之后，我发现自己多了一份工作：给它们安排工作，再搬运结果。</p>
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.CWWZ3kWl.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/archives" aria-current="page">文章</a><a href="/pits">踩坑经验</a><a href="/tools">工具推荐</a><a href="/ai-daily">AI 日报</a><a href="/about">关于</a></nav><button class="find" aria-label="站内搜索" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="8"></circle><path d="m16 16 6 6"></path></svg></button><dialog aria-label="站内搜索"><div class="line"><input type="search" autofocus placeholder="搜索文章、踩坑、工具和日报" aria-label="搜索全站"><button aria-label="关闭搜索">关闭</button></div><p role="status"></p><div class="results"></div></dialog><script type="module">var e=document.querySelector(`dialog`),t=document.querySelector(`.find`),n=e.querySelector(`input`),r=e.querySelector(`.results`),i=e.querySelector(`p`),a;function o(){if(!a)return;r.replaceChildren();let e=n.value.trim().toLowerCase(),t=a.filter(t=>[t.section,t.title,t.keywords].join(` `).toLowerCase().includes(e));i.textContent=t.length?`共 ${t.length} 条结果`:`没有匹配的内容，请换个关键词`;for(let e of t){let t=document.createElement(`a`);t.href=e.href,t.textContent=e.section+` · `+e.title,r.append(t)}}t.onclick=async()=>{if(e.showModal(),n.select(),!a){i.textContent=`正在加载…`;try{let e=await fetch(`/search.json`);if(!e.ok)throw Error();a=await e.json()}catch{i.textContent=`搜索暂不可用，请关闭后重试`;return}}o()},e.querySelector(`button`).onclick=()=>e.close(),e.onclose=()=>t.focus(),n.oninput=o,e.onkeydown=t=>{if(t.key===`Escape`){t.preventDefault(),e.close();return}let i=document.activeElement,a=r.querySelector(`a`);if(t.key===`Enter`&&i===n&&a?.click(),t.key===`ArrowDown`||t.key===`ArrowUp`){t.preventDefault();let e=t.key===`ArrowDown`?i===n?a:i?.nextElementSibling:i?.previousElementSibling||n;e instanceof HTMLElement&&e.focus()}},document.addEventListener(`keydown`,n=>{(n.metaKey||n.ctrlKey)&&n.key===`k`&&(n.preventDefault(),e.open||t.click())});</script><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><header class="story sheet"><img src="/illustrations/walker/cover-agents.svg" alt=""><a class="back" href="/archives/">← 返回文章</a><h1>Codex 当组长，其他 AI 干活：用 ACP 组个编程小队</h1><div class="story-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M7 3v4m10-4v4M3 10h18"></path></svg>2026-10-20</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6l4 2"></path></svg>约 9 分钟</span><span>更新于 2026-10-23</span><a class="tag" href="/tags/AI/">AI</a><a class="tag" href="/tags/AI编码工具/">AI编码工具</a><a class="tag" href="/tags/ACP/">ACP</a></div></header><div class="sheet split reading"><aside class="toc"><div class="toc-title">目录</div><a class="toc-l2" href="#从换个终端问一下到让-codex-帮我问">从“换个终端问一下”，到“让 Codex 帮我问”</a><a class="toc-l2" href="#acp-把小队接起来acpx-负责本次接入">ACP 把小队接起来，acpx 负责本次接入</a><a class="toc-l2" href="#跑通第一条链路codex--acpx--qoder">跑通第一条链路：Codex → acpx → Qoder</a><a class="toc-l2" href="#换成-opencode复用同一套调度思路">换成 OpenCode，复用同一套调度思路</a><a class="toc-l2" href="#小队再加一员minimax-code-cli">小队再加一员：MiniMax Code CLI</a><a class="toc-l2" href="#场景一qoder-实现codex-review">场景一：Qoder 实现，Codex review</a><a class="toc-l2" href="#场景二额度快用完提前把工作交出去">场景二：额度快用完，提前把工作交出去</a><a class="toc-l2" href="#场景三让另一个-agent-挑方案里的毛病">场景三：让另一个 Agent 挑方案里的毛病</a><a class="toc-l2" href="#一个真坑退出码是-0不代表任务成功">一个真坑：退出码是 0，不代表任务成功</a><a class="toc-l2" href="#有-cli-用-acp要进桌面就用-cua">有 CLI 用 ACP，要进桌面就用 CUA</a><a class="toc-l2" href="#把换个-ai-试试变成一次明确的交接">把“换个 AI 试试”，变成一次明确的交接</a></aside><article class="card prose"><p>同时装了几个 AI 编程工具之后，我发现自己多了一份工作：给它们安排工作，再搬运结果。</p>
 <p>Codex 想好了方案，切到另一个终端，让 Qoder 实现；Qoder 做完，再把说明复制给 Codex review。如果还要找 OpenCode 补充意见，又得开一个会话，把背景讲一遍。</p>
 <p>工具多了，切换和交接也跟着多了。</p>
 <p>上一篇，我们让 Codex 通过 CUA 操作 Qoder 桌面版，完成了两轮对话。这次换一条路径：<strong>用 ACP 把 CLI Agent 接起来，让 Codex 当组长，给其他 AI 派活、收结果、做 review。</strong></p>
@@ -172,7 +172,7 @@
 <li>② <a href="/blog/%E4%B8%8D%E7%94%A8%E5%86%8D%E7%9B%AF%E7%9D%80%E8%81%8A%E5%A4%A9%E6%A1%86%E8%AE%A9-codex-%E7%9B%B4%E6%8E%A5%E7%BB%99-qoder-%E6%A1%8C%E9%9D%A2%E7%89%88%E6%B4%BE%E6%B4%BB/">不用再盯着聊天框：让 Codex 直接给 Qoder 桌面版派活</a></li>
 <li>③ <strong>Codex 当组长，其他 AI 干活：用 ACP 组个编程小队</strong>（本文）</li>
 </ul>
-<nav class="post-nav"><a class="post-nav-item" href="/blog/不用再盯着聊天框让-codex-直接给-qoder-桌面版派活/"><span class="post-nav-label">上一篇</span><span class="post-nav-title">不用再盯着聊天框：让 Codex 直接给 Qoder 桌面版派活</span></a><a class="post-nav-item post-nav-next" href="/blog/别再给-ai-当传话筒了让-codex-和-qoder-自己聊/"><span class="post-nav-label">下一篇</span><span class="post-nav-title">别再给 AI 当传话筒了：让 Codex 和 Qoder 自己聊</span></a></nav></article></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+<a href="/archives/">← 返回文章列表</a><nav class="post-nav"><a class="post-nav-item" href="/blog/不用再盯着聊天框让-codex-直接给-qoder-桌面版派活/"><span class="post-nav-label">上一篇</span><span class="post-nav-title">不用再盯着聊天框：让 Codex 直接给 Qoder 桌面版派活</span></a><a class="post-nav-item post-nav-next" href="/blog/别再给-ai-当传话筒了让-codex-和-qoder-自己聊/"><span class="post-nav-label">下一篇</span><span class="post-nav-title">别再给 AI 当传话筒了：让 Codex 和 Qoder 自己聊</span></a></nav></article></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
       document.querySelector('.theme-toggle').addEventListener('click', function () {
         var root = document.documentElement;
         var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -221,22 +221,20 @@
       if (el) map.set(el, a);
     });
     if (!map.size) return;
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            links.forEach(function (a) {
-              a.classList.remove('is-active');
-            });
-            var active = map.get(entry.target);
-            if (active) active.classList.add('is-active');
-          }
-        });
-      },
-      { rootMargin: '-80px 0px -70% 0px' }
-    );
-    map.forEach(function (_a, el) {
-      observer.observe(el);
-    });
+    // 快速回顶时所有标题都可能在观察区以外，按实际位置回退到首节。
+    function highlight() {
+      var current = links[0];
+      map.forEach(function (link, heading) {
+        if (heading.getBoundingClientRect().top <= 115) current = link;
+      });
+      if (current.classList.contains('is-active')) return;
+      links.forEach(function (link) {
+        link.classList.toggle('is-active', link === current);
+      });
+    }
+    highlight();
+    window.addEventListener('scroll', highlight, { passive: true });
+    window.addEventListener('resize', highlight);
+    window.addEventListener('load', highlight);
   })();
 </script>
