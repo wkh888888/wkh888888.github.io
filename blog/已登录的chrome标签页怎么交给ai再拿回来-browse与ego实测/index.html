@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>已登录的 Chrome 标签页，怎么交给 AI 再拿回来？Browse 与 ego 实测 · walker</title><meta name="description" content="实测日期 2026-11-19 · OpenCode Browse 0.1.5 · Chrome for Testing · ego"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="walker" href="/rss.xml"><link rel="canonical" href="https://blog.walkerhua.com/blog/%E5%B7%B2%E7%99%BB%E5%BD%95%E7%9A%84chrome%E6%A0%87%E7%AD%BE%E9%A1%B5%E6%80%8E%E4%B9%88%E4%BA%A4%E7%BB%99ai%E5%86%8D%E6%8B%BF%E5%9B%9E%E6%9D%A5-browse%E4%B8%8Eego%E5%AE%9E%E6%B5%8B/"><meta property="og:type" content="article"><meta property="og:site_name" content="walker"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="已登录的 Chrome 标签页，怎么交给 AI 再拿回来？Browse 与 ego 实测 · walker"><meta property="og:description" content="实测日期 2026-11-19 · OpenCode Browse 0.1.5 · Chrome for Testing · ego"><meta property="og:url" content="https://blog.walkerhua.com/blog/%E5%B7%B2%E7%99%BB%E5%BD%95%E7%9A%84chrome%E6%A0%87%E7%AD%BE%E9%A1%B5%E6%80%8E%E4%B9%88%E4%BA%A4%E7%BB%99ai%E5%86%8D%E6%8B%BF%E5%9B%9E%E6%9D%A5-browse%E4%B8%8Eego%E5%AE%9E%E6%B5%8B/"><meta property="og:image" content="https://blog.walkerhua.com/og/%E5%B7%B2%E7%99%BB%E5%BD%95%E7%9A%84chrome%E6%A0%87%E7%AD%BE%E9%A1%B5%E6%80%8E%E4%B9%88%E4%BA%A4%E7%BB%99ai%E5%86%8D%E6%8B%BF%E5%9B%9E%E6%9D%A5-browse%E4%B8%8Eego%E5%AE%9E%E6%B5%8B.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="已登录的 Chrome 标签页，怎么交给 AI 再拿回来？Browse 与 ego 实测 · walker"><meta name="twitter:description" content="实测日期 2026-11-19 · OpenCode Browse 0.1.5 · Chrome for Testing · ego"><meta name="twitter:image" content="https://blog.walkerhua.com/og/%E5%B7%B2%E7%99%BB%E5%BD%95%E7%9A%84chrome%E6%A0%87%E7%AD%BE%E9%A1%B5%E6%80%8E%E4%B9%88%E4%BA%A4%E7%BB%99ai%E5%86%8D%E6%8B%BF%E5%9B%9E%E6%9D%A5-browse%E4%B8%8Eego%E5%AE%9E%E6%B5%8B.png"><script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BMH8Z22a.css"></head><body><div class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark">$</span><span>walker</span></a><nav class="site-nav"><a href="/">首页</a><a href="/ai-daily">AI 日报</a><a href="/tools">工具推荐</a><a href="/pits">踩坑经验</a><a href="/archives">文章</a><a href="/about">关于</a></nav><span class="nav-sep" aria-hidden="true"></span><button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button></div></div><section class="hero"><div class="hero-inner"><a class="badge" href="/archives/">← 文章</a><h1>已登录的 Chrome 标签页，怎么交给 AI 再拿回来？Browse 与 ego 实测</h1><p>实测日期 2026-11-19 · OpenCode Browse 0.1.5 · Chrome for Testing · ego</p><div class="hero-meta"><span>发表于 2026-11-19</span><span>约 3 分钟</span></div></div></section><div class="layout-wrap"><aside class="toc"><div class="toc-title">目录</div><a class="toc-l2" href="#怎么确认复用的是原来的登录态">怎么确认复用的是原来的登录态</a><a class="toc-l2" href="#browse-借用已经打开的-chrome-标签页">Browse 借用已经打开的 Chrome 标签页</a><a class="toc-l2" href="#ego-在任务空间内交接控制权">ego 在任务空间内交接控制权</a><a class="toc-l2" href="#恢复之后代理实际做了什么">恢复之后，代理实际做了什么</a><a class="toc-l2" href="#什么时候用哪个">什么时候用哪个</a></aside><article class="card prose"><p>遇到一个只有登录后才出现的问题，最省事的起点往往是那个已经打开的标签页。这次我用 OpenCode Browse 和 ego 各走了一遍：让代理先处理一段，把页面交给人操作，再由代理继续核对原来的工单。两边都保住了登录态。操作中的区别在于，Browse 借出的是 Chrome 的一张标签页，ego 交接的是整个任务空间。</p>
+<h2 id="怎么确认复用的是原来的登录态">怎么确认复用的是原来的登录态</h2>
+<p>测试用的是隔离的本地页面，两边各有一个测试账号。登录后，服务端颁发 HttpOnly Cookie，并为账号分配工单。匿名访问工单页返回 HTTP 401。代理恢复操作后要刷新页面，确认账号和工单号都与交接前一致，再核对完成状态。</p>
+<p>前一轮先用普通表单做对照。两边都通过了填写、提交、读取结果和截图。Browse 还通过 MCP 在一次提交中录下页面，并抓到对应的 HTTP 200 和 JSON 响应体。第二轮加入登录和真人操作，专门验证控制权如何交还。</p>
+<h2 id="browse-借用已经打开的-chrome-标签页">Browse 借用已经打开的 Chrome 标签页</h2>
+<p>先在独立的 Chrome for Testing 配置里打开工单并登录。此时，Browse 的代理标签列表为空。接着从 Chrome 扩展菜单点击 <strong>OpenCode Browse</strong>，原标签才出现在代理列表里，标记为 <code>lent: true</code>。这一步前后的 Chrome 标签页 ID 一致。</p>
+<p>代理在原页点了「开始核对」，然后调用 Browse 的交接功能。页面弹出提示，用户完成操作并点击 <strong>Continue</strong> 后，等待中的调用恢复，返回 <code>continued</code>。代理随后在同一标签页刷新，读到同一个账号、工单和「验收完成」。解除借用时，Browse 从代理列表里移除了标签，Chrome 中的原标签页仍在。 <a href="https://opencode.ai/product/browse">Browse 官方产品页</a> · <a href="https://github.com/anomalyco/browse/releases/tag/v0.1.5">0.1.5 发布说明</a></p>
+<p><img alt="Browse 恢复后在原 Chrome 标签页核对工单完成状态" loading="lazy" decoding="async" width="1200" height="578" src="/_astro/browse-%E4%BA%A4%E6%8E%A5%E5%AE%8C%E6%88%90.DhJNG5iH_Z1rWTrS.webp"></p>
+<h2 id="ego-在任务空间内交接控制权">ego 在任务空间内交接控制权</h2>
+<p>ego 这边，代理在自己的任务空间里提前登录并打开工单。点完「开始核对」后，任务空间进入用户控制状态。人工确认后，空间回到代理控制，代理在原来的 <code>p1</code> 刷新并复核。账号、工单号和完成状态同样一致。</p>
+<p>这轮实测覆盖了 ego 空间内的交接与恢复。接管既有 Chrome 标签页的结果来自 Browse，ego 这轮用的是自己空间里的标签页。</p>
+<p><img alt="ego 恢复后在原任务空间核对工单完成状态" loading="lazy" decoding="async" width="1428" height="731" src="/_astro/ego-%E4%BA%A4%E6%8E%A5%E5%AE%8C%E6%88%90.Cn1OJkTI_Z29btaU.webp"></p>
+<h2 id="恢复之后代理实际做了什么">恢复之后，代理实际做了什么</h2>
+<p>两边的「完成核对」都在人工阶段提前提交了。Browse 的脚本恢复时，发现页面已经到 3/3，于是原定提交停在状态检查处。之后，代理在两个浏览器里分别刷新并复核同一个工单。这证实了交接后还能继续操作，并保留了原登录态。恢复后由代理完成业务写入，需要另设独立的提交步骤验证。</p>
+<p>这次用的是测试账号和测试工单。生产账号、单点登录、验证码和支付流程均未涉及。</p>
+<h2 id="什么时候用哪个">什么时候用哪个</h2>
+<p>问题已经在 Chrome 里复现，就用 Browse 把正在看的标签页交给代理。需要复现过程和接口响应时，Browse 可以同时留下录屏与网络证据。任务已经在 ego 里跑起来，就沿用当前任务空间交接，回来后继续用原页验收。</p>
+<p>本机保留 Browse 的 Codex MCP 注册和独立的 Chrome 测试配置，日常浏览器任务仍优先用 ego。两轮实测结束后，临时测试窗口和服务均已关闭。</p>
+<nav class="post-nav"><span></span><a class="post-nav-item post-nav-next" href="/blog/让-terra-做主力codex-的-solterraluna-三档分工实践/"><span class="post-nav-label">下一篇</span><span class="post-nav-title">让 Terra 做主力：Codex 的 Sol、Terra、Luna 三档分工实践</span></a></nav></article></div><footer class="site-footer"><p>© 2026 walker</p></footer><script>
+      document.querySelector('.theme-toggle').addEventListener('click', function () {
+        var root = document.documentElement;
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    </script></body></html><script>
+  // 代码块复制
+  (function () {
+    document.querySelectorAll('.prose pre').forEach(function (pre) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = '复制';
+      btn.addEventListener('click', function () {
+        var code = pre.querySelector('code');
+        var text = (code || pre).textContent || '';
+        navigator.clipboard
+          .writeText(text)
+          .then(function () {
+            btn.textContent = '已复制';
+          })
+          .catch(function () {
+            btn.textContent = '复制失败';
+          })
+          .finally(function () {
+            setTimeout(function () {
+              btn.textContent = '复制';
+            }, 1500);
+          });
+      });
+      pre.appendChild(btn);
+    });
+  })();
+
+  // 目录滚动高亮
+  (function () {
+    var links = document.querySelectorAll('.toc a');
+    if (!links.length) return;
+    var map = new Map();
+    links.forEach(function (a) {
+      var id = decodeURIComponent(a.hash.slice(1));
+      var el = document.getElementById(id);
+      if (el) map.set(el, a);
+    });
+    if (!map.size) return;
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            links.forEach(function (a) {
+              a.classList.remove('is-active');
+            });
+            var active = map.get(entry.target);
+            if (active) active.classList.add('is-active');
+          }
+        });
+      },
+      { rootMargin: '-80px 0px -70% 0px' }
+    );
+    map.forEach(function (_a, el) {
+      observer.observe(el);
+    });
+  })();
+</script>
